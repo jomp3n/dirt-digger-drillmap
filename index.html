@@ -54,6 +54,14 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
 #col{width:100%;display:block}#col text{font:13px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
 @media(max-width:820px){html,body{height:auto}#app{display:block}#left{height:75vh}#side{border:0}}
 #getx{margin-left:auto;flex:none;width:38px;justify-content:center;padding:0;font-size:20px;background:none;border-color:transparent}#getx:hover{background:#f2c23066}
+#fold{position:absolute;right:0;top:50%;transform:translateY(-50%);width:26px;min-height:64px;padding:0;justify-content:center;font-size:20px;border-right:0;border-radius:6px 0 0 6px}
+@media(min-width:821px){
+#app{transition:grid-template-columns .2s ease-out}
+#side{padding:0;overflow:hidden auto;transition:visibility 0s}#in{width:382px;padding:14px 18px}
+#app.shut{grid-template-columns:minmax(0,1fr) 0px}#app.shut #side{visibility:hidden;border:0;overflow:hidden;transition:visibility 0s .2s}
+}
+@media(max-width:820px){#fold{display:none}}
+@media(prefers-reduced-motion:reduce){#app,#side,#app.shut #side{transition:none}}
 </style>
 </head>
 <body>
@@ -90,11 +98,12 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
     </div>
     <div id="get" hidden><label class="file main"><span data-t="getmap"></span><input type="file" id="pak" accept=".pak"></label><span id="gett" data-t="gethow"></span><button id="getx" type="button">×</button></div>
     <div id="mapbox"><canvas id="bg"></canvas><svg id="map" role="group"></svg><div id="read" hidden></div>
+      <button id="fold" type="button" aria-controls="side"></button>
       <div id="zoom"><button id="zi" type="button" aria-label="Zoom in">+</button><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zf" type="button" aria-label="Fit">⤢</button></div>
     </div>
     <div id="legend"><b id="lt"></b><div><div id="ramp"></div><div id="ends"><span id="lo"></span><span id="hi"></span></div></div><div id="ln" class="dim"></div></div>
   </div>
-  <div id="side"><div id="detail"></div><h3 data-t="all"></h3><div class="scroll"><table id="list"></table></div></div>
+  <div id="side"><div id="in"><div id="detail"></div><h3 data-t="all"></h3><div class="scroll"><table id="list"></table></div></div></div>
 </div>
 <script>
 {
@@ -102,7 +111,7 @@ const $=id=>document.getElementById(id),M=$('map');
 const T={
 no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save fra Dirt Digger, så får du hvert hull med lag, prøver, gullgrad og dybde til fjell.',
  s1:'Lagre og avslutt spillet, eller gå til menyen. Kopier denne adressen:',s2:'Trykk på den gule knappen, lim adressen inn i mappefeltet, trykk Enter og velg mappa «Sites».',s3:'Chrome spør om du vil laste opp filene. Det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',
- live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',drop:'Vil du at kartet skal følge med mens du spiller? Dra mappa «Sites» hit fra Utforsker, og la fanen stå åpen. Da oppdateres kartet hver gang spillet lagrer.',copy:'Kopier',copied:'Kopiert',close:'Lukk',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Henter du spillkartet, huskes det i nettleseren din. Den kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
+ live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',drop:'Vil du at kartet skal følge med mens du spiller? Dra mappa «Sites» hit fra Utforsker, og la fanen stå åpen. Da oppdateres kartet hver gang spillet lagrer.',copy:'Kopier',copied:'Kopiert',close:'Lukk',fold:'Skjul hullinfo',unfold:'Vis hullinfo',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Henter du spillkartet, huskes det i nettleseren din. Den kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
  show:'Vis',est:'Anslag mellom hull',bg:'Spillkart',dig:'Graving',getmap:'Hent spillkartet',gethow:'Valgfritt, og bare én gang. Velg filen GranitePit-Windows.pak i spillmappa, under GranitePit\\Content\\Paks.',getting:'Henter kartet …',badpak:'Fant ikke kartet i den filen. Velg GranitePit-Windows.pak.',reading:'Leser gravingen fra saven',badter:'Kunne ikke lese terrenget i saven. Kanskje spillet har fått et nytt format.',cut:'gravd',fill:'fylt',nowalt:'moh. nå',lnd:'Brunt er gravd bort, gult er fylt på.',since:'Bakken ved hullet er senket',since0:'Bakken ved hullet er som da du boret.',up:'Bakken ved hullet er hevet',left:'m igjen til pay',inpay:'Du er nede i pay-laget.',below:'Pay-laget er gravd ut her.',mach:'Maskiner og pins',csv:'Lagre som CSV',all:'Alle hull',
  grade:'Gullgrad i pay (g/m³)',gm2:'Gull per m² bakke (g/m²)',mix:'Snitt fra bakken til fjell (g/m³)',bed:'Dybde til fjell (m)',top:'Dekke over pay (m)',thick:'Tykkelse på pay (m)',
  hole:'Hull',day:'dag',depth:'boret',above:'moh.',layers:'Lag nedover i hullet',samples:'Prøver',from:'Dybde (m)',mg:'Gull (mg)',gm3:'g/m³',wait:'ikke vasket',
@@ -112,7 +121,7 @@ no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save
  L:['matjord','silt (muck)','sand','grus','leire','forvitret skifer (fjell)','fyllmasse',,,'pay-grus (på fjellet)']},
 en:{title:'Drill map',h:'See your drill holes on a map',intro:'Pick a Dirt Digger save to see every hole with its layers, samples, gold grade and depth to bedrock.',
  s1:'Save and quit the game, or go to the menu. Copy this address:',s2:'Press the yellow button, paste the address into the folder field, press Enter and pick the “Sites” folder.',s3:'Chrome asks whether to upload the files. That only lets this page read them. Nothing is sent anywhere.',
- live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',lost:'Automatic updates stopped. Drag the folder in again.',drop:'Want the map to keep up while you play? Drag the “Sites” folder here from File Explorer and leave this tab open. The map then updates every time the game saves.',copy:'Copy',copied:'Copied',close:'Close',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. If you load the game map, your browser remembers it. It cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
+ live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',lost:'Automatic updates stopped. Drag the folder in again.',drop:'Want the map to keep up while you play? Drag the “Sites” folder here from File Explorer and leave this tab open. The map then updates every time the game saves.',copy:'Copy',copied:'Copied',close:'Close',fold:'Hide hole info',unfold:'Show hole info',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. If you load the game map, your browser remembers it. It cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
  show:'Show',est:'Estimate between holes',bg:'Game map',dig:'Digging',getmap:'Load the game map',gethow:'Optional, and only once. Pick the file GranitePit-Windows.pak in the game folder, under GranitePit\\Content\\Paks.',getting:'Loading the map …',badpak:'No map found in that file. Pick GranitePit-Windows.pak.',reading:'Reading the digging from the save',badter:'Could not read the terrain in this save. The game may have a new format.',cut:'dug',fill:'filled',nowalt:'m above sea level now',lnd:'Brown is dug away, yellow is filled.',since:'The ground at the hole is lowered',since0:'The ground at the hole is as when you drilled.',up:'The ground at the hole is raised',left:'m left to the pay',inpay:'You are down in the pay.',below:'The pay is dug out here.',mach:'Machines and pins',csv:'Save as CSV',all:'All holes',
  grade:'Gold grade in the pay (g/m³)',gm2:'Gold per m² of ground (g/m²)',mix:'Average, surface to bedrock (g/m³)',bed:'Depth to bedrock (m)',top:'Cover over the pay (m)',thick:'Pay thickness (m)',
  hole:'Hole',day:'day',depth:'drilled',above:'above sea level',layers:'Layers down the hole',samples:'Samples',from:'Depth (m)',mg:'Gold (mg)',gm3:'g/m³',wait:'not washed',
@@ -329,7 +338,7 @@ function list(){const c=[['id',t.hole],['grade','g/m³'],['gm2','g/m²'],['top',
   rows.map(o=>`<tr data-id="${o.id}" class="${o.id===sel?'on':''}">${c.map(([q])=>`<td>${q=='id'?dh(o.id):num(o[q],dec(q))}</td>`).join('')}</tr>`).join('')}
 function render(){
   document.documentElement.lang=lang=='no'?'nb':'en';document.title=t.title+' – Dirt Digger';
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=lang=='no'?'English':'Norsk';if(err)msg(err);liveText();$('getx').title=t.close;$('getx').setAttribute('aria-label',t.close);
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=lang=='no'?'English':'Norsk';if(err)msg(err);liveText();$('getx').title=t.close;$('getx').setAttribute('aria-label',t.close);side();
   $('mode').innerHTML=MODES.map(m=>`<option value="${m}"${m==mode?' selected':''}>${t[m]}</option>`).join('');
   if(!S)return;
   $('site').textContent=`${S.name}, ${S.holes.length} ${t.holes}, ${S.saved.toLocaleString(lang=='no'?'nb-NO':'en-GB',{dateStyle:'medium',timeStyle:'short'})}`;
@@ -337,7 +346,15 @@ function render(){
   $('lt').textContent=t[mode];$('lo').textContent=num(r[0],dec(mode));$('hi').textContent=num(r[1],dec(mode));$('ln').textContent=($('est').checked&&est?t.estn+' ':'')+(S.dug&&$('dig').checked?t.lnd:'');
   $('ramp').style.background=`linear-gradient(90deg,${RAMP.map(c=>`rgb(${c})`)})`;
   draw();detail();list()}
-function pickHole(id){sel=+id;draw();detail();list()}
+// The hole panel slides away to give the map its room. The browser remembers the choice; the map keeps its centre and zoom.
+let shut=false;try{shut=localStorage.getItem('dd-side')==='shut'}catch{}
+function side(){$('app').classList.toggle('shut',shut);const b=$('fold');b.textContent=shut?'‹':'›';b.title=shut?t.unfold:t.fold;b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',!shut)}
+function setSide(v){if(shut===v)return;shut=v;try{localStorage.setItem('dd-side',v?'shut':'open')}catch{}side()}
+$('fold').onclick=()=>setSide(!shut);
+function pickHole(id){sel=+id;
+  if(shut){const o=S.holes.find(h=>h.id===sel),half=(size()[0]-400)/2-60; // keep the hole in sight when the panel takes its room
+    if(o&&innerWidth>820){const dx=(o.x-view.x)*view.k;if(Math.abs(dx)>half)view.x+=(dx-Math.sign(dx)*half)/view.k}setSide(false)}
+  draw();detail();list()}
 for(const i of['dir','dir2','one'])$(i).onchange=e=>{watch=null;liveText();load(e.target.files).finally(()=>{e.target.value=''})};
 $('pick').onchange=e=>show(+e.target.value);
 $('lang').onclick=()=>{lang=lang=='no'?'en':'no';t=T[lang];render()};
