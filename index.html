@@ -62,6 +62,7 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
 }
 @media(max-width:820px){#fold{display:none}}
 @media(prefers-reduced-motion:reduce){#app,#side,#app.shut #side{transition:none}}
+#live.old{background:#f2c230;color:var(--ink);padding:5px 10px;border-radius:5px;font-weight:600}
 </style>
 </head>
 <body>
@@ -111,7 +112,7 @@ const $=id=>document.getElementById(id),M=$('map');
 const T={
 no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save fra Dirt Digger, så får du hvert hull med lag, prøver, gullgrad og dybde til fjell.',
  s1:'Lagre og avslutt spillet, eller gå til menyen. Kopier denne adressen:',s2:'Trykk på den gule knappen, lim adressen inn i mappefeltet, trykk Enter og velg mappa «Sites».',s3:'Chrome spør om du vil laste opp filene. Det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',
- live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',drop:'Vil du at kartet skal følge med mens du spiller? Dra mappa «Sites» hit fra Utforsker, og la fanen stå åpen. Da oppdateres kartet hver gang spillet lagrer.',copy:'Kopier',copied:'Kopiert',close:'Lukk',fold:'Skjul hullinfo',unfold:'Vis hullinfo',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Henter du spillkartet, huskes det i nettleseren din. Den kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
+ live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',stale:'Spillet har lagret på nytt. Dra mappa «Sites» hit for å oppdatere kartet.',staleF:'Spillet har lagret på nytt. Hent saven på nytt.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',drop:'Vil du at kartet skal følge med mens du spiller? Dra mappa «Sites» hit fra Utforsker, og la fanen stå åpen. Da oppdateres kartet hver gang spillet lagrer.',copy:'Kopier',copied:'Kopiert',close:'Lukk',fold:'Skjul hullinfo',unfold:'Vis hullinfo',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Henter du spillkartet, huskes det i nettleseren din. Den kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
  show:'Vis',est:'Anslag mellom hull',bg:'Spillkart',dig:'Graving',getmap:'Hent spillkartet',gethow:'Valgfritt, og bare én gang. Velg filen GranitePit-Windows.pak i spillmappa, under GranitePit\\Content\\Paks.',getting:'Henter kartet …',badpak:'Fant ikke kartet i den filen. Velg GranitePit-Windows.pak.',reading:'Leser gravingen fra saven',badter:'Kunne ikke lese terrenget i saven. Kanskje spillet har fått et nytt format.',cut:'gravd',fill:'fylt',nowalt:'moh. nå',lnd:'Brunt er gravd bort, gult er fylt på.',since:'Bakken ved hullet er senket',since0:'Bakken ved hullet er som da du boret.',up:'Bakken ved hullet er hevet',left:'m igjen til pay',inpay:'Du er nede i pay-laget.',below:'Pay-laget er gravd ut her.',mach:'Maskiner og pins',csv:'Lagre som CSV',all:'Alle hull',
  grade:'Gullgrad i pay (g/m³)',gm2:'Gull per m² bakke (g/m²)',mix:'Snitt fra bakken til fjell (g/m³)',bed:'Dybde til fjell (m)',top:'Dekke over pay (m)',thick:'Tykkelse på pay (m)',
  hole:'Hull',day:'dag',depth:'boret',above:'moh.',layers:'Lag nedover i hullet',samples:'Prøver',from:'Dybde (m)',mg:'Gull (mg)',gm3:'g/m³',wait:'ikke vasket',
@@ -121,7 +122,7 @@ no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save
  L:['matjord','silt (muck)','sand','grus','leire','forvitret skifer (fjell)','fyllmasse',,,'pay-grus (på fjellet)']},
 en:{title:'Drill map',h:'See your drill holes on a map',intro:'Pick a Dirt Digger save to see every hole with its layers, samples, gold grade and depth to bedrock.',
  s1:'Save and quit the game, or go to the menu. Copy this address:',s2:'Press the yellow button, paste the address into the folder field, press Enter and pick the “Sites” folder.',s3:'Chrome asks whether to upload the files. That only lets this page read them. Nothing is sent anywhere.',
- live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',lost:'Automatic updates stopped. Drag the folder in again.',drop:'Want the map to keep up while you play? Drag the “Sites” folder here from File Explorer and leave this tab open. The map then updates every time the game saves.',copy:'Copy',copied:'Copied',close:'Close',fold:'Hide hole info',unfold:'Show hole info',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. If you load the game map, your browser remembers it. It cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
+ live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',stale:'The game has saved again. Drag the “Sites” folder here to update the map.',staleF:'The game has saved again. Load the save again.',lost:'Automatic updates stopped. Drag the folder in again.',drop:'Want the map to keep up while you play? Drag the “Sites” folder here from File Explorer and leave this tab open. The map then updates every time the game saves.',copy:'Copy',copied:'Copied',close:'Close',fold:'Hide hole info',unfold:'Show hole info',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. If you load the game map, your browser remembers it. It cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
  show:'Show',est:'Estimate between holes',bg:'Game map',dig:'Digging',getmap:'Load the game map',gethow:'Optional, and only once. Pick the file GranitePit-Windows.pak in the game folder, under GranitePit\\Content\\Paks.',getting:'Loading the map …',badpak:'No map found in that file. Pick GranitePit-Windows.pak.',reading:'Reading the digging from the save',badter:'Could not read the terrain in this save. The game may have a new format.',cut:'dug',fill:'filled',nowalt:'m above sea level now',lnd:'Brown is dug away, yellow is filled.',since:'The ground at the hole is lowered',since0:'The ground at the hole is as when you drilled.',up:'The ground at the hole is raised',left:'m left to the pay',inpay:'You are down in the pay.',below:'The pay is dug out here.',mach:'Machines and pins',csv:'Save as CSV',all:'All holes',
  grade:'Gold grade in the pay (g/m³)',gm2:'Gold per m² of ground (g/m²)',mix:'Average, surface to bedrock (g/m³)',bed:'Depth to bedrock (m)',top:'Cover over the pay (m)',thick:'Pay thickness (m)',
  hole:'Hole',day:'day',depth:'drilled',above:'above sea level',layers:'Layers down the hole',samples:'Samples',from:'Depth (m)',mg:'Gold (mg)',gm3:'g/m³',wait:'not washed',
@@ -158,12 +159,12 @@ function parse(d){
     if(iv.length&&iv.every(i=>i.washed||i.f>=(bed??1e9))){h.gm2=iv.reduce((a,i)=>a+(i.washed?i.g:0),0)/area;if(bed)h.mix=h.gm2/bed}
     return h});
   const pts=[...(d.demo||[]).map(m=>({n:m.key,x:E(m.x),y:NN(m.y)})),...((d.map_pins||{}).pins||[]).map(p=>({n:p.name,x:E(p.x),y:NN(p.y),pin:1}))];
-  return{map:String(d.map),utm,name:String(d.name||'?'),saved:new Date(d.saved||0),holes,pts}
+  return{map:String(d.map),utm,name:String(d.name||'?'),saved:new Date(String(d.saved||0).replace(/Z$/,'')),holes,pts}
 }
 async function load(files,live){
   const metas=[...files].filter(f=>/^meta.*\.json$/i.test(f.name)&&!/[\\/]backups[\\/]/i.test(f.webkitRelativePath||''));
   const got=[];
-  for(const f of metas){try{const d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(d&&d.name!=null&&(d.terrain_format||d.drill_holes)){const o=parse(d),dir=(f.webkitRelativePath||'').replace(/[^\\/]*$/,'');o.tf=dir?[...files].find(x=>x.webkitRelativePath===dir+'terrain.bin'):null;o.dir=dir;got.push(o)}}catch(e){console.warn(f.name,e)}}
+  for(const f of metas){try{const d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(d&&d.name!=null&&(d.terrain_format||d.drill_holes)){const o=parse(d),dir=(f.webkitRelativePath||'').replace(/[^\\/]*$/,'');o.tf=dir?[...files].find(x=>x.webkitRelativePath===dir+'terrain.bin'):null;o.dir=dir;o.mf=f;got.push(o)}}catch(e){console.warn(f.name,e)}}
   if(live&&S&&!got.some(s=>s.dir===S.dir))return false; // caught half written: keep what is shown, try again
   if(!got.length){msg('bad');return false}
   saves=got.sort((a,b)=>b.saved-a.saved);
@@ -181,7 +182,11 @@ async function scan(roots){const out=[];
   for(const e of roots)await walk(e,'',0);
   return out}
 const signature=fs=>fs.map(f=>f.webkitRelativePath+' '+stamp(f)).sort().join('|');
-function liveText(){$('live').hidden=!watch&&(!S||location.protocol==='file:');$('live').textContent=!watch?t.off:watch.miss>2?t.lost:t.live}
+// Files picked with the button can't be read again once the game has replaced them: that tells us the map is out of date
+let stale=null;
+setInterval(async()=>{const s=S;if(watch||!s||!s.mf||stale===s)return;try{await s.mf.slice(0,1).arrayBuffer()}catch{if(S===s){stale=s;liveText()}}},5000);
+function liveText(){const local=location.protocol==='file:',old=!!S&&stale===S;$('live').classList.toggle('old',!watch&&old);
+  $('live').hidden=!watch&&(!S||local&&!old);$('live').textContent=!watch?old?local?t.staleF:t.stale:t.off:watch.miss>2?t.lost:t.live}
 async function look(w){
   if(watch!==w||w.busy)return;w.busy=true;clearTimeout(w.timer);
   try{const fs=await scan(w.roots),sig=signature(fs);w.miss=0;
