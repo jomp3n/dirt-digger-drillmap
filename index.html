@@ -101,7 +101,7 @@ const $=id=>document.getElementById(id),M=$('map');
 const T={
 no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save fra Dirt Digger, så får du hvert hull med lag, prøver, gullgrad og dybde til fjell.',
  s1:'Lagre og avslutt spillet, eller gå til menyen. Kopier denne adressen:',s2:'Trykk på den gule knappen, lim adressen inn i mappefeltet, trykk Enter og velg mappa «Sites».',s3:'Chrome spør om du vil laste opp filene. Det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',
- live:'Oppdateres når spillet lagrer',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',drop:'Vil du at kartet skal følge med mens du spiller? Dra mappa «Sites» hit fra Utforsker, og la fanen stå åpen. Da oppdateres kartet hver gang spillet lagrer.',copy:'Kopier',copied:'Kopiert',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Henter du spillkartet, huskes det i nettleseren din. Den kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
+ live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',drop:'Vil du at kartet skal følge med mens du spiller? Dra mappa «Sites» hit fra Utforsker, og la fanen stå åpen. Da oppdateres kartet hver gang spillet lagrer.',copy:'Kopier',copied:'Kopiert',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Henter du spillkartet, huskes det i nettleseren din. Den kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
  show:'Vis',est:'Anslag mellom hull',bg:'Spillkart',dig:'Graving',getmap:'Hent spillkartet',gethow:'Valgfritt, og bare én gang. Velg filen GranitePit-Windows.pak i spillmappa, under GranitePit\\Content\\Paks.',getting:'Henter kartet …',badpak:'Fant ikke kartet i den filen. Velg GranitePit-Windows.pak.',reading:'Leser gravingen fra saven',badter:'Kunne ikke lese terrenget i saven. Kanskje spillet har fått et nytt format.',cut:'gravd',fill:'fylt',nowalt:'moh. nå',lnd:'Brunt er gravd bort, gult er fylt på.',since:'Bakken ved hullet er senket',since0:'Bakken ved hullet er som da du boret.',up:'Bakken ved hullet er hevet',left:'m igjen til pay',inpay:'Du er nede i pay-laget.',below:'Pay-laget er gravd ut her.',mach:'Maskiner og pins',csv:'Lagre som CSV',all:'Alle hull',
  grade:'Gullgrad i pay (g/m³)',gm2:'Gull per m² bakke (g/m²)',mix:'Snitt fra bakken til fjell (g/m³)',bed:'Dybde til fjell (m)',top:'Dekke over pay (m)',thick:'Tykkelse på pay (m)',
  hole:'Hull',day:'dag',depth:'boret',above:'moh.',layers:'Lag nedover i hullet',samples:'Prøver',from:'Dybde (m)',mg:'Gull (mg)',gm3:'g/m³',wait:'ikke vasket',
@@ -111,7 +111,7 @@ no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save
  L:['matjord','silt (muck)','sand','grus','leire','forvitret skifer (fjell)','fyllmasse',,,'pay-grus (på fjellet)']},
 en:{title:'Drill map',h:'See your drill holes on a map',intro:'Pick a Dirt Digger save to see every hole with its layers, samples, gold grade and depth to bedrock.',
  s1:'Save and quit the game, or go to the menu. Copy this address:',s2:'Press the yellow button, paste the address into the folder field, press Enter and pick the “Sites” folder.',s3:'Chrome asks whether to upload the files. That only lets this page read them. Nothing is sent anywhere.',
- live:'Updates when the game saves',lost:'Automatic updates stopped. Drag the folder in again.',drop:'Want the map to keep up while you play? Drag the “Sites” folder here from File Explorer and leave this tab open. The map then updates every time the game saves.',copy:'Copy',copied:'Copied',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. If you load the game map, your browser remembers it. It cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
+ live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',lost:'Automatic updates stopped. Drag the folder in again.',drop:'Want the map to keep up while you play? Drag the “Sites” folder here from File Explorer and leave this tab open. The map then updates every time the game saves.',copy:'Copy',copied:'Copied',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. If you load the game map, your browser remembers it. It cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
  show:'Show',est:'Estimate between holes',bg:'Game map',dig:'Digging',getmap:'Load the game map',gethow:'Optional, and only once. Pick the file GranitePit-Windows.pak in the game folder, under GranitePit\\Content\\Paks.',getting:'Loading the map …',badpak:'No map found in that file. Pick GranitePit-Windows.pak.',reading:'Reading the digging from the save',badter:'Could not read the terrain in this save. The game may have a new format.',cut:'dug',fill:'filled',nowalt:'m above sea level now',lnd:'Brown is dug away, yellow is filled.',since:'The ground at the hole is lowered',since0:'The ground at the hole is as when you drilled.',up:'The ground at the hole is raised',left:'m left to the pay',inpay:'You are down in the pay.',below:'The pay is dug out here.',mach:'Machines and pins',csv:'Save as CSV',all:'All holes',
  grade:'Gold grade in the pay (g/m³)',gm2:'Gold per m² of ground (g/m²)',mix:'Average, surface to bedrock (g/m³)',bed:'Depth to bedrock (m)',top:'Cover over the pay (m)',thick:'Pay thickness (m)',
  hole:'Hole',day:'day',depth:'drilled',above:'above sea level',layers:'Layers down the hole',samples:'Samples',from:'Depth (m)',mg:'Gold (mg)',gm3:'g/m³',wait:'not washed',
@@ -171,18 +171,22 @@ async function scan(roots){const out=[];
   for(const e of roots)await walk(e,'',0);
   return out}
 const signature=fs=>fs.map(f=>f.webkitRelativePath+' '+stamp(f)).sort().join('|');
-function liveText(){$('live').hidden=!watch;if(watch)$('live').textContent=watch.miss>2?t.lost:t.live}
+function liveText(){$('live').hidden=!watch&&(!S||location.protocol==='file:');$('live').textContent=!watch?t.off:watch.miss>2?t.lost:t.live}
 async function look(w){
+  if(watch!==w||w.busy)return;w.busy=true;clearTimeout(w.timer);
   try{const fs=await scan(w.roots),sig=signature(fs);w.miss=0;
-    // read only when something changed and has then stood still between two looks: the game writes for ~10 s
-    if(watch===w&&sig!==w.sig&&sig===w.seen&&await load(fs,true))w.sig=sig;
+    // The game writes for ~10 s. Read once the files have stood still: since the last look, or for 6 s by their own time.
+    const still=sig===w.seen||Date.now()-Math.max(...fs.map(f=>f.lastModified))>6000;
+    if(watch===w&&sig!==w.sig&&still&&await load(fs,true))w.sig=sig;
     w.seen=sig}catch(x){w.miss++;console.warn(x)}
-  if(watch===w){liveText();setTimeout(look,5000,w)}}
+  w.busy=false;if(watch===w){liveText();w.timer=setTimeout(look,5000,w)}}
+// Chrome slows the timer in a tab behind the game, so look at once when the tab is shown again
+for(const e of['visibilitychange','focus','pageshow'])addEventListener(e,()=>{if(watch&&!document.hidden)look(watch)},true);
 async function dropped(roots,files){
   watch=null;liveText();let fs;
   try{fs=await scan(roots)}catch(x){console.warn(x);return load(files)} // file:// can't read a dropped folder
   if(!fs.length)return load(files);
-  if(await load(fs)){const sig=signature(fs);watch={roots,sig,seen:sig,miss:0};liveText();setTimeout(look,5000,watch)}}
+  if(await load(fs)){const sig=signature(fs);watch={roots,sig,seen:sig,miss:0};liveText();watch.timer=setTimeout(look,5000,watch)}}
 function refresh(i){ // same site, newer save: keep the view, the chosen hole and the layers
   const old=S,n=saves[i];if(stamp(old.tf)===stamp(n.tf)&&+old.saved===+n.saved){saves[i]=old;options(i);return}
   n.dug=old.dug;S=n;if(!n.holes.some(h=>h.id===sel))sel=best(n);
