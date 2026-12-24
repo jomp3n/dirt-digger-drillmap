@@ -10,6 +10,8 @@ See the holes you have drilled in Dirt Digger on a map, with layers, samples, go
 
 You can also press **Pick the Sites folder**. Then you load the save again yourself to update the map.
 
+Pressing F5 keeps the map, but Chrome drops the page's access to the folder, so drag `Sites` in again to keep it updating.
+
 ## What it shows
 
 - Every hole, coloured by grade, gold per m², cover over the pay, pay thickness or depth to bedrock
@@ -24,6 +26,6 @@ You can load the game's own map as the background from your installed game (`Gra
 
 ## Privacy
 
-The page reads your save in your own browser and never changes it. Nothing is uploaded.
+The page reads your save in your own browser and never changes it. Nothing is uploaded. Your browser remembers the map while the tab is open, and the game map if you load it.
 
 Tested with Dirt Digger 0.5.10.

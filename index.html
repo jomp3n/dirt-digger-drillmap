@@ -63,10 +63,13 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
 @media(max-width:820px){#fold{display:none}}
 @media(prefers-reduced-motion:reduce){#app,#side,#app.shut #side{transition:none}}
 #live.old{background:#f2c230;color:var(--ink);padding:5px 10px;border-radius:5px;font-weight:600}
+#lang{margin-left:auto}#drop{border:2px dashed #9aa193;border-radius:8px;background:#fff;padding:26px 18px;text-align:center;margin:18px 0}#drop b{display:block;font-size:19px;margin-bottom:4px}
+.over #drop{border-color:#d9a400;background:#fdf0c2}.over #mapbox{outline:4px solid #f2c230;outline-offset:-4px}
 </style>
 </head>
 <body>
 <header>
+  <button id="back" type="button" hidden></button>
   <h1 data-t="title"></h1><span id="site"></span>
   <select id="pick" aria-label="Save" hidden></select>
   <span id="live" role="status" hidden></span>
@@ -75,16 +78,18 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
 </header>
 <div id="err" role="alert" hidden></div>
 <div id="start"><div>
+  <p id="cont" hidden><button id="contb" class="main" type="button" data-t="cont"></button></p>
   <h2 data-t="h"></h2>
   <p data-t="intro"></p>
   <ol>
-    <li><span data-t="s1"></span><br><code id="path">%LOCALAPPDATA%\GranitePit\Saved\SaveGames</code> <button id="copy" type="button" data-t="copy"></button></li>
-    <li><span data-t="s2"></span></li>
-    <li><span data-t="s3"></span></li>
+    <li><span id="s1" data-t="s1"></span><br><code id="path">%LOCALAPPDATA%\GranitePit\Saved\SaveGames</code> <button id="copy" type="button" data-t="copy"></button></li>
+    <li><span id="s2" data-t="s2"></span></li>
+    <li id="s3"><span data-t="s3"></span></li>
   </ol>
-  <p><label class="file main"><span data-t="dir"></span><input type="file" id="dir" webkitdirectory></label>
+  <div id="drop" hidden><b data-t="zone"></b><span data-t="drop"></span></div>
+  <p id="nodrag" data-t="nodrag" hidden></p>
+  <p><label class="file main" id="dirl"><span data-t="dir"></span><input type="file" id="dir" webkitdirectory></label>
      <label class="file"><span data-t="one"></span><input type="file" id="one" accept=".json,application/json"></label></p>
-  <p id="drop" data-t="drop" hidden></p>
   <p class="dim" data-t="priv"></p>
 </div></div>
 <div id="app" hidden>
@@ -112,7 +117,7 @@ const $=id=>document.getElementById(id),M=$('map');
 const T={
 no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save fra Dirt Digger, så får du hvert hull med lag, prøver, gullgrad og dybde til fjell.',
  s1:'Lagre og avslutt spillet, eller gå til menyen. Kopier denne adressen:',s2:'Trykk på den gule knappen, lim adressen inn i mappefeltet, trykk Enter og velg mappa «Sites».',s3:'Chrome spør om du vil laste opp filene. Det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',
- live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',stale:'Spillet har lagret på nytt. Dra mappa «Sites» hit for å oppdatere kartet.',staleF:'Spillet har lagret på nytt. Hent saven på nytt.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',drop:'Vil du at kartet skal følge med mens du spiller? Dra mappa «Sites» hit fra Utforsker, og la fanen stå åpen. Da oppdateres kartet hver gang spillet lagrer.',copy:'Kopier',copied:'Kopiert',close:'Lukk',fold:'Skjul hullinfo',unfold:'Vis hullinfo',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Henter du spillkartet, huskes det i nettleseren din. Den kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
+ live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',stale:'Spillet har lagret på nytt. Dra mappa «Sites» hit for å oppdatere kartet.',staleF:'Spillet har lagret på nytt. Hent saven på nytt.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',zone:'Slipp mappa «Sites» her',drop:'La fanen stå åpen, så oppdateres kartet hver gang spillet lagrer.',w1:'Kopier denne adressen, og lim den inn i adressefeltet i Utforsker:',w2:'Dra mappa «Sites» derfra og hit.',nodrag:'Får du ikke til å dra den? Velg mappa i stedet. Da oppdateres ikke kartet av seg selv. Chrome spør om du vil laste opp filene, men det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',back:'Tilbake',cont:'Til kartet igjen',kept:'Kartet er husket. Dra mappa «Sites» hit, så følger det med igjen.',copy:'Kopier',copied:'Kopiert',close:'Lukk',fold:'Skjul hullinfo',unfold:'Vis hullinfo',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Nettleseren husker kartet mens fanen er åpen, og spillkartet hvis du henter det. Siden kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
  show:'Vis',est:'Anslag mellom hull',bg:'Spillkart',dig:'Graving',getmap:'Hent spillkartet',gethow:'Valgfritt, og bare én gang. Velg filen GranitePit-Windows.pak i spillmappa, under GranitePit\\Content\\Paks.',getting:'Henter kartet …',badpak:'Fant ikke kartet i den filen. Velg GranitePit-Windows.pak.',reading:'Leser gravingen fra saven',badter:'Kunne ikke lese terrenget i saven. Kanskje spillet har fått et nytt format.',cut:'gravd',fill:'fylt',nowalt:'moh. nå',lnd:'Brunt er gravd bort, gult er fylt på.',since:'Bakken ved hullet er senket',since0:'Bakken ved hullet er som da du boret.',up:'Bakken ved hullet er hevet',left:'m igjen til pay',inpay:'Du er nede i pay-laget.',below:'Pay-laget er gravd ut her.',mach:'Maskiner og pins',csv:'Lagre som CSV',all:'Alle hull',
  grade:'Gullgrad i pay (g/m³)',gm2:'Gull per m² bakke (g/m²)',mix:'Snitt fra bakken til fjell (g/m³)',bed:'Dybde til fjell (m)',top:'Dekke over pay (m)',thick:'Tykkelse på pay (m)',
  hole:'Hull',day:'dag',depth:'boret',above:'moh.',layers:'Lag nedover i hullet',samples:'Prøver',from:'Dybde (m)',mg:'Gull (mg)',gm3:'g/m³',wait:'ikke vasket',
@@ -122,7 +127,7 @@ no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save
  L:['matjord','silt (muck)','sand','grus','leire','forvitret skifer (fjell)','fyllmasse',,,'pay-grus (på fjellet)']},
 en:{title:'Drill map',h:'See your drill holes on a map',intro:'Pick a Dirt Digger save to see every hole with its layers, samples, gold grade and depth to bedrock.',
  s1:'Save and quit the game, or go to the menu. Copy this address:',s2:'Press the yellow button, paste the address into the folder field, press Enter and pick the “Sites” folder.',s3:'Chrome asks whether to upload the files. That only lets this page read them. Nothing is sent anywhere.',
- live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',stale:'The game has saved again. Drag the “Sites” folder here to update the map.',staleF:'The game has saved again. Load the save again.',lost:'Automatic updates stopped. Drag the folder in again.',drop:'Want the map to keep up while you play? Drag the “Sites” folder here from File Explorer and leave this tab open. The map then updates every time the game saves.',copy:'Copy',copied:'Copied',close:'Close',fold:'Hide hole info',unfold:'Show hole info',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. If you load the game map, your browser remembers it. It cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
+ live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',stale:'The game has saved again. Drag the “Sites” folder here to update the map.',staleF:'The game has saved again. Load the save again.',lost:'Automatic updates stopped. Drag the folder in again.',zone:'Drop the “Sites” folder here',drop:'Leave this tab open and the map updates every time the game saves.',w1:'Copy this address and paste it into the address bar in File Explorer:',w2:'Drag the “Sites” folder from there to this page.',nodrag:'Can’t drag it? Pick the folder instead. The map then does not update by itself. Chrome asks whether to upload the files, but that only lets this page read them. Nothing is sent anywhere.',back:'Back',cont:'Back to the map',kept:'Map remembered. Drag the “Sites” folder here to keep it updating.',copy:'Copy',copied:'Copied',close:'Close',fold:'Hide hole info',unfold:'Show hole info',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. Your browser remembers the map while the tab is open, and the game map if you load it. The page cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
  show:'Show',est:'Estimate between holes',bg:'Game map',dig:'Digging',getmap:'Load the game map',gethow:'Optional, and only once. Pick the file GranitePit-Windows.pak in the game folder, under GranitePit\\Content\\Paks.',getting:'Loading the map …',badpak:'No map found in that file. Pick GranitePit-Windows.pak.',reading:'Reading the digging from the save',badter:'Could not read the terrain in this save. The game may have a new format.',cut:'dug',fill:'filled',nowalt:'m above sea level now',lnd:'Brown is dug away, yellow is filled.',since:'The ground at the hole is lowered',since0:'The ground at the hole is as when you drilled.',up:'The ground at the hole is raised',left:'m left to the pay',inpay:'You are down in the pay.',below:'The pay is dug out here.',mach:'Machines and pins',csv:'Save as CSV',all:'All holes',
  grade:'Gold grade in the pay (g/m³)',gm2:'Gold per m² of ground (g/m²)',mix:'Average, surface to bedrock (g/m³)',bed:'Depth to bedrock (m)',top:'Cover over the pay (m)',thick:'Pay thickness (m)',
  hole:'Hole',day:'day',depth:'drilled',above:'above sea level',layers:'Layers down the hole',samples:'Samples',from:'Depth (m)',mg:'Gold (mg)',gm3:'g/m³',wait:'not washed',
@@ -168,8 +173,8 @@ async function load(files,live){
   if(live&&S&&!got.some(s=>s.dir===S.dir))return false; // caught half written: keep what is shown, try again
   if(!got.length){msg('bad');return false}
   saves=got.sort((a,b)=>b.saved-a.saved);
-  const at=live&&S?saves.findIndex(s=>s.dir===S.dir):-1;if(at>=0){refresh(at);return true}
-  const i=saves.findIndex(s=>s.holes.length);show(i<0?0:i);return true
+  const at=S?saves.findIndex(s=>s.dir===S.dir&&(live||s.name===S.name)):-1;if(at>=0){if(!live)place(false);refresh(at);keepMap();return true}
+  const i=saves.findIndex(s=>s.holes.length);show(i<0?0:i);keepMap();return true
 }
 /* ---- keeping up with the game: a dropped folder can be read again after each save (not from file://) ---- */
 let watch=null; // {roots,sig,seen,miss}
@@ -185,8 +190,8 @@ const signature=fs=>fs.map(f=>f.webkitRelativePath+' '+stamp(f)).sort().join('|'
 // Files picked with the button can't be read again once the game has replaced them: that tells us the map is out of date
 let stale=null;
 setInterval(async()=>{const s=S;if(watch||!s||!s.mf||stale===s)return;try{await s.mf.slice(0,1).arrayBuffer()}catch{if(S===s){stale=s;liveText()}}},5000);
-function liveText(){const local=location.protocol==='file:',old=!!S&&stale===S;$('live').classList.toggle('old',!watch&&old);
-  $('live').hidden=!watch&&(!S||local&&!old);$('live').textContent=!watch?old?local?t.staleF:t.stale:t.off:watch.miss>2?t.lost:t.live}
+function liveText(){const local=location.protocol==='file:',old=!!S&&stale===S,kept=!!S&&!S.mf&&!local;$('live').classList.toggle('old',!watch&&(old||kept));$('again').hidden=home||!!watch;
+  $('live').hidden=home||!watch&&(!S||local&&!old);$('live').textContent=!watch?kept?t.kept:old?local?t.staleF:t.stale:t.off:watch.miss>2?t.lost:t.live}
 async function look(w){
   if(watch!==w||w.busy)return;w.busy=true;clearTimeout(w.timer);
   try{const fs=await scan(w.roots),sig=signature(fs);w.miss=0;
@@ -208,11 +213,15 @@ function refresh(i){ // same site, newer save: keep the view, the chosen hole an
   msg(n.holes.length?null:'none');options(i);render();
   if(!mapImg||!old.holes.length&&n.holes.length)background();
   if(n.tf&&(!n.dug||stamp(old.tf)!==stamp(n.tf)))digging(n,true)}
-let err=null;function msg(k){err=k;$('err').hidden=!k;$('err').textContent=k?t[k]:''}
+let err=null;function msg(k){err=k;$('err').hidden=!k||home&&!!S&&k==='none';$('err').textContent=k?t[k]:''}
 const best=s=>s.holes.length?s.holes.reduce((a,b)=>(b.grade||0)>(a.grade||0)?b:a).id:null;
-function options(i){$('pick').hidden=saves.length<2;$('pick').innerHTML=saves.map((s,j)=>`<option value="${j}"${j==i?' selected':''}>${esc(s.name)} (${s.holes.length})</option>`).join('')}
+let home=true; // on the start page; the map stays loaded behind it
+function place(h){home=h;$('start').hidden=!h;$('app').hidden=h;$('back').hidden=$('site').hidden=h;$('cont').hidden=!h||!S;$('pick').hidden=h||saves.length<2;if(h)$('err').hidden=true;liveText()}
+$('back').onclick=()=>{place(true);keepView();$('contb').focus()};
+$('contb').onclick=()=>{place(false);msg(S.holes.length?null:'none');draw();keepView()};
+function options(i){$('pick').hidden=home||saves.length<2;$('pick').innerHTML=saves.map((s,j)=>`<option value="${j}"${j==i?' selected':''}>${esc(s.name)} (${s.holes.length})</option>`).join('')}
 function show(i){S=saves[i];sel=best(S);
-  msg(S.holes.length?null:'none');$('start').hidden=true;$('app').hidden=false;$('again').hidden=false;
+  msg(S.holes.length?null:'none');place(false);
   options(i);
   $('digl').hidden=!S.dug;fit();render();background();if(S.tf&&!S.dug)digging(S)}
 function range(){const v=S.holes.map(h=>h[mode]).filter(x=>x!=null);return v.length?[Math.min(...v),Math.max(...v)]:[0,1]}
@@ -291,16 +300,18 @@ async function digging(s,quiet){
       chunks.set(cx+','+cy,{cx,cy,dz,al,nn});
       if(performance.now()-last>150){last=performance.now();note(80+Math.round((c0-c)/c0*20));await new Promise(r=>setTimeout(r))}}
     if(p>total)throw Error('terrain length');
-    // paint: east = -x, north = +y
-    let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const h of chunks.values()){a=Math.min(a,h.cx);b=Math.max(b,h.cx);c=Math.min(c,h.cy);e=Math.max(e,h.cy)}
+    s.dug=paintDug(s,chunks);
+  }catch(x){console.warn(x);if(S===s&&!(watch&&x.name==='NotReadableError'))msg('badter')}
+  if(S===s){$('read').hidden=true;$('digl').hidden=!s.dug;render();keepMap()}
+}
+function paintDug(s,chunks){ // east = -x, north = +y
+    const Q=16;    let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const h of chunks.values()){a=Math.min(a,h.cx);b=Math.max(b,h.cx);c=Math.min(c,h.cy);e=Math.max(e,h.cy)}
     const f=Math.max(1,Math.ceil(Math.max(b-a+1,e-c+1)*Q/8192)),cv=document.createElement('canvas');cv.width=Math.ceil((b-a+1)*Q/f);cv.height=Math.ceil((e-c+1)*Q/f);const g=cv.getContext('2d'),tile=document.createElement('canvas');tile.width=tile.height=Q;const tg=tile.getContext('2d');
     for(const h of chunks.values()){const im=tg.createImageData(Q,Q);let any=0;
       for(let j=0;j<Q;j++)for(let i=0;i<Q;i++){const v=h.dz[j*Q+i];if(Math.abs(v)<.08)continue;any=1;const o=4*((Q-1-j)*Q+Q-1-i),q=Math.min(1,Math.abs(v)/6),k=v<0?[176-90*q,122-60*q,78-40*q,185+60*q]:[226-30*q,186-50*q,112-50*q,170+60*q];for(let m=0;m<4;m++)im.data[o+m]=k[m]}
       if(any){tg.putImageData(im,0,0);g.drawImage(tile,(b-h.cx)*Q/f,(e-h.cy)*Q/f,Q/f,Q/f)}}
     const o=s.utm?[452000,7012000]:[0,0];
-    s.dug={cv,x:o[0]-(b+1)*8,y:o[1]+(e+1)*8,w:(b-a+1)*8,h:(e-c+1)*8,chunks,o};
-  }catch(x){console.warn(x);if(S===s&&!(watch&&x.name==='NotReadableError'))msg('badter')}
-  if(S===s){$('read').hidden=true;$('digl').hidden=!s.dug;render()}
+    return{cv,x:o[0]-(b+1)*8,y:o[1]+(e+1)*8,w:(b-a+1)*8,h:(e-c+1)*8,chunks,o};
 }
 function ground(x,y){const D=S.dug;if(!D)return null;const wx=(D.o[0]-x)*2,wy=(y-D.o[1])*2,i=Math.floor(wx),j=Math.floor(wy),h=D.chunks.get(Math.floor(i/16)+','+Math.floor(j/16));if(!h)return null;const k=(j&15)*16+(i&15);return h.nn[k]?{dz:h.dz[k],alt:h.al[k]}:null}
 function paint(){const c=$('bg'),[w,h]=size(),q=devicePixelRatio||1;if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){c.width=Math.round(w*q);c.height=Math.round(h*q)}
@@ -343,7 +354,7 @@ function list(){const c=[['id',t.hole],['grade','g/m³'],['gm2','g/m²'],['top',
   rows.map(o=>`<tr data-id="${o.id}" class="${o.id===sel?'on':''}">${c.map(([q])=>`<td>${q=='id'?dh(o.id):num(o[q],dec(q))}</td>`).join('')}</tr>`).join('')}
 function render(){
   document.documentElement.lang=lang=='no'?'nb':'en';document.title=t.title+' – Dirt Digger';
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=lang=='no'?'English':'Norsk';if(err)msg(err);liveText();$('getx').title=t.close;$('getx').setAttribute('aria-label',t.close);side();
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=lang=='no'?'English':'Norsk';if(err)msg(err);liveText();$('getx').title=t.close;$('getx').setAttribute('aria-label',t.close);side();$('back').textContent='‹ '+t.back;
   $('mode').innerHTML=MODES.map(m=>`<option value="${m}"${m==mode?' selected':''}>${t[m]}</option>`).join('');
   if(!S)return;
   $('site').textContent=`${S.name}, ${S.holes.length} ${t.holes}, ${S.saved.toLocaleString(lang=='no'?'nb-NO':'en-GB',{dateStyle:'medium',timeStyle:'short'})}`;
@@ -372,6 +383,30 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('path').te
 $('csv').onclick=()=>{const k=['id','x','y','wx','wy','day','alt','depth','top','thick','bed','grade','gm2','mix'],s=k.map(q=>({x:'east_m',y:'north_m',wx:'world_x_m',wy:'world_y_m',alt:'elevation_m',depth:'drilled_m',top:'cover_m',thick:'pay_thickness_m',bed:'bedrock_m',grade:'pay_g_m3',gm2:'gold_g_m2',mix:'average_g_m3'})[q]||q).join(';')+'\r\n'+S.holes.map(h=>k.map(q=>h[q]==null?'':typeof h[q]=='number'&&!Number.isInteger(h[q])?(lang=='no'?h[q].toFixed(3).replace('.',','):h[q].toFixed(3)):h[q]).join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+s],{type:'text/csv'}));a.download='drill-holes.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('list').onclick=e=>{const b=e.target.closest('[data-k]'),r=e.target.closest('[data-id]');if(b){const k=b.dataset.k;sort=[k,sort[0]==k?-sort[1]:k=='id'||k=='top'||k=='bed'?1:-1];list()}else if(r)pickHole(r.dataset.id)};
+/* ---- F5 keeps the map: holes and view in sessionStorage (written at once), the digging in this browser's database until the tab is closed ---- */
+let tab=null;const BOX=['est','bgc','dig','mach'];
+const hold=()=>navigator.locks?.request('tab:'+tab,()=>new Promise(()=>{})); // tells other tabs that this copy is in use
+function keepView(){if(!tab||!S)return;try{sessionStorage.setItem('dd-tab',JSON.stringify({tab,home,view,sel,mode,sort,lang,noAsk,box:BOX.map(b=>$(b).checked)}))}catch{}}
+async function keepMap(){
+  if(!tab){tab=Date.now()+'-'+Math.random().toString(36).slice(2);hold()}
+  keepView();
+  try{sessionStorage.setItem('dd-map',JSON.stringify({at:saves.indexOf(S),saves:saves.map(({tf,mf,dug,...s})=>s)}))}catch(x){console.warn(x)}
+  const v=saves.filter(s=>s.dug).map(s=>({dir:s.dir,name:s.name,chunks:s.dug.chunks}));if(!v.length)return;
+  try{await dbdo('readwrite',o=>o.put(v,'tab:'+tab))}catch(x){console.warn(x)}}
+addEventListener('pagehide',keepView);addEventListener('visibilitychange',()=>{if(document.hidden)keepView()});
+async function restore(){
+  let k=null;try{k=JSON.parse(sessionStorage.getItem('dd-tab'))}catch{}
+  const again=document.wasDiscarded||performance.getEntriesByType('navigation')[0]?.type!=='navigate';
+  if(k&&again){if(T[k.lang]){lang=k.lang;t=T[lang];render()}
+    if(!k.home){$('start').hidden=true;
+      try{const v=JSON.parse(sessionStorage.getItem('dd-map'));let d=[];try{d=await dbdo('readonly',o=>o.get('tab:'+k.tab))||[]}catch(x){console.warn(x)}
+        if(v&&!S){tab=k.tab;hold();saves=v.saves.map(s=>{s.saved=new Date(s.saved);const g=d.find(g=>g.dir===s.dir&&g.name===s.name);if(g)s.dug=paintDug(s,g.chunks);return s});
+          mode=k.mode;sort=k.sort;noAsk=k.noAsk;BOX.forEach((b,i)=>$(b).checked=k.box[i]);
+          show(v.at);view=k.view;sel=k.sel;draw();detail();list()}}catch(x){console.warn(x)}
+      if(!S)place(true)}}
+  try{const used=navigator.locks?(await navigator.locks.query()).held.map(l=>l.name):null; // forget maps from closed tabs
+    if(used)for(const q of await dbdo('readonly',o=>o.getAllKeys()))if(String(q).startsWith('tab:')&&q!=='tab:'+tab&&!used.includes(q))await dbdo('readwrite',o=>o.delete(q))}catch(x){console.warn(x)}
+}
 let drag=null;
 function zoom(f,cx,cy){const[w,h]=size();cx??=w/2;cy??=h/2;const k=Math.max(.05,Math.min(60,view.k*f)),wx=view.x+(cx-w/2)/view.k,wy=view.y+(cy-h/2)*sy()/view.k;view={k,x:wx-(cx-w/2)/k,y:wy-(cy-h/2)*sy()/k};draw()}
 M.addEventListener('wheel',e=>{e.preventDefault();const r=M.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -380,11 +415,11 @@ M.onpointermove=e=>{if(!drag)return;const a=e.clientX-drag.x,b=e.clientY-drag.y;
 M.onpointerup=()=>{if(drag&&!drag.m&&drag.id)pickHole(drag.id);drag=null};M.onpointercancel=()=>drag=null;
 M.onkeydown=e=>{const g=e.target.closest('.hole');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pickHole(g.dataset.id);M.querySelector(`[data-id="${g.dataset.id}"]`)?.focus()}};
 $('zi').onclick=()=>zoom(1.4);$('zo').onclick=()=>zoom(1/1.4);$('zf').onclick=()=>{fit();draw()};
-addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const files=[...e.dataTransfer.files],roots=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
+let over=0;addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('over');clearTimeout(over);over=setTimeout(()=>document.body.classList.remove('over'),200)});addEventListener('drop',e=>{e.preventDefault();const files=[...e.dataTransfer.files],roots=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
   if(roots.some(r=>r.isDirectory))dropped(roots,files);else if(files.length){watch=null;liveText();load(files)}});
-$('drop').hidden=location.protocol==='file:';
+if(location.protocol!=='file:'){$('drop').hidden=$('nodrag').hidden=false;$('s3').hidden=true;$('s1').dataset.t='w1';$('s2').dataset.t='w2';$('dirl').classList.remove('main')}
 new ResizeObserver(()=>draw()).observe($('mapbox'));
-render();
+render();restore();
 }
 </script>
 </body>
