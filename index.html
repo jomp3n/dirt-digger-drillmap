@@ -64,6 +64,25 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
 @media(prefers-reduced-motion:reduce){#app,#side,#app.shut #side{transition:none}}
 #live.old{background:#f2c230;color:var(--ink);padding:5px 10px;border-radius:5px;font-weight:600}
 #lang{margin-left:auto}#drop{border:2px dashed #9aa193;border-radius:8px;background:#fff;padding:26px 18px;text-align:center;margin:18px 0}#drop b{display:block;font-size:19px;margin-bottom:4px}
+#cut{font:inherit;width:72px;min-height:38px;padding:6px 8px;border-radius:5px;border:1px solid #9aa193}
+#tip{position:absolute;left:12px;right:64px;top:12px;width:fit-content;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#lays{position:relative}#lays summary{border:1px solid #9aa193;border-radius:5px;padding:7px 13px;cursor:pointer;background:#fff}#lays summary:hover{background:#f1f3ec}#lays>div{position:absolute;z-index:5;top:calc(100% + 4px);left:0;width:max-content;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 20px #0003;padding:10px 14px;display:grid;gap:9px}
+#help{border:0;border-radius:8px;padding:0;width:min(680px,94vw);max-height:88vh;color:var(--ink)}#help::backdrop{background:#0007}#helpt{padding:20px 24px}#helpt h2{margin:0;font-size:24px}#helpt h3{margin:20px 0 6px;font-size:16px}#helpt dl{margin:0;display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:7px 16px}#helpt dt{font-weight:600}#helpt dd{margin:0}#helpt .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#helpt .top h2{flex:1}#helpt i{display:inline-block;width:16px;height:12px;margin-right:7px;border:1px solid #0003}#helpt .cols{display:flex;flex-wrap:wrap;gap:4px 18px}
+#spot{position:fixed;z-index:8;border-radius:7px;box-shadow:0 0 0 3px #f2c230,0 0 0 9999px #0008;pointer-events:none}
+#tourb{position:fixed;z-index:9;width:min(330px,calc(100vw - 24px));background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 8px 30px #0006}#tourb h2{margin:0;font-size:19px}#tourb p{margin:6px 0 12px}#tourb>div{display:flex;gap:8px;align-items:center}#tourb .dim{flex:1;font-size:13px}
+#advb{margin-left:auto}body:not(.adv) .adv{display:none!important}.big{font-size:18px;line-height:1.45;margin:10px 0}
+#extra .todo{padding-left:22px}#extra .todo li{margin:7px 0}#extra .todo label{display:flex;gap:8px;align-items:flex-start}#extra .todo input{margin-top:4px;flex:none}
+.pans{margin:10px 0;display:grid;gap:8px}.pans>div{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pans input{width:54px}.pans span{flex:1 0 auto;white-space:nowrap}.pans button{padding:2px 9px}
+.eco{display:grid;gap:7px;margin:8px 0}.eco label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}.eco input{width:92px}.eco label>span{display:grid;grid-template-columns:92px 74px;gap:6px;align-items:center}.eco .dim{font-size:13px}.eco input,.pans input{font:inherit;padding:4px 6px;border:1px solid #9aa193;border-radius:5px}
+#extra .left{display:flex;gap:8px;align-items:center;margin-top:8px}#extra .left i{width:160px;height:12px;background:linear-gradient(90deg,rgba(170,90,200,.59),rgba(80,20,130,.94))}
+#extra .form{display:grid;gap:8px;margin:8px 0}#extra .form>div{display:flex;flex-wrap:wrap;gap:8px 12px}#runw{width:70px}#extra .form>button{justify-self:start}
+#extra details{border-top:1px solid var(--line);padding:7px 0}#extra summary{cursor:pointer}#extra .bar2{margin:8px 0}
+#sec{border-top:1px solid var(--line);padding:6px 14px 8px;font-size:13px}#sech{display:flex;gap:10px;align-items:center}#sect{flex:1;color:var(--dim)}#secx{width:34px;min-height:30px;padding:0;justify-content:center;font-size:18px;border-color:transparent}
+#secs{display:block;width:100%;height:190px}#secs text{font:12px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+#seck{display:flex;flex-wrap:wrap;gap:2px 14px}#seck i{display:inline-block;width:14px;height:10px;margin-right:5px;border:1px solid #0003}
+#extra>div{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}#extra h3{margin-top:0}#extra p{margin:6px 0}#extra ul,#extra ol{margin:4px 0 12px;padding-left:20px}#rate,#runw{font:inherit;width:72px;padding:4px 6px;border:1px solid #9aa193;border-radius:5px}
+.pen #map,.pen .hole{cursor:crosshair}
+#area{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}#area p{margin:8px 0}
 .over #drop{border-color:#d9a400;background:#fdf0c2}.over #mapbox{outline:4px solid #f2c230;outline-offset:-4px}
 </style>
 </head>
@@ -74,6 +93,7 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
   <select id="pick" aria-label="Save" hidden></select>
   <span id="live" role="status" hidden></span>
   <span id="again" hidden><label class="file"><span data-t="other"></span><input type="file" id="dir2" webkitdirectory></label></span>
+  <button id="helpb" type="button" data-t="help" hidden></button>
   <button id="lang" type="button"></button>
 </header>
 <div id="err" role="alert" hidden></div>
@@ -92,53 +112,75 @@ th{font-weight:600;color:var(--dim)}th button{all:unset;cursor:pointer;text-deco
      <label class="file"><span data-t="one"></span><input type="file" id="one" accept=".json,application/json"></label></p>
   <p class="dim" data-t="priv"></p>
 </div></div>
+<dialog id="help"><div id="helpt"></div></dialog>
+<div id="spot" hidden></div><div id="tourb" role="dialog" aria-labelledby="tourh" hidden></div>
 <div id="app" hidden>
   <div id="left">
     <div class="bar">
       <label><span data-t="show"></span><select id="mode"></select></label>
-      <label><input type="checkbox" id="est"><span data-t="est"></span></label>
-      <label id="bgl" hidden><input type="checkbox" id="bgc" checked><span data-t="bg"></span></label>
-      <label id="digl" hidden><input type="checkbox" id="dig" checked><span data-t="dig"></span></label>
-      <label><input type="checkbox" id="mach" checked><span data-t="mach"></span></label>
-      <button id="csv" type="button" data-t="csv"></button>
+      <label class="adv"><span data-t="cut"></span><input type="number" id="cut" min="0.1" max="50" step="0.1" value="1"> g/m³</label>
+      <label id="gol"><input type="checkbox" id="go"><span data-t="go"></span></label>
+      <label id="planl"><input type="checkbox" id="plan"><span data-t="plan"></span></label>
+      <label id="cashl"><input type="checkbox" id="cash"><span data-t="cash"></span></label>
+      <details id="lays"><summary data-t="lay"></summary><div>
+        <label id="digl" hidden><input type="checkbox" id="dig" checked><span data-t="dig"></span></label>
+        <label id="bgl" hidden><input type="checkbox" id="bgc" checked><span data-t="bg"></span></label>
+        <label><input type="checkbox" id="mach" checked><span data-t="mach"></span></label>
+        <label id="townl" hidden><input type="checkbox" id="town" checked><span data-t="towns"></span></label>
+        <label><input type="checkbox" id="est"><span data-t="est"></span></label>
+        <label><input type="checkbox" id="sug"><span data-t="sug"></span></label>
+        <label class="adv"><input type="checkbox" id="rest"><span data-t="rest"></span></label></div></details>
+      <button id="pen" class="adv" type="button" data-t="draw"></button>
+      <button id="penl" class="adv" type="button" data-t="secb"></button>
+      <button id="advb" type="button"></button>
     </div>
     <div id="get" hidden><label class="file main"><span data-t="getmap"></span><input type="file" id="pak" accept=".pak"></label><span id="gett" data-t="gethow"></span><button id="getx" type="button">×</button></div>
     <div id="mapbox"><canvas id="bg"></canvas><svg id="map" role="group"></svg><div id="read" hidden></div>
+      <div id="tip" hidden><span id="tipt"></span><button id="pdone" class="main" type="button" data-t="done"></button><button id="pundo" type="button" data-t="undo"></button><button id="pstop" type="button" data-t="cancel"></button></div>
       <button id="fold" type="button" aria-controls="side"></button>
       <div id="zoom"><button id="zi" type="button" aria-label="Zoom in">+</button><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zf" type="button" aria-label="Fit">⤢</button></div>
     </div>
+    <div id="sec" hidden><div id="sech"><b data-t="sec"></b><span id="sect"></span><button id="secx" type="button">×</button></div><svg id="secs"></svg><div id="seck"></div></div>
     <div id="legend"><b id="lt"></b><div><div id="ramp"></div><div id="ends"><span id="lo"></span><span id="hi"></span></div></div><div id="ln" class="dim"></div></div>
   </div>
-  <div id="side"><div id="in"><div id="detail"></div><h3 data-t="all"></h3><div class="scroll"><table id="list"></table></div></div></div>
+  <div id="side"><div id="in"><div id="area" hidden></div><div id="extra"></div><div id="detail"></div><h3 data-t="all"></h3><div class="scroll"><table id="list"></table></div><p class="adv"><button id="csv" type="button" data-t="csv"></button></p><div id="plants" class="adv"></div></div></div>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id),M=$('map');
 const T={
-no:{title:'Borehullkart',h:'Se borehullene dine på et kart',intro:'Velg en save fra Dirt Digger, så får du hvert hull med lag, prøver, gullgrad og dybde til fjell.',
+no:{title:'Borehullkart',cut:'Gull teller fra',draw:'Tegn område',tipd:'Klikk på kartet for å sette hjørner. Trykk Ferdig når du har minst tre.',undo:'Angre',done:'Ferdig',cancel:'Avbryt',area:'Området',clear:'Fjern området',a_size:'m² flate',"lay": "Vis på kartet", "towns": "Butikk og salgssteder", "pn": ["Materialtomt", "Butikk (maskiner)", "Gullkjøper", "Bank", "Bensinstasjon"], "sell_q": "Jeg vil selge tailings", "sell_d": "Da teller kjørelengden til materialtomta med når plassene velges.", "y_d": "m til materialtomta", "sell_h": "Salg av tailings", "sell_own": "Tailings fra verkene dine har omtrent", "sell_g": "g gull per m³.", "sell_rich": "Det er over 0,1 g/m³, så lever dem i båsen RICH PAY. Der får du $6 per m³ pluss betalt for gullet:", "sell_lean": "Det er under 0,1 g/m³, så de hører hjemme i båsen TAILINGS:", "sell_load": "per lass på", "sell_mix": "Dette er et anslag. Følger det med dekke når du graver, blir det mindre gull i lasset.", "sell_any": "Har tailings mer enn 0,1 g gull per m³, betaler båsen RICH PAY $6 per m³ pluss gullet. Ellers betaler båsen TAILINGS $3 per m³.", "sell_p": "Andre båser: matjord $13, grus $14,50 og sand $10,50 per m³. Feil bås gir bare halv pris. Prisene er fra versjon 0.5.13 og kan endre seg.", "help": "Hjelp", "tour": "Vis omvisningen", "hh": "Hjelp", "h_do": "Hva vil du gjøre?", "h_words": "Hva betyr ordene?", "next": "Neste", "prev": "Forrige", "skip": "Hopp over", "end": "Ferdig", "dos": [["Finne ut hvor jeg skal begynne", "Huk av for «Planlegg gruva». Velg hva du skal grave, så foreslår kartet plass til vaskeverket og sier hvorfor. Du kan også velge plassen selv."], ["Se hvor dypt jeg må grave", "Klikk på et hull, eller pek på kartet. Da ser du hvor høyt gullet og fjellet ligger."], ["Regne på et område", "Trykk «Tegn område» og klikk hjørnene. Du får m³, gull og antall lass."], ["Se bakken fra siden", "Trykk «Tegn snitt» og klikk to steder på kartet."], ["Finne ut hvor jeg skal bore", "Åpne «Vis på kartet» og huk av for «Borforslag»."], ["Sjekke om jeg har glemt gull", "Åpne «Vis på kartet» og huk av for «Gull igjen»."], ["Starte uten borehull", "Huk av for «Kom i gang». Der er en liste for de første timene, og du kan legge inn prøver fra panna."], ["Se hva jeg tjener", "Huk av for «Penger». Du ser inntekt i timen og hvor lenge du må spare til noe."], ["Selge tailings", "Huk av for «Planlegg gruva» og så «Jeg vil selge tailings»."]], "words": [["Dekke", "Massen over gullet. Den må bort først."], ["Gullgrus", "Grusen med nok gull, fra der gullet starter og ned til fjellet. Det er denne du kjører til vaskeverket."], ["Gull teller fra", "Du bestemmer hvor mye gull grusen må ha for å telle. Høyere tall gir mindre, men rikere grus."], ["g/m³", "Gram gull i én kubikkmeter masse."], ["t/h", "Tonn i timen, slik spillet oppgir vaskeverkene. Én m³ grus i bakken veier omtrent 1,9 tonn."], ["g per m² bakke", "Alt gullet under én kvadratmeter. Godt for å sammenligne hull."], ["Fjell", "Bunnen. Gullet ligger mest rett over fjellet."], ["moh.", "Høyde over havet. Bruk den sammen med laser og målestav."], ["Tailings", "Massen som kommer ut av vaskeverket. Litt gull følger alltid med."], ["Fyllmasse", "Masse som er tømt oppå bakken."], ["Anslag", "Mellom hullene regner kartet seg fram. Tettere hull gir sikrere tall."]], "cols": "Fargene på kartet", "colt": [["#b07a4e", "Gravd bort"], ["#e2ba70", "Fylt på"], ["#5a1482", "Gull igjen der du har gravd"], ["#3d8fc9", "Vann"], ["#1f5f99", "Butikk og salgssteder"]], "steps": [["mapbox", "Kartet", "Hver sirkel er et borehull. Mørkere farge betyr høyere tall. Klikk på et hull for å se mer om det. Rull for å zoome, og dra for å flytte kartet."], ["detail", "Hullet du har valgt", "Her ser du hvor mye dekke som må bort, hvor tykk gullgrusen er og hvor mye gull den har. Lenger ned er lagene i bakken."], ["mode", "Hva fargene viser", "Bytt mellom gullgrad, dekke, dybde til fjell og mer."], ["cut", "Gull teller fra", "Så mye gull må grusen ha for å telle som gullgrus. 1 g/m³ passer for de fleste."], ["gol", "Kom i gang", "Ny i Rags to Riches? Her er en liste for de første timene, og et sted å skrive inn prøver fra panna."], ["planl", "Planlegg gruva", "Foreslår hvor du bør starte å grave, og hvor vaskeverket kan stå lenge."], ["pen", "Tegneverktøy", "Tegn et område for å få m³ og antall lass, eller et snitt for å se bakken fra siden."], ["cashl", "Penger", "Regner ut hva du tjener i timen, og hvor lenge du må spare til neste maskin."], ["lays", "Vis på kartet", "Slå ting av og på, som graving, maskiner, butikker og borforslag."], ["advb", "Avansert", "Kartet starter med det viktigste. Trykk her når du vil ha flere tall og verktøy."], ["helpb", "Hjelp", "Her finner du forklaringer på ordene, og du kan ta omvisningen på nytt."]],"r_q": "Hva skal du grave?", "r_all": "All kjent gullgrus", "r_line": "Fra ett hull til et annet", "r_area": "Området jeg har tegnet", "r_from": "Fra", "r_to": "til", "r_w": "Bredde", "r_sum": "Gullgrus på strekningen", "r_suma": "Gullgrus i området", "r_sumall": "All kjent gullgrus som er igjen", "r_gap": "% av dette er ikke boret, så der kan det være mer eller mindre.", "r_none": "Fant ingen gullgrus igjen her.", "k_take": "Vaskeverket tar", "k_u": "tonn i timen (t/h)", "k_eq": "Det er omtrent", "k_eq2": "m³ i timen i bakken.", "k_own": "Anslått fra vaskeverkene i saven, medregnet tid de gikk uten masse. Skriv inn tallet fra panelet i spillet for et sikrere svar.", "k_tab": "Oppgitt i butikken: liten tauet 15–25 t/h, skjermverk 250 t/h, stort verk 400–600 t/h.", "k_ton": "tonn", "y_h": "Din plass", "y_btn": "Klikk på kartet", "y_now": "Klikk der verket skal stå …", "y_hole": "eller ved hull", "y_no": "velg", "y_del": "Fjern", "y_mark": "Din", "y_hint": "Vil du sette verket et annet sted, velg det her. Da ser du hva det betyr.", "z_ok": "Kan stå til alt er gravd", "z_edge": "m fra kanten av det du skal grave", "z_tight": "Trangt: verket står bare", "z_tight2": "m fra kanten. Regn med å la litt grus stå igjen mot verket.", "z_in": "Verket står på det du skal grave.", "z_until": "Du kan grave", "z_until2": "før verket må flyttes.", "z_reach": "Gravingen når verket med en gang, så det må flyttes tidlig.", "z_ends": "m fra der du starter", "z_ends2": "m fra der du slutter", "z_gold": "Det ligger omtrent", "z_gold2": "gull under plassen. Du får det først når verket er flyttet.", "w_h": "Hvorfor her", "c_first": "Best samlet av plassene kartet har prøvd. Snittvei til gullet er {a} m, mot {b} m på en vanlig plass rundt gullet.", "c_vs": "Mot V1", "c_far": "m lenger å kjøre", "c_near": "m kortere å kjøre", "c_wn": "m nærmere vann", "c_wf": "m lenger fra vann", "c_cl": "mindre gull på andre siden av vann", "c_cm": "mer gull på andre siden av vann", "c_yn": "m nærmere materialtomta", "c_yf": "m lenger fra materialtomta", "c_fl": "flatere bakke", "c_st": "skråere bakke", "c_mv": "må flyttes før alt er gravd", "c_lock": "gull blir liggende under verket", "c_same": "Nesten like god som V1.", "w_rule": "Kartet leter etter en plass utenfor det du skal grave, med kort vei til gullet, vann innen rekkevidde for pumpa, flat bakke og lite gull på andre siden av vann.","adv": "Avansert", "simp": "Enkel visning", "e_dig": "Fjern {a} m dekke. Under ligger {b} m gullgrus, ned til fjellet på {c} m.", "e_dig0": "Gullgrusen starter rett i toppen. Den er {b} m tykk, ned til fjellet på {c} m.", "e_nob": "Hullet nådde ikke fjellet, så bor dypere for å se hvor mye gullgrus det er. Dekket er {a} m.", "e_best": "Dette er et av de beste hullene dine.", "e_mid": "Omtrent som de fleste hullene dine.", "e_low": "Mindre gull enn i de fleste hullene dine.", "e_gold": "gram gull per m³ gullgrus", "e_plant": "Hvilket vaskeverk har du?", "e_p20": "Lite, tauet (20 t/h)", "e_p250": "Skjermverk (250 t/h)", "e_p500": "Stort verk (500 t/h)", "e_pown": "Som i saven din", "e_pdef": "Middels", "e_pset": "Eget tall", "e_sum": "Gullgrus nok til omtrent <b>{h} timer</b> med vaskeverket ({v} m³).", "e_width": "Feltet er {w} m bredt.", "e_start": "<b>Begynn ved hull {n}</b>, merket S på kartet. Der må du bare fjerne {c} m dekke, og du får mye gull for arbeidet.", "e_place": "Sett vaskeverket her", "e_v": "Se etter <b>V1</b> på kartet ({p}).", "e_stay": "Her kan det stå til alt er gravd.", "e_haul": "Det er omtrent {m} m å kjøre til gullet.", "e_drill": "<b>Bor ett hull der først.</b> Finner du gull, bør verket stå et annet sted.", "e_cross": "En del av gullet ligger på andre siden av vann, så du trenger bro eller omvei.", "e_under": "<b>Det ligger omtrent {g} gull under.</b> Det får du først når verket er flyttet.", "e_until": "Du kan grave i omtrent <b>{h} timer</b> før verket må flyttes.", "e_mine": "Vil du ha det et annet sted?", "e_more": "Trykk «Avansert» øverst for flere plasser, salg av tailings, tegning og flere tall.","q_avg": "Snitt", "q_here": "gull igjen her", "q_of": "grus med", "q_top": "Her ligger det mest", "q_in": "innen 10 m", "q_deep": "m under bakken", "q_scale": "gram gull under hver m² bakke", "q_pt": "Pek på det lilla for å se hvor tykk grusen er og hvor mye gull den har akkurat der.","go": "Kom i gang", "cash": "Penger", "camp": "Leiren", "g_h": "Kom i gang i Rags to Riches", "g_i": "Følg listen ovenfra. Punktene som kartet ser i saven, krysses av av seg selv.", "g_l": ["<b>Kjøp startpakken</b> ($2 500 av de $3 000 du har). Den ligger i menyen under EQUIPMENT CATALOG.", "<b>Vask prøver med panna</b> flere steder langs elva. Skriv dem inn under her.", "<b>Sett slusa</b> nær den beste prøven. Pumpa må stå innen 6 m fra vannet, og slusa innen 20 m fra pumpa.", "<b>Tøm slusa og selg gullet</b> til gullkjøperen i byen.", "<b>Lei boreriggen i ett døgn</b> (omtrent $3 400). Det er mye billigere enn å kjøpe. Bor en rekke hull på tvers av dalen, omtrent 20 m mellom hvert.", "<b>Kjøp et større vaskeverk</b> når du vet hvor gullet er. Huk av for «Planlegg gruva» og «Penger» først."], "g_dist": "Fra leiren er det {a} km til materialtomta og {b} km til gullkjøperen, i luftlinje.", "n_h": "Prøver med panna", "n_i": "Spillet viser hvor mange mg gull du har i panna. Klikk på kartet der du tok prøven, og skriv inn tallet.", "n_b": "Legg til prøve", "n_now": "Klikk der du tok prøven …", "n_mg": "mg gull", "n_pans": "panner", "n_del": "Slett prøve", "n_best": "Best så langt", "n_deep": "Gullet er ofte rikere lenger ned. Grav et lite hull der og ta en prøve til før du flytter slusa.", "n_w": "til vann", "n_w1": "pumpa i startpakken rekker", "n_w2": "for langt for pumpa i startpakken", "n_w0": "ukjent avstand til vann", "n_calc": "Regnet ut fra at panna tar 3,2 liter per gang.", "m_h": "Penger", "m_none": "Skriv inn hvor mye gull grusen har, så regner kartet ut resten. Du får tallet fra borehull eller prøver med panna.", "m_inc": "Omtrent <b>${v} i timen</b> når verket går hele tiden", "m_how": "{a} m³ i timen × {b} g/m³ × {c} % av gullet tatt vare på × ${d} per gram{e}.", "m_minus": " minus ${v} i utgifter", "m_rate": "Vaskeverket tar", "m_grade": "Gull i grusen", "m_rec": "Tatt vare på", "m_price": "Gullpris per gram", "m_cost": "Utgifter i timen", "m_from": ["snitt av grusen du skal grave", "snitt av prøvene dine med panna"], "m_warn": "Regn med mindre. Dekke som blir med, stopp og kjøring trekker ned.", "m_buy": "Hva sparer du til?", "m_pick": "velg", "m_items": ["Leie borerigg ett døgn", "Trommel", "20-tonns gravemaskin", "6-tommers pumpe", "Skjermverk 250 t/h"], "m_cur": "Pris", "m_own": "Du har", "m_new": "Nytt verk tar", "m_opt": "bare hvis du kjøper vaskeverk", "m_tip": "Prisene er omtrentlige. Sjekk i butikken.", "m_can": "Du har råd til det nå.", "m_need": "Du mangler <b>${a}</b>. Det tar omtrent <b>{b} timer</b> med vaskeverket.", "m_more": "Med det nye verket tjener du omtrent ${a} mer i timen. Da er det betalt etter <b>{b} timer</b>. Det krever at du graver og kjører nok grus til å holde det i gang.", "m_less": "Det nye verket tjener ikke mer enn det du har.", "o_h": "Lån", "o_amt": "Lånebeløp", "o_rate": "Rente per 8 timer", "o_txt": "Hvis alt du tjener går til lånet, er det betalt etter omtrent <b>{a} timer</b>. Renten blir høyst <b>${b}</b>.", "o_yes": "Lånet lønner seg: du tjener omtrent ${a} mer på å få verket {b} timer tidligere.", "o_no": "Lånet lønner seg ikke. Det er bedre å spare i {b} timer.", "o_eq": "Uten lån må du spare i {b} timer. Lånet koster altså opptil ${a} for å slippe å vente.", "o_lim": "Banken låner ut opptil $75 000 de første 10 timene, ifølge spilltekstene. Se renten hos banken.", "o_none": "Du mangler ikke penger, så du trenger ikke lån.", "k_h2": "Lastebiler", "k_size": "Bil", "k_dist": "Kjørelengde én vei", "k_speed": "Fart i snitt", "k_fix": "Laste og tømme", "k_out": "Du trenger omtrent <b>{a} lastebiler</b> for å holde verket i gang: {b} lass i timen, og hver runde tar {c} minutter.", "k_out1": "<b>Én lastebil</b> holder: {b} lass i timen, og hver runde tar {c} minutter.", "k_from": "Avstanden er fra planen, pluss 30 % fordi veien svinger.", "k_nod": "Skriv inn hvor langt det er å kjøre.", "f_h": "Hvor du bør grave først", "f_dig": "Gravemaskinen flytter", "f_i": "Felter på 20 × 20 m som gir mest penger per time, når både dekket og gullgrusen skal bort. Numrene står på kartet.", "f_row": "nær hull {n}, {c} m dekke, {g} gull", "f_none": "Trenger minst tre borehull til fjellet.", "per_h": "i timen",plan:'Planlegg gruva',ph:'Plan for gruva',p_start:'Start å grave her',p_why:'Mest gull for hver m³ du må flytte, i et felt på 20 × 20 m:',p_gm:'g gull per m³ flyttet',p_cov:'m dekke',p_plant:'Plass til vaskeverket',p_haul:'m å kjøre i snitt',p_in:'innen',p_left:'m³ gullgrus',p_rate:'Verket tar',p_rateu:'m³ gullgrus i timen',p_rates:'Tallet er anslått fra vaskeverkene i saven.',p_life:'All kjent gullgrus som er igjen',p_hours:'timer for verket',w_ok:'Vann',w_pump3:'liten 3-tommers pumpe rekker',w_pump6:'6-tommers pumpe rekker',w_pump10:'bare 10-tommers pumpe rekker',w_far:'for langt for pumpene, bruk tank eller vannbil',w_no:'Saven har ikke lagret noe vann, så sjekk vann selv.',f_ok:'Bakken er nokså flat',f_diff:'m høydeforskjell',f_no:'Ukjent om det er flatt, se etter i spillet',u_no:'Ikke boret her. Bor ett hull først, så du ikke setter verket oppå gull.',u_ok:'Boret eller gravd ut, ingen gullgrus over grensen under.',cross:'av gullet ligger på andre siden av vann, så du trenger bro eller omvei.',p_wet:'m³ av dette ligger under eller helt inntil vann.',p_none:'Fant ingen god plass nær gullet. Bor flere hull rundt kantene.',p_nostart:'Fant ikke noe felt med nok gullgrus igjen.',p_few:'Få hull, så dette er usikkert. Bor flere før du flytter noe stort.',p_mine:'Verkene du har nå',p_on:'gull ligger under og like ved',p_off:'ingen kjent gullgrus under',p_note:'Avstander er i luftlinje. Gullet kan fortsette utenfor hullene, så bor kantene før du bestemmer deg.',new_h:'Slik finner du stedet',new_:['Bor en rekke hull på tvers av dalen, omtrent 20 m mellom hvert.','Finn hullene med mest gull og minst dekke.','Bor videre langs dalen fra det beste hullet, så ser du hvor langt gullet går.','Lagre og hent saven på nytt. Med minst tre hull til fjell får du en plan her.'],bar:'Svart strek: gullgrus, fra der gullet starter og ned.',secb:'Tegn snitt',tips:'Klikk der snittet skal starte, og der det skal slutte.',sec:'Snitt',s_now:'Bakken nå',s_old:'Opprinnelig bakke',s_fill:'Fyllmasse',s_cov:'Dekke',s_gold:'Gullgrus',s_bed:'Fjell',s_len:'m langt',s_high:'høyden er strukket',s_grade:'stigning mellom endene',s_gap:'Hvitt felt: mer enn 15 m fra et borehull.',sug:'Borforslag',sugh:'Bor her neste gang',sug0:'Fant ingen gode steder å foreslå.',sugn:'Valgt der det er langt til nærmeste hull og hullene rundt har mest gull. Kartet vet ikke om det er vann eller bratt der.',from_:'for',dirs:['nord','nordøst','øst','sørøst','sør','sørvest','vest','nordvest'],rest:'Gull igjen',resth:'Gull igjen der du har gravd',restt:'m³ gullgrus står igjen',restb:'av dette ligger under fyllmasse',restn:'Lilla på kartet, mørkest der det er mest. Gjelder steder der du har gravd ned i gullgrusen, men ikke helt til fjellet. Fjellhøyden mellom hullene er et anslag.',rest0:'Fant ingen gullgrus igjen der du har gravd.',restd:'Gravingen er ikke lest fra saven, så dette kan ikke regnes ut.',pl:'Vaskeverk',pl_in:'Gull inn',pl_lost:'Gått tapt',pl_h:'Tap per time',pl_n:'Alt siden verket ble satt opp. Tapt er gull som gikk ut med avgangen, de store steinene eller ble avvist.',a_cover:'m³ dekke som skal bort',a_dirt:'m³ gullgrus igjen',a_gold:'g gull i grusen',a_kg:'kg gull i grusen',a_rate:'g/m³ i snitt',a_strip:'m³ dekke per m³ gullgrus',a_load:'Lass',a_lcov:'dekke',a_ldirt:'gullgrus',a_truck:'Bil',a_note:'Anslag ut fra borehullene. Lass er regnet med at massen tar 25 % mer plass når den er gravd løs.',a_part:'av området er mer enn 15 m fra et borehull og er ikke med.',a_none:'Ingen borehull innen 15 m fra området. Bor der først.',a_done:'m³ gullgrus er alt gravd ut her.',a_nodig:'Gravingen er ikke lest, så tallene gjelder urørt bakke.',heights:'Høyder (moh.)',h_now:'Bakken nå',h_gold:'Gullet starter',h_bed:'Fjellet',goldat:'gull fra ca.',bedat:'fjell ca.',togo:'m igjen til gullet',ingold:'i gullgrusen',gone:'gullgrusen er gravd ut',nugget:'Gullklump i prøven',nug2:'Ikke regnet med i snittet.',filled:'m fyllmasse ligger oppå.',lean:'Ingen prøver når grensen.',zs:'Høyde der gullet starter (moh.)',zb:'Høyde på fjellet (moh.)',h:'Se borehullene dine på et kart',intro:'Velg en save fra Dirt Digger, så får du hvert hull med lag, prøver, gullgrad og dybde til fjell.',
  s1:'Lagre og avslutt spillet, eller gå til menyen. Kopier denne adressen:',s2:'Trykk på den gule knappen, lim adressen inn i mappefeltet, trykk Enter og velg mappa «Sites».',s3:'Chrome spør om du vil laste opp filene. Det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',
- live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',stale:'Spillet har lagret på nytt. Dra mappa «Sites» hit for å oppdatere kartet.',staleF:'Spillet har lagret på nytt. Hent saven på nytt.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',zone:'Slipp mappa «Sites» her',drop:'La fanen stå åpen, så oppdateres kartet hver gang spillet lagrer.',w1:'Kopier denne adressen, og lim den inn i adressefeltet i Utforsker:',w2:'Dra mappa «Sites» derfra og hit.',nodrag:'Får du ikke til å dra den? Velg mappa i stedet. Da oppdateres ikke kartet av seg selv. Chrome spør om du vil laste opp filene, men det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',back:'Tilbake',cont:'Til kartet igjen',kept:'Kartet er husket. Dra mappa «Sites» hit, så følger det med igjen.',copy:'Kopier',copied:'Kopiert',close:'Lukk',fold:'Skjul hullinfo',unfold:'Vis hullinfo',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Nettleseren husker kartet mens fanen er åpen, og spillkartet hvis du henter det. Siden kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
- show:'Vis',est:'Anslag mellom hull',bg:'Spillkart',dig:'Graving',getmap:'Hent spillkartet',gethow:'Valgfritt, og bare én gang. Velg filen GranitePit-Windows.pak i spillmappa, under GranitePit\\Content\\Paks.',getting:'Henter kartet …',badpak:'Fant ikke kartet i den filen. Velg GranitePit-Windows.pak.',reading:'Leser gravingen fra saven',badter:'Kunne ikke lese terrenget i saven. Kanskje spillet har fått et nytt format.',cut:'gravd',fill:'fylt',nowalt:'moh. nå',lnd:'Brunt er gravd bort, gult er fylt på.',since:'Bakken ved hullet er senket',since0:'Bakken ved hullet er som da du boret.',up:'Bakken ved hullet er hevet',left:'m igjen til pay',inpay:'Du er nede i pay-laget.',below:'Pay-laget er gravd ut her.',mach:'Maskiner og pins',csv:'Lagre som CSV',all:'Alle hull',
- grade:'Gullgrad i pay (g/m³)',gm2:'Gull per m² bakke (g/m²)',mix:'Snitt fra bakken til fjell (g/m³)',bed:'Dybde til fjell (m)',top:'Dekke over pay (m)',thick:'Tykkelse på pay (m)',
+ live:'Oppdateres når spillet lagrer',off:'Oppdateres ikke av seg selv. Dra mappa «Sites» hit for å slå det på.',stale:'Spillet har lagret på nytt. Dra mappa «Sites» hit for å oppdatere kartet.',staleF:'Spillet har lagret på nytt. Hent saven på nytt.',lost:'Automatisk oppdatering stoppet. Dra mappa inn på nytt.',zone:'Slipp mappa «Sites» her',drop:'La fanen stå åpen, så oppdateres kartet hver gang spillet lagrer.',w1:'Kopier denne adressen, og lim den inn i adressefeltet i Utforsker:',w2:'Dra mappa «Sites» derfra og hit.',nodrag:'Får du ikke til å dra den? Velg mappa i stedet. Da oppdateres ikke kartet av seg selv. Chrome spør om du vil laste opp filene, men det betyr bare at siden får lese dem. Ingenting sendes ut på nettet.',back:'Tilbake',cont:'Til kartet igjen',kept:'Kartet er husket. Dra mappa «Sites» hit, så følger det med igjen.',copy:'Kopier',copied:'Kopiert',close:'Lukk',fold:'Skjul hullinfo',unfold:'Vis hullinfo',dir:'Velg Sites-mappa',one:'Velg én meta.json',other:'Hent save på nytt',priv:'Siden leser bare filene du velger og endrer dem aldri. Nettleseren husker kartet mens fanen er åpen, og spillkartet hvis du henter det. Prøvene med panna blir lagret i nettleseren til du sletter dem. Siden kan ikke koble seg til internett. Uoffisielt verktøy, ikke laget av Zirtola Games.',
+ show:'Vis',est:'Anslag mellom hull',bg:'Spillkart',dig:'Graving',getmap:'Hent spillkartet',gethow:'Valgfritt, og bare én gang. Velg filen GranitePit-Windows.pak i spillmappa, under GranitePit\\Content\\Paks.',getting:'Henter kartet …',badpak:'Fant ikke kartet i den filen. Velg GranitePit-Windows.pak.',reading:'Leser gravingen fra saven',badter:'Kunne ikke lese terrenget i saven. Kanskje spillet har fått et nytt format.',cut_:'gravd',fill:'fylt',nowalt:'moh. nå',lnd:'Brunt er gravd bort, gult er fylt på.',since:'Bakken ved hullet er senket',since0:'Bakken ved hullet er som da du boret.',up:'Bakken ved hullet er hevet',left:'m igjen til gullet',inpay:'Du er nede i gullgrusen.',below:'Gullgrusen er gravd ut her.',mach:'Maskiner og pins',csv:'Lagre som CSV',all:'Alle hull',
+ grade:'Gullgrad i gullgrusen (g/m³)',gm2:'Gull per m² bakke (g/m²)',mix:'Snitt fra bakken til fjell (g/m³)',bed:'Dybde til fjell (m)',top:'Dekke over gullet (m)',thick:'Tykkelse på gullgrusen (m)',
  hole:'Hull',day:'dag',depth:'boret',above:'moh.',layers:'Lag nedover i hullet',samples:'Prøver',from:'Dybde (m)',mg:'Gull (mg)',gm3:'g/m³',wait:'ikke vasket',
- f_grade:'g/m³ i pay',f_bed:'m til fjell',f_top:'m dekke over pay',f_thick:'m tykk pay',f_gm2:'g gull per m²',f_mix:'g/m³ i snitt',nopay:'–',
- near:'Nærmeste hull',away:'m unna',estn:'Fargen mellom hullene er et anslag, ikke målt.',holes:'hull',none:'Denne saven har ingen borehull ennå. Bor et hull, lagre, og hent saven på nytt.',
+ f_grade:'g/m³ i gullgrusen',f_bed:'m til fjell',f_top:'m dekke over gullet',f_thick:'m tykk gullgrus',f_gm2:'g gull per m²',f_mix:'g/m³ i snitt',nopay:'–',
+ near:'Nærmeste hull',away:'m unna',estn:'Fargen mellom hullene er et anslag, ikke målt.',holes:'hull',none:'Denne saven har ingen borehull ennå. Følg listen «Kom i gang» til høyre.',
  bad:'Fant ingen lesbar Dirt Digger-save der. Velg mappa «Sites», eller filen meta.json i en av site-mappene.',unk:'ukjent lag',e:'Ø',B:['tomt','farger','lav grad','pay','rik pay'],n:'N',
  L:['matjord','silt (muck)','sand','grus','leire','forvitret skifer (fjell)','fyllmasse',,,'pay-grus (på fjellet)']},
-en:{title:'Drill map',h:'See your drill holes on a map',intro:'Pick a Dirt Digger save to see every hole with its layers, samples, gold grade and depth to bedrock.',
+en:{title:'Drill map',cut:'Gold counts from',draw:'Draw an area',tipd:'Click the map to set corners. Press Done when you have at least three.',undo:'Undo',done:'Done',cancel:'Cancel',area:'The area',clear:'Remove the area',a_size:'m² surface',"lay": "Show on the map", "towns": "Shop and selling places", "pn": ["Material yard", "Shop (machines)", "Gold buyer", "Bank", "Gas station"], "sell_q": "I want to sell tailings", "sell_d": "The haul to the material yard then counts when places are picked.", "y_d": "m to the material yard", "sell_h": "Selling tailings", "sell_own": "Tailings from your plants hold about", "sell_g": "g gold per m³.", "sell_rich": "That is over 0.1 g/m³, so take them to the RICH PAY bay. It pays $6 per m³ plus the gold:", "sell_lean": "That is under 0.1 g/m³, so they belong in the TAILINGS bay:", "sell_load": "per load of", "sell_mix": "This is an estimate. If cover comes along when you dig, the load holds less gold.", "sell_any": "If tailings hold more than 0.1 g gold per m³, the RICH PAY bay pays $6 per m³ plus the gold. Otherwise the TAILINGS bay pays $3 per m³.", "sell_p": "Other bays: topsoil $13, gravel $14.50 and sand $10.50 per m³. The wrong bay pays only half. Prices are from version 0.5.13 and may change.", "help": "Help", "tour": "Show the tour", "hh": "Help", "h_do": "What do you want to do?", "h_words": "What do the words mean?", "next": "Next", "prev": "Back", "skip": "Skip", "end": "Done", "dos": [["Find out where to begin", "Tick “Plan the mine”. Choose what to dig, and the map suggests a place for the wash plant and says why. You can also pick the place yourself."], ["See how deep I must dig", "Click a hole, or point at the map. It shows how high the gold and bedrock lie."], ["Work out an area", "Press “Draw an area” and click the corners. You get m³, gold and number of loads."], ["See the ground from the side", "Press “Draw a section” and click two places on the map."], ["Find out where to drill", "Open “Show on the map” and tick “Where to drill”."], ["Check if I left gold behind", "Open “Show on the map” and tick “Gold left”."], ["Start without drill holes", "Tick “Getting started”. It has a list for the first hours, and you can enter pan samples."], ["See what I make", "Tick “Money”. It shows income an hour and how long you must save for something."], ["Sell tailings", "Tick “Plan the mine”, then “I want to sell tailings”."]], "words": [["Cover", "The ground above the gold. It has to go first."], ["Gold gravel", "The gravel with enough gold, from where the gold starts down to bedrock. This is what you haul to the wash plant."], ["Gold counts from", "You decide how much gold gravel must hold to count. A higher number gives less gravel, but richer."], ["g/m³", "Grams of gold in one cubic metre of ground."], ["t/h", "Tonnes an hour, as the game rates wash plants. One m³ of gravel in the ground weighs about 1.9 tonnes."], ["g per m² of ground", "All the gold under one square metre. Good for comparing holes."], ["Bedrock", "The bottom. Most gold lies right above it."], ["Metres above sea level", "Use the heights together with the laser and grade rod."], ["Tailings", "What comes out of the wash plant. A little gold always goes with it."], ["Fill", "Ground that has been dumped on top."], ["Estimate", "Between holes the map works it out. Closer holes give safer numbers."]], "cols": "Colours on the map", "colt": [["#b07a4e", "Dug away"], ["#e2ba70", "Filled"], ["#5a1482", "Gold left where you have dug"], ["#3d8fc9", "Water"], ["#1f5f99", "Shop and selling places"]], "steps": [["mapbox", "The map", "Each circle is a drill hole. A darker colour means a higher number. Click a hole to see more about it. Scroll to zoom, and drag to move the map."], ["detail", "The hole you picked", "Here you see how much cover has to go, how thick the gold gravel is and how much gold it holds. Further down are the layers."], ["mode", "What the colours show", "Switch between gold grade, cover, depth to bedrock and more."], ["cut", "Gold counts from", "How much gold the gravel must hold to count as gold gravel. 1 g/m³ suits most people."], ["gol", "Getting started", "New to Rags to Riches? Here is a list for the first hours, and a place to enter pan samples."], ["planl", "Plan the mine", "Suggests where to start digging, and where the wash plant can stand for a long time."], ["pen", "Drawing tools", "Draw an area to get m³ and loads, or a section to see the ground from the side."], ["cashl", "Money", "Works out what you make an hour, and how long to save for the next machine."], ["lays", "Show on the map", "Turn things on and off, such as digging, machines, shops and where to drill."], ["advb", "Advanced", "The map starts with the basics. Press here when you want more numbers and tools."], ["helpb", "Help", "Explains the words, and you can take the tour again here."]],"r_q": "What are you going to dig?", "r_all": "All known gold gravel", "r_line": "From one hole to another", "r_area": "The area I have drawn", "r_from": "From", "r_to": "to", "r_w": "Width", "r_sum": "Gold gravel on this run", "r_suma": "Gold gravel in the area", "r_sumall": "All known gold gravel left", "r_gap": "% of this is not drilled, so there may be more or less there.", "r_none": "Found no gold gravel left here.", "k_take": "The wash plant takes", "k_u": "tonnes an hour (t/h)", "k_eq": "That is about", "k_eq2": "m³ an hour in the ground.", "k_own": "Estimated from the wash plants in the save, including time they ran empty. Type the number from the panel in the game for a safer answer.", "k_tab": "Listed in the shop: small towed 15–25 t/h, screen plant 250 t/h, large plant 400–600 t/h.", "k_ton": "tonnes", "y_h": "Your place", "y_btn": "Click on the map", "y_now": "Click where the plant should stand …", "y_hole": "or at hole", "y_no": "pick", "y_del": "Remove", "y_mark": "Yours", "y_hint": "If you want the plant somewhere else, pick it here and see what that means.", "z_ok": "Can stand until everything is dug", "z_edge": "m from the edge of what you will dig", "z_tight": "Tight: the plant stands only", "z_tight2": "m from the edge. Expect to leave some gravel next to it.", "z_in": "The plant stands on what you will dig.", "z_until": "You can dig", "z_until2": "before the plant has to move.", "z_reach": "The digging reaches the plant at once, so it has to move early.", "z_ends": "m from where you start", "z_ends2": "m from where you finish", "z_gold": "There is about", "z_gold2": "gold under this place. You only get it once the plant has moved.", "w_h": "Why here", "c_first": "Best overall of the places the map has tried. The average haul to the gold is {a} m, against {b} m for an ordinary place around the gold.", "c_vs": "Compared with V1", "c_far": "m longer haul", "c_near": "m shorter haul", "c_wn": "m closer to water", "c_wf": "m further from water", "c_cl": "less gold across water", "c_cm": "more gold across water", "c_yn": "m closer to the material yard", "c_yf": "m further from the material yard", "c_fl": "flatter ground", "c_st": "more sloping ground", "c_mv": "has to move before everything is dug", "c_lock": "gold stays under the plant", "c_same": "Nearly as good as V1.", "w_rule": "The map looks for a place outside what you will dig, with a short haul to the gold, water within reach of the pump, level ground and little gold across water.","adv": "Advanced", "simp": "Simple view", "e_dig": "Remove {a} m of cover. Below it is {b} m of gold gravel, down to bedrock at {c} m.", "e_dig0": "The gold gravel starts right at the top. It is {b} m thick, down to bedrock at {c} m.", "e_nob": "The hole did not reach bedrock, so drill deeper to see how much gold gravel there is. The cover is {a} m.", "e_best": "This is one of your best holes.", "e_mid": "About the same as most of your holes.", "e_low": "Less gold than most of your holes.", "e_gold": "grams of gold per m³ of gold gravel", "e_plant": "Which wash plant do you have?", "e_p20": "Small, towed (20 t/h)", "e_p250": "Screen plant (250 t/h)", "e_p500": "Large plant (500 t/h)", "e_pown": "As in your save", "e_pdef": "Medium", "e_pset": "Own number", "e_sum": "Enough gold gravel for about <b>{h} hours</b> with the wash plant ({v} m³).", "e_width": "The strip is {w} m wide.", "e_start": "<b>Begin at hole {n}</b>, marked S on the map. You only have to remove {c} m of cover there, and you get a lot of gold for the work.", "e_place": "Put the wash plant here", "e_v": "Look for <b>V1</b> on the map ({p}).", "e_stay": "It can stand here until everything is dug.", "e_haul": "It is about {m} m to drive to the gold.", "e_drill": "<b>Drill one hole there first.</b> If you find gold, the plant should stand somewhere else.", "e_cross": "Some of the gold lies on the other side of water, so you need a bridge or a detour.", "e_under": "<b>There is about {g} of gold under it.</b> You only get it once the plant has moved.", "e_until": "You can dig for about <b>{h} hours</b> before the plant has to move.", "e_mine": "Want it somewhere else?", "e_more": "Press “Advanced” at the top for more places, selling tailings, drawing and more numbers.","q_avg": "Average", "q_here": "gold left here", "q_of": "of gravel at", "q_top": "The most is here", "q_in": "within 10 m", "q_deep": "m below the ground", "q_scale": "grams of gold under each m² of ground", "q_pt": "Point at the purple to see how thick the gravel is and how much gold it holds right there.","go": "Getting started", "cash": "Money", "camp": "The camp", "g_h": "Getting started in Rags to Riches", "g_i": "Follow the list from the top. Anything the map can see in the save is ticked by itself.", "g_l": ["<b>Buy the Starter Kit</b> ($2,500 of your $3,000). It is in the menu under EQUIPMENT CATALOG.", "<b>Pan samples</b> at several places along the creek. Enter them below.", "<b>Set up the sluice</b> near the best sample. The pump must be within 6 m of the water, and the sluice within 20 m of the pump.", "<b>Clean out the sluice and sell the gold</b> to the gold buyer in town.", "<b>Rent the drill rig for one day</b> (about $3,400). It is far cheaper than buying. Drill a row of holes across the valley, about 20 m apart.", "<b>Buy a bigger wash plant</b> once you know where the gold is. Tick “Plan the mine” and “Money” first."], "g_dist": "From the camp it is {a} km to the material yard and {b} km to the gold buyer, in a straight line.", "n_h": "Pan samples", "n_i": "The game shows how many mg of gold are in the pan. Click the map where you took the sample, and type the number.", "n_b": "Add a sample", "n_now": "Click where you took the sample …", "n_mg": "mg gold", "n_pans": "pans", "n_del": "Delete sample", "n_best": "Best so far", "n_deep": "Gold is often richer further down. Dig a small hole there and take another sample before you move the sluice.", "n_w": "to water", "n_w1": "the starter pump reaches", "n_w2": "too far for the starter pump", "n_w0": "distance to water not known", "n_calc": "Worked out from the pan holding 3.2 litres each time.", "m_h": "Money", "m_none": "Type how much gold the gravel holds, and the map works out the rest. You get the number from drill holes or pan samples.", "m_inc": "About <b>${v} an hour</b> while the plant runs all the time", "m_how": "{a} m³ an hour × {b} g/m³ × {c} % of the gold kept × ${d} a gram{e}.", "m_minus": " minus ${v} in costs", "m_rate": "The wash plant takes", "m_grade": "Gold in the gravel", "m_rec": "Gold kept", "m_price": "Gold price per gram", "m_cost": "Costs per hour", "m_from": ["average of the gravel you will dig", "average of your pan samples"], "m_warn": "Expect less. Cover that comes along, stops and driving all take some away.", "m_buy": "What are you saving for?", "m_pick": "pick", "m_items": ["Rent the drill rig one day", "Trommel", "20 t excavator", "6 in pump", "Screen plant 250 t/h"], "m_cur": "Price", "m_own": "You have", "m_new": "New plant takes", "m_opt": "only if you buy a wash plant", "m_tip": "The prices are approximate. Check in the shop.", "m_can": "You can afford it now.", "m_need": "You are <b>${a}</b> short. That takes about <b>{b} hours</b> with the wash plant.", "m_more": "With the new plant you make about ${a} more an hour. It is then paid for after <b>{b} hours</b>. You must dig and haul enough gravel to keep it going.", "m_less": "The new plant does not make more than the one you have.", "o_h": "Loan", "o_amt": "Loan amount", "o_rate": "Interest per 8 hours", "o_txt": "If everything you make goes to the loan, it is paid off after about <b>{a} hours</b>. The interest is at most <b>${b}</b>.", "o_yes": "The loan pays off: you make about ${a} more by getting the plant {b} hours earlier.", "o_no": "The loan does not pay off. It is better to save for {b} hours.", "o_eq": "Without a loan you have to save for {b} hours. So the loan costs up to ${a} to skip the wait.", "o_lim": "The bank lends up to $75,000 in the first 10 hours, according to the game’s texts. Check the interest at the bank.", "o_none": "You are not short of money, so you need no loan.", "k_h2": "Trucks", "k_size": "Truck", "k_dist": "Haul one way", "k_speed": "Average speed", "k_fix": "Load and dump", "k_out": "You need about <b>{a} trucks</b> to keep the plant going: {b} loads an hour, and each round takes {c} minutes.", "k_out1": "<b>One truck</b> is enough: {b} loads an hour, and each round takes {c} minutes.", "k_from": "The distance is from the plan, plus 30 % because roads wind.", "k_nod": "Type how far it is to drive.", "f_h": "Where to dig first", "f_dig": "The excavator moves", "f_i": "Blocks of 20 × 20 m that make the most money an hour, when both the cover and the gold gravel have to go. The numbers are on the map.", "f_row": "near hole {n}, {c} m cover, {g} gold", "f_none": "Needs at least three drill holes to bedrock.", "per_h": "an hour",plan:'Plan the mine',ph:'Mine plan',p_start:'Start digging here',p_why:'Most gold for each m³ you have to move, in a 20 × 20 m block:',p_gm:'g gold per m³ moved',p_cov:'m cover',p_plant:'Place for the wash plant',p_haul:'m average haul',p_in:'within',p_left:'m³ gold gravel',p_rate:'The plant takes',p_rateu:'m³ gold gravel an hour',p_rates:'Estimated from the wash plants in the save.',p_life:'All known gold gravel left',p_hours:'hours for the plant',w_ok:'Water',w_pump3:'the small 3 in pump reaches',w_pump6:'the 6 in pump reaches',w_pump10:'only the 10 in pump reaches',w_far:'too far for the pumps, use a tank or water truck',w_no:'The save holds no water, so check for water yourself.',f_ok:'The ground is fairly level',f_diff:'m height difference',f_no:'Not known if it is level, check in the game',u_no:'Not drilled here. Drill one hole first, so the plant does not end up on gold.',u_ok:'Drilled or dug out, no gold gravel above the limit under it.',cross:'of the gold lies on the other side of water, so you need a bridge or a detour.',p_wet:'m³ of this is under or right beside water.',p_none:'Found no good place near the gold. Drill more holes round the edges.',p_nostart:'Found no block with enough gold gravel left.',p_few:'Few holes, so this is uncertain. Drill more before you move anything big.',p_mine:'The plants you have now',p_on:'gold lies under and right beside it',p_off:'no known gold gravel under it',p_note:'Distances are in a straight line. The gold may go on outside the holes, so drill the edges before you decide.',new_h:'How to find the spot',new_:['Drill a row of holes across the valley, about 20 m apart.','Find the holes with the most gold and the least cover.','Drill on along the valley from the best hole to see how far the gold goes.','Save and load the save again. With at least three holes to bedrock you get a plan here.'],bar:'Black bar: gold gravel, from where the gold starts and down.',secb:'Draw a section',tips:'Click where the section starts, then where it ends.',sec:'Section',s_now:'Ground now',s_old:'Original ground',s_fill:'Fill',s_cov:'Cover',s_gold:'Gold gravel',s_bed:'Bedrock',s_len:'m long',s_high:'height is stretched',s_grade:'slope between the ends',s_gap:'White: more than 15 m from a drill hole.',sug:'Where to drill',sugh:'Drill here next',sug0:'Found no good spots to suggest.',sugn:'Picked where the nearest hole is far off and the holes around carry the most gold. The map does not know about water or steep ground there.',from_:'of',dirs:['north','northeast','east','southeast','south','southwest','west','northwest'],rest:'Gold left',resth:'Gold left where you have dug',restt:'m³ of gold gravel is still there',restb:'of it is under fill',restn:'Purple on the map, darkest where there is most. Covers ground dug down into the gold gravel but not all the way to bedrock. The height of bedrock between holes is an estimate.',rest0:'Found no gold gravel left where you have dug.',restd:'The digging has not been read from the save, so this cannot be worked out.',pl:'Wash plants',pl_in:'Gold in',pl_lost:'Lost',pl_h:'Loss per hour',pl_n:'Everything since the plant was set up. Lost is gold that went out with the tailings, with the big stones or was rejected.',a_cover:'m³ cover to strip',a_dirt:'m³ gold gravel left',a_gold:'g gold in the gravel',a_kg:'kg gold in the gravel',a_rate:'g/m³ average',a_strip:'m³ cover per m³ gold gravel',a_load:'Loads',a_lcov:'cover',a_ldirt:'gold gravel',a_truck:'Truck',a_note:'Estimated from the drill holes. Loads assume the ground takes 25 % more room once dug loose.',a_part:'of the area is more than 15 m from a drill hole and is left out.',a_none:'No drill holes within 15 m of the area. Drill there first.',a_done:'m³ of gold gravel is already dug out here.',a_nodig:'The digging has not been read, so the numbers are for untouched ground.',heights:'Heights (m above sea level)',h_now:'Ground now',h_gold:'Gold starts',h_bed:'Bedrock',goldat:'gold from about',bedat:'bedrock about',togo:'m left to the gold',ingold:'in the gold gravel',gone:'the gold gravel is dug out',nugget:'Nugget in the sample',nug2:'Not counted in the average.',filled:'m of fill lies on top.',lean:'No samples reach the limit.',zs:'Height where the gold starts (m)',zb:'Height of bedrock (m)',h:'See your drill holes on a map',intro:'Pick a Dirt Digger save to see every hole with its layers, samples, gold grade and depth to bedrock.',
  s1:'Save and quit the game, or go to the menu. Copy this address:',s2:'Press the yellow button, paste the address into the folder field, press Enter and pick the “Sites” folder.',s3:'Chrome asks whether to upload the files. That only lets this page read them. Nothing is sent anywhere.',
- live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',stale:'The game has saved again. Drag the “Sites” folder here to update the map.',staleF:'The game has saved again. Load the save again.',lost:'Automatic updates stopped. Drag the folder in again.',zone:'Drop the “Sites” folder here',drop:'Leave this tab open and the map updates every time the game saves.',w1:'Copy this address and paste it into the address bar in File Explorer:',w2:'Drag the “Sites” folder from there to this page.',nodrag:'Can’t drag it? Pick the folder instead. The map then does not update by itself. Chrome asks whether to upload the files, but that only lets this page read them. Nothing is sent anywhere.',back:'Back',cont:'Back to the map',kept:'Map remembered. Drag the “Sites” folder here to keep it updating.',copy:'Copy',copied:'Copied',close:'Close',fold:'Hide hole info',unfold:'Show hole info',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. Your browser remembers the map while the tab is open, and the game map if you load it. The page cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
- show:'Show',est:'Estimate between holes',bg:'Game map',dig:'Digging',getmap:'Load the game map',gethow:'Optional, and only once. Pick the file GranitePit-Windows.pak in the game folder, under GranitePit\\Content\\Paks.',getting:'Loading the map …',badpak:'No map found in that file. Pick GranitePit-Windows.pak.',reading:'Reading the digging from the save',badter:'Could not read the terrain in this save. The game may have a new format.',cut:'dug',fill:'filled',nowalt:'m above sea level now',lnd:'Brown is dug away, yellow is filled.',since:'The ground at the hole is lowered',since0:'The ground at the hole is as when you drilled.',up:'The ground at the hole is raised',left:'m left to the pay',inpay:'You are down in the pay.',below:'The pay is dug out here.',mach:'Machines and pins',csv:'Save as CSV',all:'All holes',
- grade:'Gold grade in the pay (g/m³)',gm2:'Gold per m² of ground (g/m²)',mix:'Average, surface to bedrock (g/m³)',bed:'Depth to bedrock (m)',top:'Cover over the pay (m)',thick:'Pay thickness (m)',
+ live:'Updates when the game saves',off:'Not updating by itself. Drag the “Sites” folder here to turn that on.',stale:'The game has saved again. Drag the “Sites” folder here to update the map.',staleF:'The game has saved again. Load the save again.',lost:'Automatic updates stopped. Drag the folder in again.',zone:'Drop the “Sites” folder here',drop:'Leave this tab open and the map updates every time the game saves.',w1:'Copy this address and paste it into the address bar in File Explorer:',w2:'Drag the “Sites” folder from there to this page.',nodrag:'Can’t drag it? Pick the folder instead. The map then does not update by itself. Chrome asks whether to upload the files, but that only lets this page read them. Nothing is sent anywhere.',back:'Back',cont:'Back to the map',kept:'Map remembered. Drag the “Sites” folder here to keep it updating.',copy:'Copy',copied:'Copied',close:'Close',fold:'Hide hole info',unfold:'Show hole info',dir:'Pick the Sites folder',one:'Pick one meta.json',other:'Load save again',priv:'This page only reads the files you pick and never changes them. Your browser remembers the map while the tab is open, and the game map if you load it. Your pan samples stay in the browser until you delete them. The page cannot connect to the internet. Unofficial tool, not made by Zirtola Games.',
+ show:'Show',est:'Estimate between holes',bg:'Game map',dig:'Digging',getmap:'Load the game map',gethow:'Optional, and only once. Pick the file GranitePit-Windows.pak in the game folder, under GranitePit\\Content\\Paks.',getting:'Loading the map …',badpak:'No map found in that file. Pick GranitePit-Windows.pak.',reading:'Reading the digging from the save',badter:'Could not read the terrain in this save. The game may have a new format.',cut_:'dug',fill:'filled',nowalt:'m above sea level now',lnd:'Brown is dug away, yellow is filled.',since:'The ground at the hole is lowered',since0:'The ground at the hole is as when you drilled.',up:'The ground at the hole is raised',left:'m left to the gold',inpay:'You are down in the gold gravel.',below:'The gold gravel is dug out here.',mach:'Machines and pins',csv:'Save as CSV',all:'All holes',
+ grade:'Gold grade in the gold gravel (g/m³)',gm2:'Gold per m² of ground (g/m²)',mix:'Average, surface to bedrock (g/m³)',bed:'Depth to bedrock (m)',top:'Cover over the gold (m)',thick:'Gold gravel thickness (m)',
  hole:'Hole',day:'day',depth:'drilled',above:'above sea level',layers:'Layers down the hole',samples:'Samples',from:'Depth (m)',mg:'Gold (mg)',gm3:'g/m³',wait:'not washed',
- f_grade:'g/m³ in the pay',f_bed:'m to bedrock',f_top:'m cover over pay',f_thick:'m of pay',f_gm2:'g gold per m²',f_mix:'g/m³ average',nopay:'–',
- near:'Nearest hole',away:'m away',estn:'Colour between holes is an estimate, not measured.',holes:'holes',none:'This save has no drill holes yet. Drill one, save, and load the save again.',
+ f_grade:'g/m³ in the gold gravel',f_bed:'m to bedrock',f_top:'m cover over the gold',f_thick:'m of gold gravel',f_gm2:'g gold per m²',f_mix:'g/m³ average',nopay:'–',
+ near:'Nearest hole',away:'m away',estn:'Colour between holes is an estimate, not measured.',holes:'holes',none:'This save has no drill holes yet. Follow the “Getting started” list on the right.',
  bad:'No readable Dirt Digger save there. Pick the “Sites” folder, or the meta.json file in one of the site folders.',unk:'unknown layer',e:'E',B:['barren','colours','low grade','pay','rich pay'],n:'N',
  L:['topsoil','muck (silt)','sand','gravel','clay','weathered schist (bedrock)','fill (dug soil)',,,'pay gravel (on bedrock)']}};
 // Layer codes 0-6 and 9 were matched against the game's own drill log. Others are shown as unknown.
 const LC=['#6b4a2f','#8d8574','#e3d08f','#b9b3a3','#a9694a','#55606b','#c9a57f',,,'#e0a313'];
 const RAMP=[[255,243,196],[250,206,92],[236,142,42],[190,72,30],[106,26,32]];
-const MODES=['grade','gm2','mix','bed','top','thick'];
+const MODES=['grade','top','thick','gm2','mix','bed','zs','zb'],EASY=['grade','top','bed'];
+let adv=false,stash=null;try{adv=localStorage.getItem('dd-adv')==='1'}catch{}
+document.body.classList.toggle('adv',adv);
+// The simple view must not be steered by settings it does not show, so they are put aside and come back with the advanced one
+function setAdv(v){if(pen)stopPen();adv=v;try{localStorage.setItem('dd-adv',v?'1':'0')}catch{}
+  if(!v){stash={cut,mode,sell,plot,line,area:!!(run&&run.area),rest:$('rest').checked};cut=1;sell=false;plot=line=null;if(stash.area)run=null;$('rest').checked=false;if(!EASY.includes(mode))mode='grade';if(!['id','grade','top','bed'].includes(sort[0]))sort=['id',1]}
+  else if(stash){({cut,sell,plot,line}=stash);if(!EASY.includes(stash.mode))mode=stash.mode;if(stash.area&&!run&&plot)run={key:plot.key,area:true};$('rest').checked=stash.rest;stash=null}
+  document.body.classList.toggle('adv',v);for(const s of saves)s.holes.forEach(calc);render();$('side').scrollTop=0;keepView()}
+let cut=1; // g/m³: ground from this grade up counts as gold gravel
 let lang='en',t=T[lang];
 let saves=[],S=null,sel=null,mode='grade',view={x:0,y:0,k:4},sort=['id',1];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -146,35 +188,57 @@ const num=(v,d=1)=>v==null||!isFinite(v)?t.nopay:v.toLocaleString(lang=='no'?'nb
 const dh=id=>'DH-'+String(id).padStart(3,'0');
 const N=v=>{v=Number(v);return isFinite(v)?v:0};
 const band=g=>g==null?'':t.B[g<.05?0:g<.3?1:g<1?2:g<3?3:4]; // the game map's own classes
-const dec=m=>m=='bed'||m=='top'||m=='thick'?1:2;
+const dec=m=>['bed','top','thick','zs','zb'].includes(m)?1:2;
 
 // Checked against the in-game map of Claim 1: east = -x, north = +y, grid origin 452 000 E / 7 012 000 N.
 function parse(d){
   const utm=d.map==='claim1',E=v=>(utm?452000:0)-N(v)/100,NN=v=>(utm?7012000:0)+N(v)/100;
   const holes=((d.drill_holes||{}).holes||[]).map(o=>{
     const iv=(o.iv||[]).map(i=>{const vol=(i.v||[]).reduce((a,b)=>a+N(b),0);
-      return{f:N(i.f),t:N(i.t),bag:N(i.bag),washed:i.w===true,g:N(i.tg),vol,grade:vol?N(i.tg)/vol:0}});
+      // A single nugget says nothing about the ground round the hole: from 10 mg up it is kept apart
+      const n=N((i.au||[])[2]),nug=n>=.01?Math.min(n,N(i.tg)):0,g=N(i.tg)-nug;
+      return{f:N(i.f),t:N(i.t),bag:N(i.bag),washed:i.w===true,g,nug,vol,grade:vol?g/vol:0}});
     const len=iv.reduce((a,i)=>a+i.t-i.f,0),area=len?iv.reduce((a,i)=>a+i.vol,0)/len:0.015625;
     const known=(a,b)=>iv.every(i=>i.washed||i.t<=a+1e-3||i.f>=b-1e-3);
-    const ly=(o.ly||[]).map(l=>{const f=N(l[1]),to=N(l[2]),ok=known(f,to);return{c:N(l[0]),f,t:to,g:ok?N(l[3]):null,grade:ok&&to>f?N(l[3])/((to-f)*area):null}});
-    const pay=ly.filter(l=>l.c===9),bed=N(o.bed)>0?N(o.bed):null;
+    const raw=(o.ly||[]).map(l=>({c:N(l[0]),f:N(l[1]),t:N(l[2]),g:N(l[3])}));
+    for(const i of iv)if(i.nug){const l=raw.filter(l=>l.f<i.t&&l.t>i.f&&l.g>=i.nug*.9).sort((a,b)=>b.g-a.g)[0];if(l)l.g=Math.max(0,l.g-i.nug)}
+    const ly=raw.map(l=>{const ok=known(l.f,l.t);return{...l,g:ok?l.g:null,grade:ok&&l.t>l.f?l.g/((l.t-l.f)*area):null}});
+    const bed=N(o.bed)>0?N(o.bed):null;
     const h={id:N(o.id),x:E(o.kx),y:NN(o.ky),wx:N(o.kx)/100,wy:N(o.ky)/100,day:N(o.day),alt:N(o.collar)/100,depth:(N(o.collar)-N(o.bottom))/100,iv,ly,bed,grade:null,top:null,thick:null,gm2:null,mix:null};
-    if(pay.length){h.top=pay[0].f;h.thick=pay.reduce((a,l)=>a+l.t-l.f,0);
-      if(pay.every(l=>l.g!=null)&&h.thick)h.grade=pay.reduce((a,l)=>a+l.g,0)/(h.thick*area)}
     if(iv.length&&iv.every(i=>i.washed||i.f>=(bed??1e9))){h.gm2=iv.reduce((a,i)=>a+(i.washed?i.g:0),0)/area;if(bed)h.mix=h.gm2/bed}
-    return h});
+    return calc(h)});
   const pts=[...(d.demo||[]).map(m=>({n:m.key,x:E(m.x),y:NN(m.y)})),...((d.map_pins||{}).pins||[]).map(p=>({n:p.name,x:E(p.x),y:NN(p.y),pin:1}))];
-  return{map:String(d.map),utm,name:String(d.name||'?'),saved:new Date(String(d.saved||0).replace(/Z$/,'')),holes,pts}
+  const sum=a=>(a||[]).slice(0,3).reduce((x,y)=>x+N(y),0);
+  const plants=(d.plants||[]).map(p=>{const s=p.state||{};return{x:E(p.x),y:NN(p.y),n:String(p.id||'').replace(/^plant-/,''),fed:sum(s.gold_fed),lost:sum(s.gold_tails)+sum(s.gold_oversize)+sum(s.gold_rejected),h:N(s.run_hours)}}).filter(p=>p.fed>0);
+  return{plants,mode:String(d.mode||''),map:String(d.map),utm,name:String(d.name||'?'),saved:new Date(String(d.saved||0).replace(/Z$/,'')),holes,pts}
 }
+// The gold gravel of a hole: from the deepest sample that reaches the cut-off, up through every sample in a row that does.
+// Inside the top sample, layers the log shows as poorer than the cut-off are left out.
+function calc(h){
+  const bed=h.bed,end=bed??h.depth,iv=h.iv.filter(i=>i.f<end-.001),len=h.iv.reduce((a,i)=>a+i.t-i.f,0),area=len?h.iv.reduce((a,i)=>a+i.vol,0)/len:.015625;
+  const low=i=>Math.min(i.t,end),gr=i=>i.g/((low(i)-i.f)*area),ok=i=>i.washed&&gr(i)>=cut;
+  h.top=h.thick=h.grade=h.zs=h.zd=null;h.none=false;h.prof=[];h.zb=bed?h.alt-bed:null;
+  let j=iv.length-1;while(j>=0&&iv[j].washed&&!ok(iv[j]))j--;
+  if(j<0){if(iv.length){h.none=true;if(bed){h.thick=0;h.zs=h.zd=h.zb}}return h}
+  if(!iv[j].washed)return h;
+  let k=j;while(k>0&&ok(iv[k-1]))k--;if(k>0&&!iv[k-1].washed)return h;
+  let s=iv[k].f;for(const l of h.ly)if(l.f<=s+.001&&l.t>s&&l.t<low(iv[k])&&l.grade!=null&&l.grade<cut)s=l.t;
+  const stop=low(iv[j]);h.top=s;h.zs=h.alt-s;h.grade=iv.slice(k,j+1).reduce((a,i)=>a+i.g,0)/area/(stop-s);
+  if(bed){h.thick=stop-s;h.zd=h.alt-stop;h.prof=iv.slice(k,j+1).map((i,q)=>[bed-low(i),bed-(q?i.f:s),i.g/area])} // [from, to] m over bedrock, g/m²
+  return h}
+// Heights between holes, weighted by distance like the estimate, only within 15 m of a hole
+function between(x,y,H){let m=1e9,ws=0,a=0,b=0,c=0,d=0;const w=[];for(const h of H){const e=(h.x-x)**2+(h.y-y)**2,q=1/(e*e+1);if(e<m)m=e;w.push(q);ws+=q;a+=q*h.zs;b+=q*h.zb;c+=q*h.zd;d+=q*h.alt}
+  return m<225?{zs:a/ws,zb:b/ws,zd:c/ws,alt:d/ws,w,ws}:null}
+const sure=()=>S.holes.filter(h=>h.zs!=null&&h.zb!=null);
 async function load(files,live){
   const metas=[...files].filter(f=>/^meta.*\.json$/i.test(f.name)&&!/[\\/]backups[\\/]/i.test(f.webkitRelativePath||''));
   const got=[];
-  for(const f of metas){try{const d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(d&&d.name!=null&&(d.terrain_format||d.drill_holes)){const o=parse(d),dir=(f.webkitRelativePath||'').replace(/[^\\/]*$/,'');o.tf=dir?[...files].find(x=>x.webkitRelativePath===dir+'terrain.bin'):null;o.dir=dir;o.mf=f;got.push(o)}}catch(e){console.warn(f.name,e)}}
+  for(const f of metas){try{const d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(d&&d.name!=null&&(d.terrain_format||d.drill_holes)){const o=parse(d),dir=(f.webkitRelativePath||'').replace(/[^\\/]*$/,'');o.tf=dir?[...files].find(x=>x.webkitRelativePath===dir+'terrain.bin'):null;o.wf=dir?[...files].find(x=>x.webkitRelativePath===dir+'water.bin'):null;o.dir=dir;o.mf=f;got.push(o)}}catch(e){console.warn(f.name,e)}}
   if(live&&S&&!got.some(s=>s.dir===S.dir))return false; // caught half written: keep what is shown, try again
   if(!got.length){msg('bad');return false}
   saves=got.sort((a,b)=>b.saved-a.saved);
   const at=S?saves.findIndex(s=>s.dir===S.dir&&(live||s.name===S.name)):-1;if(at>=0){if(!live)place(false);refresh(at);keepMap();return true}
-  const i=saves.findIndex(s=>s.holes.length);show(i<0?0:i);keepMap();return true
+  const i=saves.findIndex(s=>s.holes.length);show(i<0?0:i);keepMap();setTimeout(firstTour,400);return true
 }
 /* ---- keeping up with the game: a dropped folder can be read again after each save (not from file://) ---- */
 let watch=null; // {roots,sig,seen,miss}
@@ -183,7 +247,7 @@ async function scan(roots){const out=[];
   const file=e=>new Promise((ok,no)=>e.file(ok,no)),kids=async d=>{const r=d.createReader(),a=[];for(;;){const b=await new Promise((ok,no)=>r.readEntries(ok,no));if(!b.length)return a;a.push(...b)}};
   const walk=async(e,path,depth)=>{
     if(e.isDirectory){if(depth<5&&!/^backups$/i.test(e.name))for(const k of await kids(e))await walk(k,path+e.name+'/',depth+1)}
-    else if(e.name==='meta.json'||e.name==='terrain.bin'){const f=await file(e);Object.defineProperty(f,'webkitRelativePath',{value:path+e.name});out.push(f)}};
+    else if(e.name==='meta.json'||e.name==='terrain.bin'||e.name==='water.bin'){const f=await file(e);Object.defineProperty(f,'webkitRelativePath',{value:path+e.name});out.push(f)}};
   for(const e of roots)await walk(e,'',0);
   return out}
 const signature=fs=>fs.map(f=>f.webkitRelativePath+' '+stamp(f)).sort().join('|');
@@ -209,27 +273,30 @@ async function dropped(roots,files){
   if(await load(fs)){const sig=signature(fs);watch={roots,sig,seen:sig,miss:0};liveText();watch.timer=setTimeout(look,5000,watch)}}
 function refresh(i){ // same site, newer save: keep the view, the chosen hole and the layers
   const old=S,n=saves[i];if(stamp(old.tf)===stamp(n.tf)&&+old.saved===+n.saved){saves[i]=old;options(i);return}
-  n.dug=old.dug;S=n;if(!n.holes.some(h=>h.id===sel))sel=best(n);
+  n.dug=old.dug;n.water=old.water;S=n;if(pen)(pen==='line'?line:plot).key=key(n);if(!n.holes.some(h=>h.id===sel))sel=best(n);
   msg(n.holes.length?null:'none');options(i);render();
   if(!mapImg||!old.holes.length&&n.holes.length)background();
+  if(n.wf&&(!n.water||stamp(old.wf)!==stamp(n.wf)))watering(n);
   if(n.tf&&(!n.dug||stamp(old.tf)!==stamp(n.tf)))digging(n,true)}
 let err=null;function msg(k){err=k;$('err').hidden=!k||home&&!!S&&k==='none';$('err').textContent=k?t[k]:''}
 const best=s=>s.holes.length?s.holes.reduce((a,b)=>(b.grade||0)>(a.grade||0)?b:a).id:null;
 let home=true; // on the start page; the map stays loaded behind it
-function place(h){home=h;$('start').hidden=!h;$('app').hidden=h;$('back').hidden=$('site').hidden=h;$('cont').hidden=!h||!S;$('pick').hidden=h||saves.length<2;if(h)$('err').hidden=true;liveText()}
+function place(h){home=h;$('start').hidden=!h;$('app').hidden=h;$('back').hidden=$('site').hidden=$('helpb').hidden=h;$('cont').hidden=!h||!S;$('pick').hidden=h||saves.length<2;if(h)$('err').hidden=true;liveText()}
 $('back').onclick=()=>{place(true);keepView();$('contb').focus()};
 $('contb').onclick=()=>{place(false);msg(S.holes.length?null:'none');draw();keepView()};
 function options(i){$('pick').hidden=home||saves.length<2;$('pick').innerHTML=saves.map((s,j)=>`<option value="${j}"${j==i?' selected':''}>${esc(s.name)} (${s.holes.length})</option>`).join('')}
-function show(i){S=saves[i];sel=best(S);
-  msg(S.holes.length?null:'none');place(false);
+const greeted=new Set(); // saves whose list has been opened once, so unticking it sticks
+function show(i){pick=false;if(pen)stopPen();S=saves[i];sel=best(S);$('townl').hidden=S.map!=='claim1';
+  if(!greeted.has(key(S))){greeted.add(key(S));if(S.holes.length<3&&S.map==='claim1')$('go').checked=true}
+  msg(S.holes.length||S.map==='claim1'?null:'none');place(false);
   options(i);
-  $('digl').hidden=!S.dug;fit();render();background();if(S.tf&&!S.dug)digging(S)}
+  $('digl').hidden=!S.dug;fit();render();background();if(S.wf&&!S.water)watering(S);if(S.tf&&!S.dug)digging(S)}
 function range(){const v=S.holes.map(h=>h[mode]).filter(x=>x!=null);return v.length?[Math.min(...v),Math.max(...v)]:[0,1]}
 function rgb(v,[a,b]){const p=(b-a>1e-9?Math.max(0,Math.min(1,(v-a)/(b-a))):.5)*4,i=Math.min(3,Math.floor(p)),q=p-i;return RAMP[i].map((c,j)=>Math.round(c+(RAMP[i+1][j]-c)*q))}
 const size=()=>{const r=$('mapbox').getBoundingClientRect();return[r.width,r.height]};
 const sy=()=>-1; // holes are stored as east/north metres, north is up
 const px=(x,y)=>{const[w,h]=size();return[w/2+(x-view.x)*view.k,h/2+(y-view.y)*sy()*view.k]};
-function fit(){const p=S.holes.length?S.holes:S.pts;if(!p.length)return;const[w,h]=size(),xs=p.map(o=>o.x),ys=p.map(o=>o.y),
+function fit(){const c0=campNow(),p=S.holes.length?S.holes:pansNow().length?pansNow():c0?[-90,90].map(d=>({x:c0[0]+d,y:c0[1]+d})):S.pts;if(!p.length)return;const[w,h]=size(),xs=p.map(o=>o.x),ys=p.map(o=>o.y),
   a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
   view={x:(a+b)/2,y:(c+d)/2,k:Math.max(.05,Math.min(14,(w-150)/Math.max(b-a,8),(h-190)/Math.max(d-c,8)))}}
 function estimate(r){ // inverse distance weighting, only within 15 m of a hole
@@ -292,17 +359,32 @@ async function digging(s,quiet){
     const iG=names.indexOf('granite_top'),iL=names.indexOf('layers'),iB=names.indexOf('base');if(iG<0||iL<0||iB<0)throw Error('terrain fields');
     const chunks=new Map(),Q=16; // Q x Q squares of 0.5 m per chunk
     for(let c=d.getUint32(p,true),c0=c,_=p+=4;c--;){
-      const cx=d.getInt32(p,true),cy=d.getInt32(p+4,true),cells=d.getUint32(p+8,true);p+=12;const dz=new Float32Array(Q*Q),nn=new Uint8Array(Q*Q),al=new Float32Array(Q*Q);
-      for(let k=0;k<cells;k++){const id=d.getUint16(p,true);p+=2;let g=0,sum=0,b=NaN;
-        for(let i=0;i<nf;i++){const z=d.getUint16(p,true);p+=2;if(i===iG&&z===4)g=d.getFloat32(p,true);else if(i===iL){for(let m=0,q=p+1;m<raw[p];m++,q+=6)sum+=d.getFloat32(q+2,true)}else if(i===iB&&z===4)b=d.getFloat32(p,true);p+=z}
-        if(b===b&&id<4096){const j=((id>>6)>>2)*Q+((id&63)>>2);dz[j]+=g+sum-b;al[j]+=g+sum;nn[j]++}}
-      for(let j=0;j<Q*Q;j++)if(nn[j]){al[j]/=nn[j]*100;dz[j]/=1600}
-      chunks.set(cx+','+cy,{cx,cy,dz,al,nn});
+      const cx=d.getInt32(p,true),cy=d.getInt32(p+4,true),cells=d.getUint32(p+8,true);p+=12;const dz=new Float32Array(Q*Q),nn=new Uint8Array(Q*Q),al=new Float32Array(Q*Q),na=new Float32Array(Q*Q);
+      for(let k=0;k<cells;k++){const id=d.getUint16(p,true);p+=2;let g=0,sum=0,put=0,b=NaN;
+        for(let i=0;i<nf;i++){const z=d.getUint16(p,true);p+=2;if(i===iG&&z===4)g=d.getFloat32(p,true);else if(i===iL){for(let m=0,q=p+1;m<raw[p];m++,q+=6){const v=d.getFloat32(q+2,true);sum+=v;if(raw[q+1])put+=v}}else if(i===iB&&z===4)b=d.getFloat32(p,true);p+=z}
+        if(b===b&&id<4096){const j=((id>>6)>>2)*Q+((id&63)>>2);dz[j]+=g+sum-b;al[j]+=g+sum;na[j]+=g+sum-put;nn[j]++}}
+      for(let j=0;j<Q*Q;j++)if(nn[j]){al[j]/=nn[j]*100;na[j]/=nn[j]*100;dz[j]/=1600}
+      chunks.set(cx+','+cy,{cx,cy,dz,al,na,nn});
       if(performance.now()-last>150){last=performance.now();note(80+Math.round((c0-c)/c0*20));await new Promise(r=>setTimeout(r))}}
     if(p>total)throw Error('terrain length');
     s.dug=paintDug(s,chunks);
   }catch(x){console.warn(x);if(S===s&&!(watch&&x.name==='NotReadableError'))msg('badter')}
   if(S===s){$('read').hidden=true;$('digl').hidden=!s.dug;render();keepMap()}
+}
+/* ---- water.bin: standing and running water. 8 m chunks of 16 x 16 water levels; -1e9 is dry ---- */
+async function watering(s){
+  try{const h=new DataView(await s.wf.slice(0,8).arrayBuffer());if(h.byteLength<8||h.getUint32(0)!==0x4750575A)return; // no water kept in this save
+    const d=new DataView(await new Response(s.wf.slice(8).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+    if(d.byteLength!==h.getUint32(4,true)||d.getUint32(0)!==0x4750574B||d.getUint32(4,true)!==1)throw Error('water format');
+    let p=12;const wet=new Set(),K=(x,y)=>(x+5000)*10000+y+5000;
+    for(let n=d.getUint32(8,true);n--;){const cx=d.getInt32(p,true),cy=d.getInt32(p+4,true),f=d.getUint8(p+8);p+=9;if(!(f&2))continue;
+      for(let i=0;i<256;i++)if(d.getFloat32(p+4*i,true)>-1e8)wet.add(K(Math.floor(-(cx*8+(i%16+.5)/2)),Math.floor(cy*8+((i>>4)+.5)/2)));p+=3072}
+    if(p!==d.byteLength)throw Error('water length');
+    const out=[]; // puddles under 60 m² don't count
+    for(const k of wet){const q=[k];wet.delete(k);for(let i=0;i<q.length;i++)for(const o of[1,-1,10000,-10000,10001,-10001,9999,-9999])if(wet.has(q[i]+o)){wet.delete(q[i]+o);q.push(q[i]+o)}if(q.length>=60)for(const c of q)out.push(Math.floor(c/10000)-5000,c%10000-5000)}
+    s.water=Int32Array.from(out);
+  }catch(x){console.warn(x);s.water=null}
+  if(S===s){draw();extra();keepMap()}
 }
 function paintDug(s,chunks){ // east = -x, north = +y
     const Q=16;    let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const h of chunks.values()){a=Math.min(a,h.cx);b=Math.max(b,h.cx);c=Math.min(c,h.cy);e=Math.max(e,h.cy)}
@@ -313,13 +395,267 @@ function paintDug(s,chunks){ // east = -x, north = +y
     const o=s.utm?[452000,7012000]:[0,0];
     return{cv,x:o[0]-(b+1)*8,y:o[1]+(e+1)*8,w:(b-a+1)*8,h:(e-c+1)*8,chunks,o};
 }
-function ground(x,y){const D=S.dug;if(!D)return null;const wx=(D.o[0]-x)*2,wy=(y-D.o[1])*2,i=Math.floor(wx),j=Math.floor(wy),h=D.chunks.get(Math.floor(i/16)+','+Math.floor(j/16));if(!h)return null;const k=(j&15)*16+(i&15);return h.nn[k]?{dz:h.dz[k],alt:h.al[k]}:null}
+function ground(x,y){const D=S.dug;if(!D)return null;const wx=(D.o[0]-x)*2,wy=(y-D.o[1])*2,i=Math.floor(wx),j=Math.floor(wy),h=D.chunks.get(Math.floor(i/16)+','+Math.floor(j/16));if(!h)return null;const k=(j&15)*16+(i&15);return h.nn[k]?{dz:h.dz[k],alt:h.al[k],nat:(h.na||h.al)[k]}:null}
 function paint(){const c=$('bg'),[w,h]=size(),q=devicePixelRatio||1;if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){c.width=Math.round(w*q);c.height=Math.round(h*q)}
   const g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);const k=view.k;
   if(mapImg&&$('bgc').checked){const[x,y]=px(452000-HALF,7012000+HALF);g.drawImage(mapImg.lo,x,y,2*HALF*k,2*HALF*k);if(mapImg.hi)g.drawImage(mapImg.hi,x+mapImg.hx*k,y+mapImg.hy*k,mapImg.hi.width*k,mapImg.hi.height*k)}
-  if(S.dug&&$('dig').checked){const D=S.dug,[x,y]=px(D.x,D.y);g.drawImage(D.cv,x,y,D.w*k,D.h*k)}}
-function digText(o){if(!S.dug)return'';const g=ground(o.x,o.y),low=g?o.alt-g.alt:0;let s=Math.abs(low)<.1?t.since0:(low>0?t.since:t.up)+' '+num(Math.abs(low))+' m.';
-  if(o.top!=null)s+=' '+(low<o.top?num(o.top-low)+' '+t.left+'.':low<o.top+o.thick?t.inpay:t.below);return`<p>${s}</p>`}
+  if(S.dug&&$('dig').checked){const D=S.dug,[x,y]=px(D.x,D.y);g.drawImage(D.cv,x,y,D.w*k,D.h*k)}
+  if(($('plan').checked||$('go').checked)&&S.water){g.fillStyle='#3d8fc9b0';const o=S.utm?[452000,7012000]:[0,0],z=Math.max(1,k);for(let i=0;i<S.water.length;i+=2){const[x,y]=px(S.water[i]+o[0],S.water[i+1]+o[1]+1);if(x>-z&&y>-z&&x<w&&y<h)g.fillRect(x,y,z+.3,z+.3)}}
+  if($('rest').checked){const R=remains();if(R&&R.cv){const[x,y]=px(R.x,R.y);g.drawImage(R.cv,x,y,R.w*k,R.h*k)}}}
+function digText(o){if(!S.dug)return'';const g=ground(o.x,o.y),low=g?o.alt-g.alt:0,nat=g?o.alt-g.nat:0;let s=Math.abs(low)<.1?t.since0:(low>0?t.since:t.up)+' '+num(Math.abs(low))+' m.';
+  if(g&&g.alt-g.nat>.3)s+=' '+num(g.alt-g.nat)+' '+t.filled;
+  if(o.top!=null&&o.thick!=null)s+=' '+(nat<o.top-.05?num(o.top-low)+' '+t.left+'.':nat<o.top+o.thick-.1?t.inpay:t.below);return`<p>${s}</p>`}
+/* ---- an area drawn by hand: how much to strip, how much gold gravel is left ---- */
+let plot=null,pen=false,truck=24; // plot: {key,pts:[[east,north]]}
+const key=s=>s.dir+'|'+s.name;
+const TRUCKS=[14,15,24,60],LOOSE=1.25;
+function measure(p){
+  const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),e=Math.max(...Y),H=sure();
+  let q=.5;while((b-a)*(e-c)/q/q>60000)q*=2;
+  const R={size:0,cover:0,dirt:0,was:0,gold:0,out:0};
+  for(let y=(Math.floor(c/q)+.5)*q;y<e;y+=q){const cr=[];
+    for(let i=0,j=p.length-1;i<p.length;j=i++)if((Y[i]>y)!==(Y[j]>y))cr.push(X[i]+(y-Y[i])/(Y[j]-Y[i])*(X[j]-X[i]));
+    cr.sort((m,n)=>m-n);
+    for(let i=0;i+1<cr.length;i+=2)for(let x=(Math.ceil(cr[i]/q-.5)+.5)*q;x<cr[i+1];x+=q){R.size++;
+      const v=H.length?between(x,y,H):null;if(!v){R.out++;continue}
+      const g=ground(x,y),now=g?g.alt:v.alt,top=Math.min(g?g.nat:v.alt,v.zs),full=Math.max(0,v.zs-v.zd),left=Math.max(0,top-v.zd);
+      R.was+=full-left;if(left<.05)continue;R.dirt+=left;R.cover+=Math.max(0,now-top);
+      let au=0;const up=top-v.zb;H.forEach((h,n)=>{let s=0;for(const[lo,hi,m]of h.prof)s+=m*Math.max(0,Math.min(1,(up-lo)/(hi-lo)));au+=v.w[n]*s});R.gold+=au/v.ws}}
+  const m=q*q;R.part=R.size?R.out/R.size:1;for(const k of['size','cover','dirt','was','gold'])R[k]*=m;return R}
+function areaBox(){const box=$('area'),on=S&&plot&&pen!=='area'&&plot.key===key(S);box.hidden=!on;if(!on)return;
+  const R=measure(plot.pts),n=v=>{const k=10**Math.max(0,Math.floor(Math.log10(Math.max(v,1)))-2);return num(Math.round(v/k)*k,0)},loads=v=>n(Math.ceil(v*LOOSE/truck)),fig=(v,k)=>`<div><b>${v}</b><span>${t[k]}</span></div>`;
+  box.innerHTML=`<h2>${t.area}</h2>`+(R.part>=1?`<p>${t.a_none}</p>`:`<div class="figs">${fig(n(R.cover),'a_cover')}${fig(n(R.dirt),'a_dirt')}${R.gold<1000?fig(n(R.gold),'a_gold'):fig(num(R.gold/1000),'a_kg')}${fig(n(R.size),'a_size')}${fig(num(R.dirt>.5?R.gold/R.dirt:null),'a_rate')}${fig(num(R.dirt>.5?R.cover/R.dirt:null),'a_strip')}</div>
+  <p><label>${t.a_truck} <select id="truck">${TRUCKS.map(v=>`<option value="${v}"${v===truck?' selected':''}>${v} m³</option>`).join('')}</select></label> ${t.a_load}: <b>${loads(R.cover)}</b> ${t.a_lcov}, <b>${loads(R.dirt)}</b> ${t.a_ldirt}</p>
+  ${R.was>1?`<p>${n(R.was)} ${t.a_done}</p>`:''}${R.part>.01?`<p><b>${n(R.part*100)} %</b> ${t.a_part}</p>`:''}${S.dug?'':`<p>${t.a_nodig}</p>`}<p class="dim">${t.a_note}</p>`)+`<button id="wipe" type="button">${t.clear}</button>`;
+  $('wipe').onclick=()=>{plot=null;areaBox();draw();extra();keepView();$('pen').focus()};
+  if($('truck'))$('truck').onchange=e=>{truck=+e.target.value;areaBox();extra();keepView();$('truck').focus()}}
+let line=null; // the section: {key,pts:[from,to]}
+function setPen(v){pen=v;pick=false;$('tipt').textContent=pen==='line'?t.tips:t.tipd;$('pdone').hidden=pen==='line';$('penl').disabled=!!v;$('tip').hidden=!v;$('mapbox').classList.toggle('pen',v);$('pen').disabled=v;$('pdone').disabled=!plot||plot.pts.length<3;draw();areaBox();section();if(run&&run.area)extra()}
+let before=null;
+$('pen').onclick=()=>{before=plot;plot={key:key(S),pts:[]};setPen('area')};
+$('penl').onclick=()=>{before=line;line={key:key(S),pts:[]};setPen('line')};
+const stopPen=()=>{if(pen==='line')line=before;else plot=before;setPen(false)};
+$('pundo').onclick=()=>{(pen==='line'?line:plot).pts.pop();setPen(pen)};
+$('pstop').onclick=stopPen;
+$('pdone').onclick=()=>{setPen(false);setSide(false);$('side').scrollTop=0;keepView()};
+addEventListener('keydown',e=>{if(!pen)return;if(e.key==='Escape')$('pstop').click();else if(e.key==='Enter'&&pen==='area'&&e.target.tagName!=='BUTTON'&&!$('pdone').disabled)$('pdone').click()});
+$('cut').onchange=e=>{const v=parseFloat(e.target.value);if(!(v>0)){e.target.value=cut;return}cut=v;for(const s of saves)s.holes.forEach(calc);render();keepView()};
+/* ---- a section through the ground along a line ---- */
+let secD=null;
+function section(){const on=S&&line&&line.pts.length===2&&line.key===key(S)&&pen!=='line';$('sec').hidden=!on;$('secm')?.remove();secD=null;if(!on)return;
+  const[[ax,ay],[bx,by]]=line.pts,L=Math.hypot(bx-ax,by-ay),n=Math.max(2,Math.min(500,Math.ceil(L/.5))),H=sure(),P=[];
+  for(let i=0;i<=n;i++){const f=i/n,x=ax+(bx-ax)*f,y=ay+(by-ay)*f,g=ground(x,y),v=H.length?between(x,y,H):null;
+    P.push({d:L*f,x,y,now:g?g.alt:v?v.alt:null,nat:g?g.nat:v?v.alt:null,old:g?g.alt-g.dz:null,zs:v&&v.zs,zd:v&&v.zd,zb:v&&v.zb})}
+  const all=P.flatMap(p=>[p.now,p.old,p.zb]).filter(v=>v!=null),W=$('secs').clientWidth||600,HT=190,l=46,r=12,tp=16,b=22;
+  if(!all.length){$('secs').innerHTML='';$('sect').textContent=t.a_none;$('seck').innerHTML='';return}
+  const lo=Math.floor(Math.min(...all)-1),hi=Math.ceil(Math.max(...all)+.5),X=d=>l+d/L*(W-l-r),Y=z=>tp+(hi-z)/(hi-lo)*(HT-tp-b);let s='';
+  const band=(top,bot,c)=>{let run=[];const out=()=>{if(run.length>1)s+=`<path d="M${run.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')}L${run.reverse().map(q=>X(q[0]).toFixed(1)+' '+Y(q[2]).toFixed(1)).join('L')}Z" fill="${c}"/>`;run=[]};
+    for(const p of P){const u=top(p),v=bot(p);if(u==null||v==null)out();else run.push([p.d,Math.max(u,v),v])}out()};
+  band(p=>p.zb==null?null:Math.min(p.nat,p.zb),p=>p.zb==null?null:lo,'#77828d');
+  band(p=>p.zb==null?null:Math.min(p.nat,p.zs),p=>p.zb==null?null:Math.min(p.nat,p.zb),'#e0a313');
+  band(p=>p.zb==null?null:p.nat,p=>p.zb==null?null:Math.min(p.nat,p.zs),'#b9b3a3');
+  band(p=>p.now==null||p.now-p.nat<.1?null:p.now,p=>p.nat,'#8a5f3c');
+  const path=(k,a)=>{let d='',up=1;for(const p of P){if(p[k]==null){up=1;continue}d+=(up?'M':'L')+X(p.d).toFixed(1)+' '+Y(p[k]).toFixed(1);up=0}s+=`<path d="${d}" fill="none" ${a}/>`};
+  path('old','stroke="#5d6357" stroke-width="1.2" stroke-dasharray="5 4"');path('now','stroke="#22261f" stroke-width="2.2"');
+  const zst=[1,2,5,10,20,50].find(q=>(hi-lo)/q<=6)||100;for(let z=Math.ceil(lo/zst)*zst;z<=hi;z+=zst)s+=`<path d="M${l} ${Y(z)}H${W-r}" stroke="#0000001f"/><text x="${l-6}" y="${Y(z)+4}" text-anchor="end">${z}</text>`;
+  const ds=[1,2,5,10,20,50,100,200,500].find(q=>L/q<=8)||1000;for(let d=0;d<=L;d+=ds)s+=`<text x="${X(d)}" y="${HT-6}" text-anchor="middle">${d}${d?'':' m'}</text>`;
+  for(const h of S.holes){const f=((h.x-ax)*(bx-ax)+(h.y-ay)*(by-ay))/(L*L);if(f<0||f>1||Math.hypot(ax+(bx-ax)*f-h.x,ay+(by-ay)*f-h.y)>5)continue;s+=`<path d="M${X(f*L)} ${Y(Math.min(hi,h.alt))}V${Y(Math.max(lo,h.alt-h.depth))}" stroke="#b3261e" stroke-width="2"/><text x="${X(f*L)}" y="12" text-anchor="middle">${h.id}</text>`}
+  s+=`<path id="secl" d="" stroke="#1f5f99" stroke-width="1.5"/><text x="${l+4}" y="12" font-weight="700">A</text><text x="${W-r-4}" y="12" text-anchor="end">B</text>`;
+  $('secs').innerHTML=s;const a=P[0].now,z=P[n].now,ex=((HT-tp-b)/(hi-lo))/((W-l-r)/L);
+  secD={P,L,l,r,W,base:`${num(L,0)} ${t.s_len}`+(a!=null&&z!=null?`, ${t.s_grade} ${num((z-a)/L*100)} %`:'')+(ex>1.15?`, ${t.s_high} ×${num(ex)}`:'')};
+  $('sect').textContent=secD.base;
+  $('seck').innerHTML=[['#8a5f3c','s_fill'],['#b9b3a3','s_cov'],['#e0a313','s_gold'],['#77828d','s_bed']].map(([c,k])=>`<span><i style="background:${c}"></i>${t[k]}</span>`).join('')+`<span>― ${t.s_now}</span><span>- - ${t.s_old}</span>`+(P.some(p=>p.zb==null)?`<span class="dim">${t.s_gap}</span>`:'')}
+$('secs').onpointermove=e=>{if(!secD)return;const D=secD,f=(e.clientX-$('secs').getBoundingClientRect().left-D.l)/(D.W-D.l-D.r);if(f<0||f>1)return;const p=D.P[Math.round(f*(D.P.length-1))],a=[num(p.d)+' m'];
+  if(p.now!=null)a.push(t.s_now+' '+num(p.now));if(p.zb!=null){if(p.zs-p.zd>.05)a.push(t.h_gold+' '+num(p.zs));a.push(t.s_bed+' '+num(p.zb))}$('sect').textContent=a.join(' · ');
+  $('secl').setAttribute('d',`M${D.l+f*(D.W-D.l-D.r)} 16V168`);$('secm')?.remove();const[x,y]=px(p.x,p.y);M.insertAdjacentHTML('beforeend',`<circle id="secm" cx="${x}" cy="${y}" r="6" fill="#b3261e" stroke="#fff" stroke-width="2"/>`)};
+$('secs').onpointerleave=()=>{if(secD){$('sect').textContent=secD.base;$('secl')?.setAttribute('d','')}$('secm')?.remove()};
+$('secx').onclick=()=>{line=null;section();draw();keepView();$('penl').focus()};
+/* ---- where to drill next: 16-25 m from the nearest hole, richest neighbours first ---- */
+let sugC=null;
+function suggest(){if(sugC&&sugC.s===S&&sugC.d===S.dug&&sugC.c===cut)return sugC.v;
+  const H=S.holes.filter(h=>h.gm2!=null&&h.zb!=null),C=[];if(H.length>2){const a=Math.min(...H.map(h=>h.x))-26,b=Math.max(...H.map(h=>h.x))+26,c=Math.min(...H.map(h=>h.y))-26,e=Math.max(...H.map(h=>h.y))+26;
+    for(let x=a;x<b;x+=2)for(let y=c;y<e;y+=2){let m=1e9;for(const h of S.holes)m=Math.min(m,(h.x-x)**2+(h.y-y)**2);m=Math.sqrt(m);if(m<16||m>25)continue;
+      const N3=H.map(h=>[Math.hypot(h.x-x,h.y-y),h]).sort((p,q)=>p[0]-q[0]).slice(0,3),w=N3.map(q=>1/q[0]),W=w.reduce((p,q)=>p+q),av=k=>N3.reduce((p,q,i)=>p+q[1][k]*w[i],0)/W;
+      const g=ground(x,y);if(g&&g.nat<av('zb')+1)continue; // dug out already
+      // all round it, or on the edge? A gap between holes tells more than a step outwards
+      const A=N3.map(q=>Math.atan2(q[1].y-y,q[1].x-x)).sort((p,q)=>p-q),gap=Math.max(A[1]-A[0],A[2]-A[1],A[0]+2*Math.PI-A[2]),inside=gap<Math.PI;
+      if(!inside&&m<18)continue;C.push({x,y,m,near:N3[0][1],v:av('gm2')*(inside?1.15:1)-Math.abs(m-20)*.05})}}
+  C.sort((p,q)=>q.v-p.v);const v=[];for(const p of C){if(v.length>5)break;if(v.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>=18))v.push({...p,n:'ABCDEF'[v.length]})}
+  sugC={s:S,d:S.dug,c:cut,v};return v}
+/* ---- gold gravel left where the digging went into it but not down to bedrock ---- */
+let resC=null;
+// Gold gravel still standing under dug ground at one point: th metres thick, au grams under each m²
+function leftAt(H,g,v){if(!g||!v||g.nat>v.zs-.2||g.nat<v.zd+.15)return null;const up=g.nat-v.zb;let au=0;H.forEach((h,n)=>{let s=0;for(const[lo,hi,m]of h.prof)s+=m*Math.max(0,Math.min(1,(up-lo)/(hi-lo)));au+=v.w[n]*s});return{th:g.nat-v.zd,au:au/v.ws,deep:Math.max(0,g.alt-g.nat)}}
+function remains(){if(!S.dug)return null;if(resC&&resC.d===S.dug&&resC.s===S&&resC.c===cut)return resC;
+  const H=sure(),R={d:S.dug,s:S,c:cut,vol:0,gold:0,bur:0,cv:null,top:[]},bins=new Map();resC=R;if(!H.length)return R;
+  const D=S.dug,x0=Math.floor((Math.min(...H.map(h=>h.x))-15-D.o[0])/.5)*.5+D.o[0],x1=Math.max(...H.map(h=>h.x))+15,y0=Math.floor((Math.min(...H.map(h=>h.y))-15-D.o[1])/.5)*.5+D.o[1],y1=Math.max(...H.map(h=>h.y))+15;
+  const q=Math.max(.5,Math.ceil(Math.max(x1-x0,y1-y0)/1000)*.5),W=Math.ceil((x1-x0)/q),K=Math.ceil((y1-y0)/q),cv=document.createElement('canvas');cv.width=W;cv.height=K;const g2=cv.getContext('2d'),im=g2.createImageData(W,K);
+  for(let j=0;j<K;j++)for(let i=0;i<W;i++){const x=x0+(i+.5)*q,y=y0+(j+.5)*q,g=ground(x,y);if(!g)continue;const L=leftAt(H,g,between(x,y,H));if(!L)continue;
+    const A=q*q,{th,au}=L;{const k=Math.floor(x/5)+','+Math.floor(y/5),b=bins.get(k)||[0,0,0,0,0];b[0]+=au*A;b[1]+=th*A;b[2]+=x*au*A;b[3]+=y*au*A;b[4]+=L.deep*au*A;bins.set(k,b)}R.vol+=th*A;R.gold+=au*A;if(g.alt-g.nat>.3)R.bur+=au*A;
+    const o=4*((K-1-j)*W+i),f=Math.min(1,au/20);im.data[o]=170-90*f;im.data[o+1]=90-70*f;im.data[o+2]=200-70*f;im.data[o+3]=150+90*f}
+  g2.putImageData(im,0,0);
+  const B=[...bins.values()].map(b=>({x:b[2]/b[0],y:b[3]/b[0],b})),sum=c=>{const o=B.filter(d=>Math.hypot(d.x-c.x,d.y-c.y)<10).reduce((a,d)=>a.map((n,i)=>n+d.b[i]),[0,0,0,0,0]);return{x:o[2]/o[0],y:o[3]/o[0],gold:o[0],vol:o[1],deep:o[4]/o[0]}};
+  for(const c of B.map(c=>({c,s:sum(c)})).sort((a,b)=>b.s.gold-a.s.gold)){if(R.top.length>2||c.s.gold<20)break;if(R.top.every(e=>Math.hypot(e.x-c.s.x,e.y-c.s.y)>20))R.top.push(c.s)}
+  Object.assign(R,{cv,x:x0,y:y0+K*q,w:W*q,h:K*q});return R}
+/* ---- shop and selling places on Claim 1, from the game's own log. Prices per bank m³, version 0.5.13 ---- */
+const TOWN=[[-709,1158],[-813,1225],[-846,1237],[-852,1250],[-866,1265]].map(([x,y])=>[452000-x,7012000+y]),PRICE={tail:3,rich:6,gold:118.29,from:.1};
+let sell=false;
+const yard=(x,y)=>S.map==='claim1'?Math.hypot(TOWN[0][0]-x,TOWN[0][1]-y):null;
+function sellText(){if(S.map!=='claim1')return'';let s=`<h3>${t.sell_h}</h3>`;
+  const P=(S.plants||[]).filter(p=>p.fed>50),g=S.holes.filter(h=>h.grade).map(h=>h.grade),usd=v=>'$'+num(Math.round(v/10)*10,0);
+  if(P.length&&g.length){const q=P.reduce((a,p)=>a+p.lost,0)/P.reduce((a,p)=>a+p.fed,0)*g.reduce((a,b)=>a+b,0)/g.length,rich=q>=PRICE.from;
+    s+=`<p>${t.sell_own} <b>${num(q)}</b> ${t.sell_g} ${rich?t.sell_rich:t.sell_lean} <b>${usd(truck/LOOSE*(rich?PRICE.rich+q*PRICE.gold:PRICE.tail))}</b> ${t.sell_load} ${truck} m³.</p><p class="dim">${t.sell_mix}</p>`}
+  else s+=`<p>${t.sell_any}</p>`;
+  return s+`<p class="dim">${t.sell_p}</p>`}
+/* ---- the first hours of Rags to Riches: camp, list and pan samples ---- */
+const CAMP=[451454,7011205],PAN=3.2; // the game's own log and gold_pan_spec.json: litres of ground in one pan
+const campNow=()=>S&&S.map==='claim1'&&S.mode==='rags'?CAMP:null;
+let notes={};try{notes=JSON.parse(localStorage.getItem('dd-notes'))||{}}catch{}
+const note=()=>notes[key(S)]||(notes[key(S)]={pans:[],done:[]}),pansNow=()=>S?(notes[key(S)]||{}).pans||[]:[],keepNotes=()=>{try{localStorage.setItem('dd-notes',JSON.stringify(notes))}catch{}};
+const panGrade=p=>p.mg>=0&&p.mg!==null?p.mg/(PAN*(p.n||1)):null;
+function addPan(x,y){note().pans.push({x:Math.round(x),y:Math.round(y),mg:null,n:1});keepNotes()}
+function waterFrom(x,y){if(!S.water||!S.water.length)return null;const o=S.utm?[452000,7012000]:[0,0];let m=1e9;for(let i=0;i<S.water.length;i+=2)m=Math.min(m,(S.water[i]+o[0]+.5-x)**2+(S.water[i+1]+o[1]+.5-y)**2);m=Math.sqrt(m);return m<400?m:null}
+const put=(s,o)=>s.replace(/{(\w)}/g,(_,k)=>o[k]);
+function goText(){const N=note(),P=N.pans,km=(a,b)=>num(Math.hypot(a[0]-b[0],a[1]-b[1])/1000),far=S.holes.length>=3?5:0,auto=i=>i<far||(i===1&&P.filter(p=>p.mg!=null).length>2)||(S.plants||[]).length>0;
+  let s=`<div><h3>${t.g_h}</h3><p class="dim">${t.g_i}</p><ol class="todo">${t.g_l.map((x,i)=>{const a=auto(i);return`<li><label><input type="checkbox" data-do="${i}"${a||N.done.includes(i)?' checked':''}${a?' disabled':''}><span>${x}</span></label></li>`}).join('')}</ol>`;
+  const c=campNow();if(c)s+=`<p>${put(t.g_dist,{a:km(c,TOWN[0]),b:km(c,TOWN[2])})}</p>`;
+  s+=`<h3>${t.n_h}</h3><p>${t.n_i}</p><button id="panb" type="button"${pick==='pan'?' class="main"':''}>${pick==='pan'?t.n_now:t.n_b}</button>`;
+  if(P.length){s+=`<div class="pans">${P.map((p,i)=>{const g=panGrade(p);return`<div><b>P${i+1}</b><label><input id="pan${i}" data-pan="${i}" data-f="mg" type="number" min="0" step="0.1" value="${p.mg??''}"> ${t.n_mg}</label><label><input data-pan="${i}" data-f="n" type="number" min="1" max="99" step="1" value="${p.n}" aria-label="${t.n_pans}"> ${t.n_pans}</label><span>${g==null?'':`<b>${num(g,2)}</b> g/m³`}</span><button type="button" data-drop="${i}" aria-label="${t.n_del} P${i+1}">×</button></div>`}).join('')}</div>`;
+    const B=P.map((p,i)=>({p,i,g:panGrade(p)})).filter(b=>b.g>0).sort((a,b)=>b.g-a.g)[0];
+    if(B){const w=waterFrom(B.p.x,B.p.y);s+=`<p>${t.n_best}: <b>P${B.i+1}</b>, ${num(B.g,2)} g/m³ (${band(B.g)}). ${w==null?t.n_w0:`${num(w,0)} m ${t.n_w}, ${w<=26?t.n_w1:t.n_w2}`}.</p><p>${t.n_deep}</p>`}
+    s+=`<p class="dim">${t.n_calc}</p>`}
+  return s+'</div>'}
+/* ---- money: income, saving up, loan, trucks and the order to dig in ---- */
+let eco={}; // what the player has typed; anything left out is worked out from the save
+const ITEMS=[[3400,0],[185000,0],[310000,0],[62000,0],[650000,250]];
+function money(){const R=planning(),pg=pansNow().map(panGrade).filter(g=>g>0),P=(S.plants||[]).filter(p=>p.fed>50),fed=P.reduce((a,p)=>a+p.fed,0);
+  const auto={grade:R.gold&&R.dirt?R.gold/R.dirt:pg.length?pg.reduce((a,b)=>a+b,0)/pg.length:null,rec:fed?100*(1-P.reduce((a,p)=>a+p.lost,0)/fed):80,price:118,cost:0,own:0,lr:1.5,speed:20,fix:5,dig:100},src=R.gold&&R.dirt?0:pg.length?1:null;
+  const at=k=>eco[k]??auto[k]??null,q=rate||ownRate()||20,per=q=>q/DENS*at('grade')*at('rec')/100*at('price')-at('cost');return{R,at,q,per,src,inc:at('grade')>0?per(q):null}}
+const field=(id,label,v,unit,step=1,min=0)=>`<label>${label} <span><input data-eco="${id}" type="number" min="${min}" step="${step}" value="${v??''}"> ${unit}</span></label>`,usd0=v=>num(v>=1000?Math.round(v/100)*100:Math.round(v),0),hrs1=v=>num(v,v<10?1:0),near1=(v,d)=>v==null?null:+v.toFixed(d);
+function order(M){const{R,at,q,inc}=M;if(!R.blocks||inc==null)return[];const cap=at('dig'),wash=Math.min(cap,q/DENS);return R.blocks.map(b=>({...b,v:b.gold*at('rec')/100*at('price')/(b.cover/cap+b.dirt/wash)-at('cost')})).sort((a,b)=>b.v-a.v).slice(0,8)}
+function cashText(){const M=money(),{R,at,q,per,inc,src}=M,price=at('buy'),own=at('own'),nq=at('newq');
+  let s=`<div><h3>${t.m_h}</h3>`+(inc==null?`<p>${t.m_none}</p>`:`<p class="big">${put(t.m_inc,{v:usd0(inc)})}.</p><p class="dim">${put(t.m_how,{a:num(q/DENS,0),b:num(at('grade')),c:num(at('rec'),0),d:num(at('price'),0),e:at('cost')?put(t.m_minus,{v:usd0(at('cost'))}):''})} ${t.m_warn}</p>`);
+  s+=`<div class="eco"><label>${t.m_rate} <span><input id="rate2" type="number" min="1" max="2000" value="${q}"> t/h</span></label>${field('grade',t.m_grade,near1(at('grade'),2),'g/m³',.01)}${eco.grade==null&&src!=null?`<span class="dim">${t.m_from[src]}</span>`:''}${adv?field('rec',t.m_rec,near1(at('rec'),0),'%')+field('price',t.m_price,at('price'),'$')+field('cost',t.m_cost,at('cost'),'$'):''}</div>`;
+  s+=`<h3>${t.m_buy}</h3><div class="eco"><label><select id="item" aria-label="${t.m_buy}"><option value="">${t.m_pick}</option>${t.m_items.map((n,i)=>`<option value="${i}"${price===ITEMS[i][0]?' selected':''}>${n}</option>`).join('')}</select></label>${field('buy',t.m_cur,price,'$')}${field('own',t.m_own,own,'$')}${field('newq',t.m_new,nq,'t/h')}<span class="dim">${t.m_opt}. ${t.m_tip}</span></div>`;
+  const gap=price?Math.max(0,price-own):0,plus=nq&&inc!=null?per(nq)-inc:0;
+  if(price){s+=gap?inc>0?`<p>${put(t.m_need,{a:usd0(gap),b:hrs1(gap/inc)})}</p>`:'':`<p>${t.m_can}</p>`;if(nq&&inc!=null)s+=`<p>${plus>0?put(t.m_more,{a:usd0(plus),b:hrs1(price/plus)}):t.m_less}</p>`}
+  if(!adv)return s+'</div>';
+  if(price&&inc>0){s+=`<h3>${t.o_h}</h3>`;if(!gap)s+=`<p>${t.o_none}</p>`;else{const L=eco.loan??gap,then=nq?per(nq):inc,lr=at('lr')/100;let owe=L,h=0,paid=0;while(owe>0&&h<4000){owe*=1+lr/8;const p=Math.min(owe,then);owe-=p;paid+=p;h+=then?p/then:1}const cost=Math.max(0,paid-L),wait=gap/inc,win=plus*wait-cost;
+    s+=`<div class="eco">${field('loan',t.o_amt,Math.round(L),'$')}${field('lr',t.o_rate,at('lr'),'%',.1)}</div>`+(h>=4000?`<p>${put(t.o_no,{b:hrs1(wait)})}</p>`:`<p>${put(t.o_txt,{a:hrs1(h),b:usd0(cost)})}</p><p><b>${nq?win>0?put(t.o_yes,{a:usd0(win),b:hrs1(wait)}):put(t.o_no,{b:hrs1(wait)}):put(t.o_eq,{a:usd0(cost),b:hrs1(wait)})}</b></p>`)+`<p class="dim">${t.o_lim}</p>`}}
+  const H=R.mine||R.places[0]||null,d=eco.dist??(H?Math.round(H.haul*1.3):null);
+  s+=`<h3>${t.k_h2}</h3><div class="eco"><label>${t.k_size} <span><select id="ecotruck">${TRUCKS.map(v=>`<option${v===truck?' selected':''}>${v}</option>`).join('')}</select> m³</span></label>${field('dist',t.k_dist,d,'m')}${field('speed',t.k_speed,at('speed'),lang==='no'?'km/t':'km/h',1,1)}${field('fix',t.k_fix,at('fix'),'min')}</div>`;
+  if(d){const loads=q/DENS*LOOSE/truck,round=2*d/1000/at('speed')*60+at('fix'),n=Math.ceil(loads*round/60-1e-6)||1;s+=`<p>${put(n===1?t.k_out1:t.k_out,{a:n,b:num(loads),c:num(round,0)})}</p>${eco.dist==null&&H?`<p class="dim">${t.k_from}</p>`:''}`}else s+=`<p>${t.k_nod}</p>`;
+  const O=order(M);s+=`<h3>${t.f_h}</h3>`+(O.length?`<div class="eco">${field('dig',t.f_dig,at('dig'),'m³ '+t.per_h,1,1)}</div><p class="dim">${t.f_i}</p><ol>${O.map(b=>{const n=S.holes.reduce((a,h)=>Math.hypot(h.x-b.x,h.y-b.y)<Math.hypot(a.x-b.x,a.y-b.y)?h:a);return`<li><b>$${usd0(b.v)}</b> ${t.per_h}: ${put(t.f_row,{n:n.id,c:num(b.cover/b.n/16),g:mass(b.gold)})}</li>`}).join('')}</ol>`:`<p>${t.f_none}</p>`);
+  return s+'</div>'}
+function goBind(){const box=$('extra'),again=(q)=>{draw();extra();keepView();if(q)box.querySelector(q)?.focus()},all=(q,f)=>box.querySelectorAll(q).forEach(f);
+  all('[data-do]',e=>e.onchange=()=>{const N=note(),i=+e.dataset.do;N.done=e.checked?[...N.done,i]:N.done.filter(x=>x!==i);keepNotes()});
+  if($('panb'))$('panb').onclick=()=>{setPick(pick==='pan'?false:'pan');$('panb').focus()};
+  all('[data-pan]',e=>e.onchange=()=>{const p=note().pans[+e.dataset.pan],v=parseFloat(e.value);if(e.dataset.f==='n')p.n=v>=1?Math.round(v):1;else p.mg=v>=0?v:null;keepNotes();again(`[data-pan="${e.dataset.pan}"][data-f="${e.dataset.f}"]`)});
+  all('[data-drop]',e=>e.onclick=()=>{note().pans.splice(+e.dataset.drop,1);keepNotes();again('#panb')});
+  all('[data-eco]',e=>e.onchange=()=>{const v=parseFloat(e.value),k=e.dataset.eco;if(v>=+e.min)eco[k]=v;else delete eco[k];if(k==='buy'||k==='own')delete eco.loan;again(`[data-eco="${k}"]`)});
+  if($('rate2'))$('rate2').onchange=e=>{const v=parseFloat(e.target.value);rate=v>0?v:null;again('#rate2')};
+  if($('item'))$('item').onchange=e=>{const v=ITEMS[e.target.value];delete eco.loan;if(v){eco.buy=v[0];if(v[1])eco.newq=v[1];else delete eco.newq}else{delete eco.buy;delete eco.newq}again('#item')};
+  if($('ecotruck'))$('ecotruck').onchange=e=>{truck=+e.target.value;areaBox();again('#ecotruck')}}
+/* ---- plan the mine: where to start, where the plant can stand ---- */
+let planC=null,rate=null; // rate: t/h, as the game rates its plants
+const DENS=1.93; // t per bank m³ of gravel, from the plants' own figures in the game's log (78.8 t in 40.73 m³)
+let run=null,spot=null,pick=false; // run: {key,a,b,w} hole to hole, or {key,area}; spot: {key,x,y,id}
+const runNow=()=>{if(!run||run.key!==key(S))return null;if(run.area)return plot&&pen!=='area'&&plot.key===run.key&&plot.pts.length>2?run:null;return hole(run.a)&&hole(run.b)&&run.a!==run.b?run:null},spotNow=()=>spot&&spot.key===key(S)?spot:null,hole=id=>S.holes.find(h=>h.id===id);
+// The ground the player means to dig: edge = metres outside it (0 inside), s = how far along it has to be dug to get there
+function strip(){const u=runNow();if(!u)return null;
+  if(u.area){const P=plot.pts;return{area:true,pts:P,edge(x,y){let c=false,m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[ax,ay]=P[i],[bx,by]=P[j],d=(bx-ax)**2+(by-ay)**2||1,k=Math.max(0,Math.min(1,((x-ax)*(bx-ax)+(y-ay)*(by-ay))/d));m=Math.min(m,Math.hypot(ax+k*(bx-ax)-x,ay+k*(by-ay)-y));if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)c=!c}return c?0:m},s:()=>0}}
+  const a=hole(u.a),b=hole(u.b),L=Math.hypot(b.x-a.x,b.y-a.y)||1,ex=(b.x-a.x)/L,ey=(b.y-a.y)/L,o=u.w/2,al=(x,y)=>(x-a.x)*ex+(y-a.y)*ey,ac=(x,y)=>(x-a.x)*-ey+(y-a.y)*ex,at=(s,c)=>[a.x+ex*s-ey*c,a.y+ey*s+ex*c];
+  return{a,b,pts:[at(-10,-o),at(L+10,-o),at(L+10,o),at(-10,o)],s:al,edge:(x,y)=>Math.hypot(Math.max(0,-10-al(x,y),al(x,y)-L-10),Math.max(0,Math.abs(ac(x,y))-o))}}
+const planKey=()=>JSON.stringify([runNow(),run&&run.area&&plot?plot.pts:0,spotNow()]);
+function planning(){if(planC&&planC.s===S&&planC.d===S.dug&&planC.w===S.water&&planC.c===cut&&planC.sell===sell&&planC.q===planKey())return planC;
+  const H=sure(),R=planC={s:S,d:S.dug,w:S.water,c:cut,sell,q:planKey(),run:strip(),mine:null,gap:0,few:H.length<8,ok:H.length>2,start:null,places:[],own:[],dirt:0};if(!R.ok)return R;
+  const q=4,A=q*q,F=(a,f)=>Math.floor(a/q)*q+f*q,xs=H.map(h=>h.x),ys=H.map(h=>h.y),x0=F(Math.min(...xs)-15,0),x1=Math.max(...xs)+15,y0=F(Math.min(...ys)-15,0),y1=Math.max(...ys)+15;
+  const Z=R.run;let zn=0,zo=0;const cells=[],at=new Map(),k=(x,y)=>Math.floor(x/q)+','+Math.floor(y/q);
+  for(let x=x0+q/2;x<x1;x+=q)for(let y=y0+q/2;y<y1;y+=q){const v=between(x,y,H),on=!Z||Z.edge(x,y)===0;if(Z&&on){zn++;if(!v)zo++}if(!v)continue;
+    const g=ground(x,y),now=g?g.alt:v.alt,top=Math.min(g?g.nat:v.alt,v.zs),left=Math.max(0,top-v.zd),c={on,x,y,dirt:0,cover:0,gold:0};
+    if(left>=.3){c.dirt=left;c.cover=Math.max(0,now-top);let au=0;const up=top-v.zb;H.forEach((h,n)=>{let s=0;for(const[lo,hi,m]of h.prof)s+=m*Math.max(0,Math.min(1,(up-lo)/(hi-lo)));au+=v.w[n]*s});c.gold=au/v.ws}
+    cells.push(c);at.set(k(x,y),c)}
+  const any=cells.filter(c=>c.dirt>0),rich=any.filter(c=>c.on);R.gap=zn?zo/zn:0;R.dirt=rich.reduce((a,c)=>a+c.dirt*A,0);if(!rich.length)return R;
+  // Water, thinned to 4 m squares
+  const o=S.utm?[452000,7012000]:[0,0],wq=new Map(),kw=(x,y)=>Math.floor((x-o[0])/q)*1e5+Math.floor((y-o[1])/q);if(S.water)for(let i=0;i<S.water.length;i+=2){const x=S.water[i]+o[0]+.5,y=S.water[i+1]+o[1]+.5;if(x>x0-220&&x<x1+220&&y>y0-220&&y<y1+220)wq.set(kw(x,y),[x,y])}
+  const W=[...wq.values()],far=(x,y)=>{let m=1e9;for(const w of W)m=Math.min(m,(w[0]-x)**2+(w[1]-y)**2);return Math.sqrt(m)};
+  // Start: the 5 x 5 cells (20 x 20 m) with most gold for each cubic metre moved
+  const mean=rich.reduce((a,c)=>a+c.gold,0)/rich.length;
+  for(const c of Z?[]:cells){let au=0,cov=0,d=0,n=0,wet=0;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++){if(wq.has(kw(c.x+i*q,c.y+j*q)))wet++;const o=at.get(k(c.x+i*q,c.y+j*q));if(o&&o.dirt>=1){n++;au+=o.gold;cov+=o.cover;d+=o.dirt}}
+    if(n<20||wet||au/n<mean*.6)continue;const v=au/(cov+d);if(!R.start||v>R.start.v)R.start={x:c.x,y:c.y,v,cov:cov/n,near:H.reduce((a,h)=>(h.x-c.x)**2+(h.y-c.y)**2<(a.x-c.x)**2+(a.y-c.y)**2?h:a)}}
+  const BL=new Map();for(const c of rich){if(wq.has(kw(c.x,c.y)))continue;const k=Math.floor(c.x/20)+','+Math.floor(c.y/20),b=BL.get(k)||{x:0,y:0,n:0,cover:0,dirt:0,gold:0};b.x+=c.x;b.y+=c.y;b.n++;b.cover+=c.cover*A;b.dirt+=c.dirt*A;b.gold+=c.gold*A;BL.set(k,b)}
+  R.blocks=[...BL.values()].filter(b=>b.n>=10).map(b=>({...b,x:b.x/b.n,y:b.y/b.n}));R.gold=rich.reduce((a,c)=>a+c.gold*A,0);
+  const T=rich.reduce((a,c)=>a+c.gold,0),dry=rich.filter(c=>!wq.has(kw(c.x,c.y))),some=dry.filter((c,i)=>i%Math.ceil(dry.length/40)===0),D=some.reduce((a,c)=>a+c.gold,0);
+  R.wet=rich.reduce((a,c)=>a+(wq.has(kw(c.x,c.y))?c.dirt*A:0),0);
+  // Share of the gold with water on the straight line to the plant
+  const over=(x,y)=>{let s=0;if(wq.size)for(const c of some){const n=Math.ceil(Math.hypot(c.x-x,c.y-y)/3);for(let i=1;i<n;i++)if(wq.has(kw(x+(c.x-x)*i/n,y+(c.y-y)*i/n))){s+=c.gold;break}}return D?s/D:0};
+  const about=(x,y)=>{let h=0,near=1e9,v1=0,v2=0;for(const c of rich){const d=Math.hypot(c.x-x,c.y-y);h+=d*c.gold;if(d<near)near=d;if(d<100)v1+=c.dirt*A;if(d<200)v2+=c.dirt*A}
+    const z=[];let pit=false;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const g=ground(x+i*10,y+j*10);if(g){z.push(g.alt);if(g.dz<-2)pit=true}}
+    const v=between(x,y,H),e=Z?Z.edge(x,y):near<3?0:near;let until=null,under=0;
+    for(const c of any)if(Math.hypot(c.x-x,c.y-y)<12)under+=c.gold*A;
+    if(Z&&!Z.area&&e<12){let s=1e9;for(const c of rich)if(Math.hypot(c.x-x,c.y-y)<16)s=Math.min(s,Z.s(c.x,c.y));if(s<1e9)until=rich.reduce((a,c)=>a+(Z.s(c.x,c.y)<s?c.dirt*A:0),0)}
+    return{x,y,edge:e,until,under,haul:h/T,near,v1,v2,wet:W.length?far(x,y):null,tilt:z.length>7?Math.max(...z)-Math.min(...z):null,pit,known:!!v&&!at.get(k(x,y))?.dirt}};
+  const C=[];for(let x=x0-98;x<x1+100;x+=8)for(let y=y0-98;y<y1+100;y+=8){let m=1e9;for(const c of rich)m=Math.min(m,(c.x-x)**2+(c.y-y)**2);m=Math.sqrt(m);if(m<20||m>90||Z&&Z.edge(x,y)<15)continue; // half a 20 m pad and room to the edge of the pit
+    const p=about(x,y);if(p.pit||p.wet!=null&&p.wet<14||p.tilt!=null&&p.tilt>2.5)continue;
+    p.yard=yard(x,y);p.cost=p.haul+(sell&&p.yard!=null?p.yard:0)+(p.wet==null?0:p.wet>69?40:p.wet>54?15:0)+(p.tilt==null?12:p.tilt*4)+(p.known?0:10)+(p.under>1?25:0);C.push(p)}
+  R.mid=C.length?C.map(p=>p.haul).sort((a,b)=>a-b)[C.length>>1]:0;
+  C.sort((a,b)=>a.cost-b.cost);const top=C.slice(0,1000);for(const p of top){p.cross=over(p.x,p.y);p.cost+=60*p.cross}top.sort((a,b)=>a.cost-b.cost);for(const p of top){if(R.places.length>2)break;if(R.places.every(e=>Math.hypot(e.x-p.x,e.y-p.y)>=40))R.places.push({...p,n:R.places.length+1})}
+  if(spotNow()){const p=about(spot.x,spot.y);p.yard=yard(p.x,p.y);p.cross=over(p.x,p.y);R.mine=p}
+  R.own=(S.plants||[]).map(p=>({...about(p.x,p.y),n:p.n,under:rich.reduce((a,c)=>a+(Math.hypot(c.x-p.x,c.y-p.y)<12?c.gold*A:0),0)}));
+  return R}
+// What the player's own plants have taken on average: gold in, divided by the grade of the ground and the hours run
+function ownRate(){const g=S.holes.filter(h=>h.grade).map(h=>h.grade),P=(S.plants||[]).filter(p=>p.h>1);if(!g.length||!P.length)return null;const m=g.reduce((a,b)=>a+b,0)/g.length,v=P.reduce((a,p)=>a+p.fed,0)/P.reduce((a,p)=>a+p.h,0)/m;return Math.max(1,Math.round(v*DENS))}
+function runForm(){const u=runNow(),o=id=>S.holes.map(h=>`<option value="${h.id}"${h.id===id?' selected':''}>${h.id}</option>`).join(''),m=u?u.area?'area':'line':'all',canA=plot&&plot.key===key(S)&&plot.pts.length>2;
+  return`<div class="form"><label>${t.r_q} <select id="runm">${['all','line',...(canA?['area']:[])].map(v=>`<option value="${v}"${v===m?' selected':''}>${t['r_'+v]}</option>`).join('')}</select></label>${m==='line'?`<div><label>${t.r_from} <select id="runa">${o(u.a)}</select></label> <label>${t.r_to} <select id="runb">${o(u.b)}</select></label> <label class="adv">${t.r_w} <input id="runw" type="number" min="10" max="200" step="5" value="${u.w}"> m</label></div>`:''}</div>`}
+const spotForm=c=>`<div class="form"><button id="spotb" type="button"${pick==='spot'?' class="main"':''}>${pick==='spot'?t.y_now:t.y_btn}</button> <label>${t.y_hole} <select id="spoth"><option value="">${t.y_no}</option>${S.holes.map(h=>`<option value="${h.id}"${c&&c.id===h.id?' selected':''}>${h.id}</option>`).join('')}</select></label>${c?` <button id="spotx" type="button">${t.y_del}</button>`:''}</div>`;
+function planText(){const R=planning(),list=a=>a.map(x=>`<li>${x}</li>`).join('');let s=`<div><h3>${t.ph}</h3>`;
+  if(!R.ok)return s+`<p>${t.new_h}:</p><ol>${list(t.new_)}</ol>${sellText()}</div>`;
+  const own=ownRate(),q=rate||own||40,hrs=v=>num(v*DENS/q,0),xy=p=>`${num(p.x,0)} ${t.e}, ${num(p.y,0)} N`,vol=v=>`${num(Math.round(v/100)*100,0)} m³ (${num(Math.round(v*DENS/100)*100,0)} ${t.k_ton}, ${hrs(v)} ${t.p_hours})`;
+  if(!adv)return s+easyPlan(R,q,own,list)+'</div>';
+  const water=p=>p.wet==null?t.w_no:`${t.w_ok}: ${num(p.wet,0)} m, ${p.wet<=54?t.w_pump6:p.wet<=69?t.w_pump10:t.w_far}.`,yd=p=>p.yard!=null?[`${num(p.yard,0)} ${t.y_d}.`]:[],Z=R.run,V=R.places[0];
+  // What sets this place apart from V1
+  const versus=p=>{const d=[];if(p.until!=null&&V.until==null)d.push(t.c_mv);if(p.under>V.under+50)d.push(mass(p.under-V.under)+' '+t.c_lock);const m=(v,lim,more,less)=>{if(Math.abs(v)>=lim)d.push(`${num(Math.abs(v),0)} ${v>0?more:less}`)};m(p.haul-V.haul,3,t.c_far,t.c_near);if(p.wet!=null&&V.wet!=null)m(p.wet-V.wet,5,t.c_wf,t.c_wn);if(sell&&p.yard!=null)m(p.yard-V.yard,10,t.c_yf,t.c_yn);
+    if(Math.abs(p.cross-V.cross)>=.08)d.push(p.cross>V.cross?t.c_cm:t.c_cl);if(p.tilt!=null&&V.tilt!=null&&Math.abs(p.tilt-V.tilt)>=.5)d.push(p.tilt>V.tilt?t.c_st:t.c_fl);return d.length?`${t.c_vs}: ${d.join(', ')}.`:t.c_same};
+  const stay=p=>p.until!=null?(p.edge===0?t.z_in+' ':'')+(p.until<50?t.z_reach:`${t.z_until} <b>${vol(p.until)}</b> ${t.z_until2}`):p.edge<1?t.z_in:p.edge<15?`${t.z_ok}. ${t.z_tight} ${num(p.edge,0)} ${t.z_tight2}`:`<b>${t.z_ok}</b>, ${num(p.edge,0)} ${t.z_edge}.`;
+  const facts=p=>list([stay(p),`${num(p.haul,0)} ${t.p_haul}${Z&&Z.a?`, ${num(Math.hypot(p.x-Z.a.x,p.y-Z.a.y),0)} ${t.z_ends}, ${num(Math.hypot(p.x-Z.b.x,p.y-Z.b.y),0)} ${t.z_ends2}`:''}.`,water(p),...yd(p),p.tilt==null?t.f_no+'.':p.tilt>2.5?`${num(p.tilt)} ${t.f_diff}.`:`${t.f_ok}, ${num(p.tilt)} ${t.f_diff}.`,p.under>1?`<b>${t.z_gold} ${mass(p.under)} ${t.z_gold2}</b>`:p.known?t.u_ok:`<b>${t.u_no}</b>`,...(p.cross>.05?[`${num(p.cross*100,0)} % ${t.cross}`]:[])]);
+  if(R.few)s+=`<p><b>${t.p_few}</b></p>`;
+  s+=runForm()+(R.dirt?`<p>${Z?Z.area?t.r_suma:t.r_sum:t.r_sumall}: <b>${vol(R.dirt)}</b>.${R.wet>50?` ${num(Math.round(R.wet/100)*100,0)} ${t.p_wet}`:''}${R.gap>.05?` ${num(R.gap*100,0)} ${t.r_gap}`:''}</p>`:`<p><b>${t.r_none}</b></p>`);
+  s+=`<p><label>${t.k_take} <input id="rate" type="number" min="1" max="2000" step="1" value="${q}"> ${t.k_u}</label><br>${t.k_eq} ${num(q/DENS,0)} ${t.k_eq2}<br><span class="dim">${!rate&&own?t.k_own+' ':''}${t.k_tab}</span></p>`;
+  if(!Z)s+=R.start?`<p><b>${t.p_start}</b> (S): ${xy(R.start)}, ${dh(R.start.near.id)}.<br>${t.p_why} <b>${num(R.start.v)}</b> ${t.p_gm}, ${num(R.start.cov)} ${t.p_cov}.</p>`:`<p>${t.p_nostart}</p>`;
+  if(R.dirt){const c=spotNow();s+=`<h3>${t.y_h}</h3>`+spotForm(c);
+    s+=R.mine?`<p>${xy(R.mine)}</p><ul>${facts(R.mine)}</ul>${V?`<p>${versus(R.mine)}</p>`:''}`:`<p class="dim">${t.y_hint}</p>`;
+    s+=`<h3>${t.p_plant}</h3><p class="dim">${t.w_rule}</p>`;
+    if(S.map==='claim1')s+=`<p class="bar2"><label><input type="checkbox" id="sellt"${sell?' checked':''}> ${t.sell_q}</label><br><span class="dim">${t.sell_d}</span></p>`;
+    if(!V)s+=`<p>${t.p_none}</p>`;
+    for(const p of R.places)s+=`<details${p.n===1?' open':''}><summary><b>V${p.n}</b>: ${xy(p)}</summary><p><b>${t.w_h}:</b> ${p.n===1?t.c_first.replace('{a}',num(p.haul,0)).replace('{b}',num(R.mid,0)):versus(p)}</p><ul>${facts(p)}</ul></details>`;
+    if(R.own.length)s+=`<h3>${t.p_mine}</h3><ul>${list(R.own.map(p=>`<b>${esc(p.n)}</b>: ${num(p.haul,0)} ${t.p_haul}, ${p.under>1?mass(p.under)+' '+t.p_on:t.p_off}.${Z?' '+stay(p):''}`))}</ul>`}
+  return s+`<p class="dim">${t.p_note}</p>${sellText()}</div>`}
+// The simple view: the same plan in plain sentences, one place only
+function easyPlan(R,q,own,list){const Z=R.run,V=R.places[0],c=spotNow(),H=v=>num(v*DENS/q,0),fill=(s,o)=>s.replace(/{(\w)}/g,(_,k)=>o[k]);
+  const opt=[[own||40,own?t.e_pown:t.e_pdef,''],[20,t.e_p20],[250,t.e_p250],[500,t.e_p500]],known=!rate||[20,250,500].includes(rate);
+  const say=p=>list([p.until!=null?(p.until<50?t.z_reach:fill(t.e_until,{h:H(p.until)})):p.edge<1?t.z_in:t.e_stay,fill(t.e_haul,{m:num(p.haul,0)}),p.wet==null?t.w_no:p.wet<=54?`${t.w_ok}: ${t.w_pump6}.`:p.wet<=69?`${t.w_ok}: ${t.w_pump10}.`:`${t.w_ok}: ${t.w_far}.`,...(p.under>1?[fill(t.e_under,{g:mass(p.under)})]:p.known?[]:[t.e_drill]),...(p.cross>.25?[t.e_cross]:[])]);
+  let s=(R.few?`<p><b>${t.p_few}</b></p>`:'')+runForm()+`<div class="form"><label>${t.e_plant} <select id="ratep">${opt.map(([v,n,k])=>`<option value="${k??v}"${(k===''?!rate:rate===v)?' selected':''}>${n}${k===''?` (${v} t/h)`:''}</option>`).join('')}${known?'':`<option value="${rate}" selected>${t.e_pset} (${rate} t/h)</option>`}</select></label></div>`;
+  if(!R.dirt)return s+`<p><b>${t.r_none}</b></p>`;
+  s+=`<p>${fill(t.e_sum,{h:H(R.dirt),v:num(Math.round(R.dirt/100)*100,0)})}${Z&&Z.a?' '+fill(t.e_width,{w:run.w}):''}</p>`;
+  if(!Z&&R.start)s+=`<p>${fill(t.e_start,{n:R.start.near.id,c:num(R.start.cov)})}</p>`;
+  s+=`<h3>${t.e_place}</h3>`+(V?`<p>${fill(t.e_v,{p:`${num(V.x,0)} ${t.e}, ${num(V.y,0)} N`})}</p><ul>${say(V)}</ul>`:`<p>${t.p_none}</p>`);
+  s+=`<h3>${t.e_mine}</h3>`+spotForm(c)+(R.mine?`<ul>${say(R.mine)}</ul>`:'');
+  return s+`<p class="dim">${t.e_more}</p>`}
+function planBind(){const re=id=>{draw();extra();keepView();$(id)?.focus()},on=(id,ev,f)=>{if($(id))$(id)[ev]=f};
+  on('runm','onchange',e=>{const v=e.target.value,k=key(S);if(v==='all')run=null;else if(v==='area')run={key:k,area:true};else{const a=planning().start?.near||hole(sel)||S.holes[0],b=S.holes.reduce((m,h)=>Math.hypot(h.x-a.x,h.y-a.y)>Math.hypot(m.x-a.x,m.y-a.y)?h:m,a);run={key:k,a:a.id,b:b.id,w:40}}re('runm')});
+  for(const[id,f]of[['runa','a'],['runb','b']])on(id,'onchange',e=>{const v=+e.target.value,o=f==='a'?'b':'a';if(run[o]===v)run[o]=run[f];run[f]=v;re(id)});
+  on('ratep','onchange',e=>{rate=+e.target.value||null;re('ratep')});
+  on('runw','onchange',e=>{run.w=Math.max(10,Math.min(200,parseFloat(e.target.value)||40));re('runw')});
+  on('spotb','onclick',()=>{setPick(pick==='spot'?false:'spot');$('spotb').focus()});on('spotx','onclick',()=>{spot=null;setPick(false);re('spotb')});
+  on('spoth','onchange',e=>{const h=hole(+e.target.value);spot=h?{key:key(S),x:h.x,y:h.y,id:h.id}:null;setPick(false);re('spoth')})}
+function setPick(v){pick=v;$('mapbox').classList.toggle('pen',!!v||!!pen);extra()}
+addEventListener('keydown',e=>{if(pick&&e.key==='Escape')setPick(false)});
+const mass=g=>g>=1000?num(g/1000)+' kg':num(g,0)+' g';
+function extra(){let s=($('go').checked?goText():'')+($('plan').checked?planText():'')+($('cash').checked?cashText():'');
+  if($('sug').checked){const v=suggest();s+=`<div><h3>${t.sugh}</h3>`+(v.length?`<table>${v.map(p=>{const a=Math.atan2(p.x-p.near.x,p.y-p.near.y),d=t.dirs[(Math.round(a/Math.PI*4)+8)%8];return`<tr><td><b>${p.n}</b> ${num(p.m,0)} m ${d} ${t.from_} ${dh(p.near.id)}</td><td>${num(p.x,0)} ${t.e}, ${num(p.y,0)} N</td></tr>`}).join('')}</table><p class="dim">${t.sugn}</p>`:`<p>${t.sug0}</p>`)+'</div>'}
+  if($('rest').checked){const R=remains();s+=`<div><h3>${t.resth}</h3>`+(!R?`<p>${t.restd}</p>`:R.vol<1?`<p>${t.rest0}</p>`:`<p><b>${num(R.vol,0)}</b> ${t.restt}: <b>${mass(R.gold)}</b>${R.bur>1?`. ${mass(R.bur)} ${t.restb}`:''}. ${t.q_avg}: <b>${num(R.gold/R.vol)} g/m³</b>.</p>${R.top.length?`<p>${t.q_top}:</p><ul>${R.top.map((p,i)=>`<li><b>G${i+1}</b>: ${num(p.x,0)} ${t.e}, ${num(p.y,0)} N. ${mass(p.gold)} ${t.q_in}, ${num(p.gold/p.vol)} g/m³${p.deep>.3?`, ${num(p.deep)} ${t.q_deep}`:''}.</li>`).join('')}</ul>`:''}<div class="left"><span>0</span><i></i><span>20+</span></div><p class="dim">${t.q_scale}. ${t.q_pt}</p><p class="dim">${t.restn}</p>`)+'</div>'}
+  $('extra').innerHTML=s;planBind();goBind();if($('sellt'))$('sellt').onchange=e=>{sell=e.target.checked;draw();extra();keepView();$('sellt').focus()};if($('rate'))$('rate').onchange=e=>{const v=parseFloat(e.target.value);rate=v>0?v:null;extra();keepView();$('rate').focus()};
+  const p=S.plants||[];$('plants').innerHTML=p.length?`<h3>${t.pl}</h3><table><tr><th></th><th>${t.pl_in}</th><th>${t.pl_lost}</th><th>${t.pl_h}</th></tr>${p.map(q=>`<tr><td>${esc(q.n)}</td><td>${mass(q.fed)}</td><td>${mass(q.lost)} (${num(q.lost/q.fed*100,0)} %)</td><td>${q.h>.1?mass(q.lost/q.h):t.nopay}</td></tr>`).join('')}</table><p class="dim">${t.pl_n}</p>`:''}
 let est=null;
 function draw(){if(!S)return;paint();const[w,h]=size(),r=range();let s='';
   const step=[1,2,5,10,20,50,100,200,500,1000,2000].find(n=>n*view.k>=75)||5000;
@@ -330,38 +666,55 @@ function draw(){if(!S)return;paint();const[w,h]=size(),r=range();let s='';
   if($('mach').checked)for(const m of S.pts){const[p,q]=px(m.x,m.y);if(p<-50||q<-20||p>w+50||q>h+20)continue;
     s+=m.pin?`<path d="M${p} ${q}l-6 -13h12z" fill="#2f7dc4"/>`:`<rect x="${p-5}" y="${q-4}" width="10" height="8" fill="#2c3a33"/>`;
     s+=`<text class="grid" x="${p+9}" y="${q+4}">${esc(m.n)}</text>`}
+  if(plot&&plot.key===key(S)&&plot.pts.length){const P=plot.pts.map(p=>px(...p));s+=`<path d="M${P.map(p=>p.join(' ')).join('L')}${pen==='area'?'':'Z'}" fill="${pen==='area'?'none':'#2f7dc42e'}" stroke="#1f5f99" stroke-width="2.5"/>`;if(pen==='area')for(const[p,q]of P)s+=`<circle cx="${p}" cy="${q}" r="5" fill="#fff" stroke="#1f5f99" stroke-width="2.5"/>`}
+  if(line&&line.key===key(S)&&line.pts.length){const P=line.pts.map(p=>px(...p));s+=`<path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="6"/><path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#1f5f99" stroke-width="3"/>`;P.forEach(([p,q],i)=>s+=`<circle cx="${p}" cy="${q}" r="5" fill="#fff" stroke="#1f5f99" stroke-width="2.5"/><text x="${p+8}" y="${q-8}">${'AB'[i]}</text>`)}
+  if($('town').checked&&S.map==='claim1')TOWN.forEach(([x,y],i)=>{const[p,q]=px(x,y);if(p<-90||q<-20||p>w+20||q>h+20)return;s+=i?`<rect x="${p-6}" y="${q-6}" width="12" height="12" rx="2" fill="#1f5f99" stroke="#fff" stroke-width="1.5"/>`:`<path d="M${p} ${q-9}l9 9l-9 9l-9 -9z" fill="#1f5f99" stroke="#fff" stroke-width="1.5"/>`;if(!i||view.k>(i<2?.3:.8))s+=`<text x="${i===1&&view.k<=.8?p-6:p+12}" y="${i===1&&view.k<=.8?q+22:q+5}">${t.pn[i]}</text>`});
+  let tops='';{const c=campNow();if(c&&$('town').checked){const[p,q]=px(...c);s+=`<path d="M${p-10} ${q+7}l10 -16l10 16z" fill="#1f5f99" stroke="#fff" stroke-width="1.5"/><text x="${p+14}" y="${q+5}">${t.camp}</text>`}}
+  if($('go').checked)pansNow().forEach((n,i)=>{const[p,q]=px(n.x,n.y),g=panGrade(n);s+=`<path d="M${p} ${q-11}l10 18h-20z" fill="${g==null?'#fff':g<.05?'#d9d9d0':g<.3?'#ffe9a8':g<1?'#f2a63b':'#a3261b'}" stroke="#22261f" stroke-width="1.5"/><text x="${p+13}" y="${q+4}">P${i+1}</text>${g==null?'':`<text class="grid" x="${p+13}" y="${q+17}">${num(g,2)}</text>`}`});
+  if(adv&&$('cash').checked)order(money()).forEach((b,i)=>{const[p,q]=px(b.x,b.y),z=20*view.k;s+=`<rect x="${p-z/2}" y="${q-z/2}" width="${z}" height="${z}" fill="#f2c230${i<3?'70':'38'}" stroke="#8a6a00" stroke-width="2"/>`;tops+=`<rect x="${p-z/2-9}" y="${q-z/2-9}" width="19" height="19" rx="4" fill="#f2c230" stroke="#22261f"/><text x="${p-z/2}" y="${q-z/2+5}" text-anchor="middle" style="font-size:14px;stroke:none">${i+1}</text>`});
+  if($('plan').checked){const R=planning(),Z=R.run;if(Z&&!Z.area){const c=([p,q])=>p+' '+q,A=px(Z.a.x,Z.a.y),B=px(Z.b.x,Z.b.y);s+=`<path d="M${Z.pts.map(p=>c(px(...p))).join('L')}Z" fill="#2e7d3226" stroke="#1b5e20" stroke-width="2.5"/><path d="M${c(A)}L${c(B)}" stroke="#1b5e20" stroke-width="2.5" stroke-dasharray="9 6"/>`}
+    if(R.mine){const[p,q]=px(R.mine.x,R.mine.y),z=20*view.k;s+=`<rect x="${p-z/2}" y="${q-z/2}" width="${z}" height="${z}" fill="#fff3c4b0" stroke="#b3261e" stroke-width="3"/><text x="${p}" y="${q-z/2-6}" text-anchor="middle">${t.y_mark}</text>`}
+    if(R.start){const[p,q]=px(R.start.x,R.start.y),z=20*view.k;s+=`<rect x="${p-z/2}" y="${q-z/2}" width="${z}" height="${z}" fill="#2e7d3240" stroke="#1b5e20" stroke-width="3"/><text x="${p}" y="${q+5}" text-anchor="middle">S</text>`}
+    for(const g of adv?R.places:R.places.slice(0,1)){const[p,q]=px(g.x,g.y),z=20*view.k;s+=`<rect x="${p-z/2}" y="${q-z/2}" width="${z}" height="${z}" fill="#ffffffa6" stroke="#5b2a86" stroke-width="3"${g.known?'':' stroke-dasharray="7 5"'}/><text x="${p}" y="${q+5}" text-anchor="middle">V${g.n}</text>`}
+    for(const g of R.own){const[p,q]=px(g.x,g.y);s+=`<rect x="${p-6}" y="${q-6}" width="12" height="12" fill="#5b2a86" stroke="#fff" stroke-width="1.5"/><text x="${p+10}" y="${q-6}">${esc(t.pl)} ${esc(g.n)}</text>`}}
+  if($('rest').checked){const R=remains();if(R)R.top.forEach((g,i)=>{const[p,q]=px(g.x,g.y);s+=`<circle cx="${p}" cy="${q}" r="12" fill="#5a1482" stroke="#fff" stroke-width="2"/><text x="${p}" y="${q+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:11px">G${i+1}</text>`})}
+  if($('sug').checked)for(const g of suggest()){const[p,q]=px(g.x,g.y);s+=`<circle cx="${p}" cy="${q}" r="11" fill="#ffffffd9" stroke="#1f5f99" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${p}" y="${q+5}" text-anchor="middle">${g.n}</text>`}
   for(const o of S.holes){const[p,q]=px(o.x,o.y),v=o[mode],on=o.id===sel;
     s+=`<g class="hole" tabindex="0" role="button" data-id="${o.id}" aria-label="${dh(o.id)}: ${num(v,dec(mode))}"><circle cx="${p}" cy="${q}" r="18" fill="transparent"/><circle cx="${p}" cy="${q}" r="${on?12:9}" fill="${v==null?'#fff':`rgb(${rgb(v,r)})`}" stroke="${on?'#b3261e':'#22261f'}" stroke-width="${on?4:1.5}"/>`+
     (view.k>1.6||on?`<text x="${p+15}" y="${q-3}">${o.id}</text><text class="grid" x="${p+15}" y="${q+11}">${num(v,dec(mode))}</text>`:'')+'</g>'}
   s+=`<g transform="translate(84 62)"><path d="M0 -2l8 22l-8 -5l-8 5z" fill="#22261f"/><text x="-5" y="-7">${t.n}</text></g>`;
   const bar=[1,2,5,10,20,50,100,200,500,1000].find(n=>n*view.k>=60)||2000;
   s+=`<g transform="translate(${w-24-bar*view.k} ${h-20})"><path d="M0 -6V0H${bar*view.k}V-6" fill="none" stroke="#22261f" stroke-width="2"/><text x="4" y="-7">${bar} m</text></g>`;
-  $('map').innerHTML=s}
+  $('map').innerHTML=s+tops}
 function detail(){const o=S.holes.find(h=>h.id===sel);if(!o){$('detail').innerHTML='';return}
   const near=S.holes.filter(h=>h!==o).map(h=>[Math.hypot(h.x-o.x,h.y-o.y),h]).sort((a,b)=>a[0]-b[0])[0];
   const D=Math.max(o.depth,...o.ly.map(l=>l.t),1),H=300,Y=v=>10+v/D*H;let last=-99,c='';
   for(const l of o.ly){const mid=(Y(l.f)+Y(l.t))/2,y=Math.max(last+19,Math.max(16,mid+4));last=y;
     c+=`<rect x="34" y="${Y(l.f)}" width="52" height="${Math.max(1,Y(l.t)-Y(l.f))}" fill="${LC[l.c]||'#ddd'}"/><path d="M86 ${mid}L98 ${y-4}" stroke="#9aa193"/><text x="102" y="${y}">${esc(t.L[l.c]||t.unk+' '+l.c)}</text><text x="350" y="${y}" text-anchor="end">${l.grade==null?t.wait:num(l.grade,2)}</text>`}
   for(let m=0;m<=D;m++)c+=`<path d="M28 ${Y(m)}H34" stroke="#22261f"/><text x="23" y="${Y(m)+4}" text-anchor="end">${m}</text>`;
+  if(o.top!=null)c+=`<rect x="87" y="${Y(o.top)}" width="5" height="${Math.max(1,Y(o.top+(o.thick??o.depth-o.top))-Y(o.top))}" fill="#22261f"/>`;
   if(o.bed)c+=`<path d="M28 ${Y(o.bed)}H92" stroke="#b3261e" stroke-width="3"/>`;
+  if(!adv){const G=S.holes.map(h=>h.grade).filter(g=>g!=null).sort((a,b)=>a-b),at=G.filter(g=>g<o.grade).length/G.length,f=s=>s.replace('{a}',num(o.top)).replace('{b}',num(o.thick)).replace('{c}',num(o.bed));
+    $('detail').innerHTML=`<h2>${t.hole} ${dh(o.id)}</h2>${o.none?`<p class="big">${t.lean}</p>`:o.grade==null?`<p>${t.wait}</p>`:`<p class="big">${o.bed!=null&&o.thick!=null?f(o.top<.2?t.e_dig0:t.e_dig):o.top!=null?f(t.e_nob):''}</p><p><b>${num(o.grade)}</b> ${t.e_gold}.${G.length>4?' '+(at>=.7?t.e_best:at>=.25?t.e_mid:t.e_low):''}</p>`}${digText(o)}<h3>${t.layers} (g/m³)</h3><svg id="col" viewBox="0 0 355 ${Math.max(H,last)+22}">${c}</svg>${o.top!=null?`<div class="dim">${t.bar}</div>`:''}`;return}
   $('detail').innerHTML=`<h2>${t.hole} ${dh(o.id)}</h2><div class="dim">${t.day} ${o.day}, ${num(o.depth)} m ${t.depth}, ${num(o.alt,0)} m ${t.above}<br>${num(o.x,0)} ${t.e}, ${num(o.y,0)} N${near?`. ${t.near}: ${dh(near[1].id)}, ${num(near[0],0)} ${t.away}`:''}</div>
-  <div class="figs">${['grade','bed','top','thick','gm2','mix'].map(k=>`<div><b>${num(o[k],dec(k))}</b><span>${t['f_'+k]}${k=='grade'&&o.grade!=null?` (${band(o.grade)})`:''}</span></div>`).join('')}</div>${digText(o)}
-  <h3>${t.layers} (g/m³)</h3><svg id="col" viewBox="0 0 355 ${Math.max(H,last)+22}">${c}</svg>
-  <h3>${t.samples}</h3><table><tr><th>${t.from}</th><th>${t.mg}</th><th>${t.gm3}</th></tr>${o.iv.map(i=>`<tr><td>${num(i.f)}–${num(i.t)}</td>${i.washed?`<td>${num(i.g*1000)}</td><td>${num(i.grade,2)}</td>`:`<td colspan="2">${t.wait}</td>`}</tr>`).join('')}</table>`}
-function list(){const c=[['id',t.hole],['grade','g/m³'],['gm2','g/m²'],['top',lang=='no'?'Dekke':'Cover'],['bed',lang=='no'?'Fjell':'Bedrock']],[k,d]=sort;
+  <div class="figs">${['grade','bed','top','thick','gm2','mix'].map(k=>`<div><b>${num(o[k],dec(k))}</b><span>${t['f_'+k]}${k=='grade'&&o.grade!=null?` (${band(o.grade)})`:''}</span></div>`).join('')}</div>${o.none?`<p>${t.lean}</p>`:''}${digText(o)}
+  <h3>${t.heights}</h3><table>${[['h_now',S.dug?(ground(o.x,o.y)||o).alt:null],['h_gold',o.zs!=null&&!o.none?o.zs:null],['h_bed',o.zb]].filter(r=>r[1]!=null).map(([k,v])=>`<tr><td>${t[k]}</td><td>${num(v)}</td></tr>`).join('')}</table>
+  <h3>${t.layers} (g/m³)</h3><svg id="col" viewBox="0 0 355 ${Math.max(H,last)+22}">${c}</svg>${o.top!=null?`<div class="dim">${t.bar}</div>`:''}
+  <h3>${t.samples}</h3><table><tr><th>${t.from}</th><th>${t.mg}</th><th>${t.gm3}</th></tr>${o.iv.map(i=>`<tr><td>${num(i.f)}–${num(i.t)}</td>${i.washed?`<td>${num(i.g*1000)}</td><td>${num(i.grade,2)}</td>`:`<td colspan="2">${t.wait}</td>`}</tr>`).join('')}</table>${o.iv.filter(i=>i.nug&&i.washed).map(i=>`<p>${t.nugget} ${num(i.f)}–${num(i.t)} m: ${num(i.nug,2)} g. ${t.nug2}</p>`).join('')}`}
+function list(){for(const e of[$('list').parentElement,$('list').parentElement.previousElementSibling])e.hidden=!S.holes.length;const c=[['id',t.hole],['grade','g/m³'],['gm2','g/m²'],['top',lang=='no'?'Dekke':'Cover'],['bed',lang=='no'?'Fjell':'Bedrock']].filter(c=>adv||c[0]!=='gm2'),[k,d]=sort;
   const nul=v=>v==null?-Infinity:v,rows=[...S.holes].sort((a,b)=>(nul(a[k])<nul(b[k])?-1:nul(a[k])>nul(b[k])?1:0)*d);
   $('list').innerHTML='<tr>'+c.map(([q,n])=>`<th aria-sort="${q==k?(d>0?'ascending':'descending'):'none'}"><button type="button" data-k="${q}">${n}${q==k?(d>0?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>'+
   rows.map(o=>`<tr data-id="${o.id}" class="${o.id===sel?'on':''}">${c.map(([q])=>`<td>${q=='id'?dh(o.id):num(o[q],dec(q))}</td>`).join('')}</tr>`).join('')}
 function render(){
   document.documentElement.lang=lang=='no'?'nb':'en';document.title=t.title+' – Dirt Digger';
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=lang=='no'?'English':'Norsk';if(err)msg(err);liveText();$('getx').title=t.close;$('getx').setAttribute('aria-label',t.close);side();$('back').textContent='‹ '+t.back;
-  $('mode').innerHTML=MODES.map(m=>`<option value="${m}"${m==mode?' selected':''}>${t[m]}</option>`).join('');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=lang=='no'?'English':'Norsk';if(err)msg(err);liveText();$('getx').title=t.close;$('getx').setAttribute('aria-label',t.close);side();$('back').textContent='‹ '+t.back;$('advb').textContent=adv?t.simp:t.adv;
+  $('mode').innerHTML=(adv?MODES:EASY).map(m=>`<option value="${m}"${m==mode?' selected':''}>${t[m]}</option>`).join('');
   if(!S)return;
   $('site').textContent=`${S.name}, ${S.holes.length} ${t.holes}, ${S.saved.toLocaleString(lang=='no'?'nb-NO':'en-GB',{dateStyle:'medium',timeStyle:'short'})}`;
   const r=range();est=estimate(r)||null;$('legend').hidden=!S.holes.length;
   $('lt').textContent=t[mode];$('lo').textContent=num(r[0],dec(mode));$('hi').textContent=num(r[1],dec(mode));$('ln').textContent=($('est').checked&&est?t.estn+' ':'')+(S.dug&&$('dig').checked?t.lnd:'');
   $('ramp').style.background=`linear-gradient(90deg,${RAMP.map(c=>`rgb(${c})`)})`;
-  draw();detail();list()}
+  if(document.activeElement!==$('cut'))$('cut').value=cut;draw();areaBox();section();extra();if(pen)$('tipt').textContent=pen==='line'?t.tips:t.tipd;$('secx').title=t.close;$('secx').setAttribute('aria-label',t.close);detail();list()}
 // The hole panel slides away to give the map its room. The browser remembers the choice; the map keeps its centre and zoom.
 let shut=false;try{shut=localStorage.getItem('dd-side')==='shut'}catch{}
 function side(){$('app').classList.toggle('shut',shut);const b=$('fold');b.textContent=shut?'‹':'›';b.title=shut?t.unfold:t.fold;b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',!shut)}
@@ -374,24 +727,28 @@ function pickHole(id){sel=+id;
 for(const i of['dir','dir2','one'])$(i).onchange=e=>{watch=null;liveText();load(e.target.files).finally(()=>{e.target.value=''})};
 $('pick').onchange=e=>show(+e.target.value);
 $('lang').onclick=()=>{lang=lang=='no'?'en':'no';t=T[lang];render()};
+$('advb').onclick=()=>setAdv(!adv);
 $('mode').onchange=e=>{mode=e.target.value;render()};
-$('est').onchange=$('mach').onchange=$('bgc').onchange=$('dig').onchange=render;
-$('mapbox').addEventListener('pointermove',e=>{if(!S||!S.dug)return;const r=M.getBoundingClientRect(),[w,h]=size(),g=ground(view.x+(e.clientX-r.left-w/2)/view.k,view.y-(e.clientY-r.top-h/2)/view.k);$('read').hidden=!g;if(g)$('read').textContent=`${Math.abs(g.dz)<.08?'':num(Math.abs(g.dz))+' m '+(g.dz<0?t.cut:t.fill)+', '}${num(g.alt)} ${t.nowalt}`});
-$('mapbox').addEventListener('pointerleave',()=>{if(S&&S.dug)$('read').hidden=true});
+$('go').onchange=$('cash').onchange=$('town').onchange=$('plan').onchange=$('sug').onchange=$('rest').onchange=$('est').onchange=$('mach').onchange=$('bgc').onchange=$('dig').onchange=render;
+$('mapbox').addEventListener('pointermove',e=>{if(!S||!S.dug&&!S.holes.length)return;const r=M.getBoundingClientRect(),[w,h]=size(),x=view.x+(e.clientX-r.left-w/2)/view.k,y=view.y-(e.clientY-r.top-h/2)/view.k,g=ground(x,y),H=sure(),v=H.length?between(x,y,H):null,a=[];
+  if(g)a.push((Math.abs(g.dz)<.08?'':num(Math.abs(g.dz))+' m '+(g.dz<0?t.cut_:t.fill)+', ')+num(g.alt)+' '+t.nowalt);
+  if(v){if(v.zs-v.zd>.05){a.push(t.goldat+' '+num(v.zs));if(g)a.push(g.nat<v.zd+.1?t.gone:g.nat>v.zs+.05?num(g.alt-v.zs)+' '+t.togo:t.ingold)}if($('rest').checked){const L=leftAt(H,g,v);if(L)a.unshift(`${t.q_here}: ${num(L.th)} m ${t.q_of} ${num(L.au/L.th)} g/m³ (${num(L.au)} g/m²)`)}a.push(t.bedat+' '+num(v.zb))}
+  $('read').hidden=!a.length;$('read').textContent=a.join(' · ')});
+$('mapbox').addEventListener('pointerleave',()=>{if(S)$('read').hidden=true});
 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('path').textContent);$('copy').textContent=t.copied}catch{getSelection().selectAllChildren($('path'))}};
-$('csv').onclick=()=>{const k=['id','x','y','wx','wy','day','alt','depth','top','thick','bed','grade','gm2','mix'],s=k.map(q=>({x:'east_m',y:'north_m',wx:'world_x_m',wy:'world_y_m',alt:'elevation_m',depth:'drilled_m',top:'cover_m',thick:'pay_thickness_m',bed:'bedrock_m',grade:'pay_g_m3',gm2:'gold_g_m2',mix:'average_g_m3'})[q]||q).join(';')+'\r\n'+S.holes.map(h=>k.map(q=>h[q]==null?'':typeof h[q]=='number'&&!Number.isInteger(h[q])?(lang=='no'?h[q].toFixed(3).replace('.',','):h[q].toFixed(3)):h[q]).join(';')).join('\r\n');
+$('csv').onclick=()=>{const k=['id','x','y','wx','wy','day','alt','depth','top','thick','bed','grade','gm2','mix','zs','zb'],s=k.map(q=>({x:'east_m',y:'north_m',wx:'world_x_m',wy:'world_y_m',alt:'elevation_m',depth:'drilled_m',top:'cover_m',thick:'gold_gravel_thickness_m',bed:'bedrock_m',grade:'gold_gravel_g_m3',zs:'gold_starts_elevation_m',zb:'bedrock_elevation_m',gm2:'gold_g_m2',mix:'average_g_m3'})[q]||q).join(';')+'\r\n'+S.holes.map(h=>k.map(q=>h[q]==null?'':typeof h[q]=='number'&&!Number.isInteger(h[q])?(lang=='no'?h[q].toFixed(3).replace('.',','):h[q].toFixed(3)):h[q]).join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+s],{type:'text/csv'}));a.download='drill-holes.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('list').onclick=e=>{const b=e.target.closest('[data-k]'),r=e.target.closest('[data-id]');if(b){const k=b.dataset.k;sort=[k,sort[0]==k?-sort[1]:k=='id'||k=='top'||k=='bed'?1:-1];list()}else if(r)pickHole(r.dataset.id)};
 /* ---- F5 keeps the map: holes and view in sessionStorage (written at once), the digging in this browser's database until the tab is closed ---- */
-let tab=null;const BOX=['est','bgc','dig','mach'];
+let tab=null;const BOX=['est','bgc','dig','mach','sug','rest','plan','town','go','cash'];
 const hold=()=>navigator.locks?.request('tab:'+tab,()=>new Promise(()=>{})); // tells other tabs that this copy is in use
-function keepView(){if(!tab||!S)return;try{sessionStorage.setItem('dd-tab',JSON.stringify({tab,home,view,sel,mode,sort,lang,noAsk,box:BOX.map(b=>$(b).checked)}))}catch{}}
+function keepView(){if(!tab||!S)return;try{sessionStorage.setItem('dd-tab',JSON.stringify({tab,home,view,sel,mode,sort,lang,noAsk,cut,truck,rate,sell,run,spot,eco,adv,stash,plot:pen==='area'?before:plot,line:pen==='line'?before:line,box:BOX.map(b=>$(b).checked)}))}catch{}}
 async function keepMap(){
   if(!tab){tab=Date.now()+'-'+Math.random().toString(36).slice(2);hold()}
   keepView();
-  try{sessionStorage.setItem('dd-map',JSON.stringify({at:saves.indexOf(S),saves:saves.map(({tf,mf,dug,...s})=>s)}))}catch(x){console.warn(x)}
-  const v=saves.filter(s=>s.dug).map(s=>({dir:s.dir,name:s.name,chunks:s.dug.chunks}));if(!v.length)return;
+  try{sessionStorage.setItem('dd-map',JSON.stringify({at:saves.indexOf(S),saves:saves.map(({tf,mf,wf,dug,water,...s})=>s)}))}catch(x){console.warn(x)}
+  const v=saves.filter(s=>s.dug).map(s=>({dir:s.dir,name:s.name,chunks:s.dug.chunks,water:s.water}));if(!v.length)return;
   try{await dbdo('readwrite',o=>o.put(v,'tab:'+tab))}catch(x){console.warn(x)}}
 addEventListener('pagehide',keepView);addEventListener('visibilitychange',()=>{if(document.hidden)keepView()});
 async function restore(){
@@ -400,25 +757,49 @@ async function restore(){
   if(k&&again){if(T[k.lang]){lang=k.lang;t=T[lang];render()}
     if(!k.home){$('start').hidden=true;
       try{const v=JSON.parse(sessionStorage.getItem('dd-map'));let d=[];try{d=await dbdo('readonly',o=>o.get('tab:'+k.tab))||[]}catch(x){console.warn(x)}
-        if(v&&!S){tab=k.tab;hold();saves=v.saves.map(s=>{s.saved=new Date(s.saved);const g=d.find(g=>g.dir===s.dir&&g.name===s.name);if(g)s.dug=paintDug(s,g.chunks);return s});
-          mode=k.mode;sort=k.sort;noAsk=k.noAsk;BOX.forEach((b,i)=>$(b).checked=k.box[i]);
-          show(v.at);view=k.view;sel=k.sel;draw();detail();list()}}catch(x){console.warn(x)}
+        if(v&&!S){tab=k.tab;hold();saves=v.saves.map(s=>{s.saved=new Date(s.saved);const g=d.find(g=>g.dir===s.dir&&g.name===s.name);if(g){s.dug=paintDug(s,g.chunks);s.water=g.water}return s});
+          mode=k.mode;sort=k.sort;noAsk=k.noAsk;cut=k.cut||1;truck=k.truck||24;rate=k.rate||null;sell=!!k.sell;run=k.run||null;spot=k.spot||null;eco=k.eco||{};adv=!!k.adv;stash=k.stash||null;document.body.classList.toggle('adv',adv);plot=k.plot||null;line=k.line||null;for(const s of saves)s.holes.forEach(calc);BOX.forEach((b,i)=>$(b).checked=k.box[i]??$(b).checked);
+          saves.forEach(s=>greeted.add(key(s)));show(v.at);view=k.view;sel=k.sel;draw();detail();list()}}catch(x){console.warn(x)}
       if(!S)place(true)}}
   try{const used=navigator.locks?(await navigator.locks.query()).held.map(l=>l.name):null; // forget maps from closed tabs
     if(used)for(const q of await dbdo('readonly',o=>o.getAllKeys()))if(String(q).startsWith('tab:')&&q!=='tab:'+tab&&!used.includes(q))await dbdo('readwrite',o=>o.delete(q))}catch(x){console.warn(x)}
 }
+/* ---- help and a short tour ---- */
+function helpText(){const only=(a,n)=>adv?a:n.map(i=>a[i]),dl=a=>`<dl>${a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  $('helpt').innerHTML=`<div class="top"><h2>${t.hh}</h2><button id="tourgo" class="main" type="button">${t.tour}</button><button id="helpx" type="button">${t.close}</button></div><h3>${t.h_do}</h3>${dl(only(t.dos,[6,0,1,4,7]))}${adv?'':`<p class="dim">${t.e_more}</p>`}<h3>${t.h_words}</h3>${dl(only(t.words,[0,1,3,4,6,10]))}<h3>${t.cols}</h3><div class="cols">${only(t.colt,[0,1,3,4]).map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
+  $('helpx').onclick=()=>$('help').close();$('tourgo').onclick=()=>{$('help').close();tour(0)}}
+$('helpb').onclick=()=>{helpText();$('help').showModal();$('helpt').parentElement.scrollTop=0};
+$('help').onclick=e=>{if(e.target===$('help'))$('help').close()};
+let step=-1;
+const shown=e=>e&&e.getClientRects().length&&e.getBoundingClientRect().height>4;
+function tour(i,dir=1){const L=t.steps.filter(x=>adv||!$(x[0]).closest('.adv'));while(i>=0&&i<L.length&&!shown($(L[i][0])))i+=dir;
+  if(i<0)return;if(i>=L.length)return endTour();step=i;$('lays').open=false;
+  if(L[i][0]==='detail'){setSide(false);$('side').scrollTop=0}
+  const e=$(L[i][0]);e.scrollIntoView({block:L[i][0]==='detail'?'start':'nearest'});const r=e.getBoundingClientRect(),W=innerWidth,H=innerHeight,x=Math.max(4,r.left-5),y=Math.max(4,r.top-5),x2=Math.min(W-4,r.right+5),y2=Math.min(H-4,r.bottom+5),b=$('tourb');
+  Object.assign($('spot').style,{left:x+'px',top:y+'px',width:x2-x+'px',height:y2-y+'px'});$('spot').hidden=b.hidden=false;
+  b.innerHTML=`<h2 id="tourh">${L[i][1]}</h2><p>${L[i][2]}</p><div><span class="dim">${i+1} / ${L.length}</span>${i?`<button id="tp" type="button">${t.prev}</button>`:`<button id="ts" type="button">${t.skip}</button>`}<button id="tn" class="main" type="button">${i===L.length-1?t.end:t.next}</button></div>`;
+  const w=b.offsetWidth,h=b.offsetHeight;let bx=Math.max(12,Math.min(W-w-12,x)),by=y2+14;
+  if(by+h>H-8)by=y-h-14;if(by<8){by=Math.max(12,Math.min(H-h-12,y+24));bx=x-w-14>8?x-w-14:Math.max(12,Math.min(W-w-12,x+24))}
+  b.style.left=bx+'px';b.style.top=by+'px';$('tn').onclick=()=>tour(step+1);if($('tp'))$('tp').onclick=()=>tour(step-1,-1);if($('ts'))$('ts').onclick=endTour;$('tn').focus()}
+function endTour(){step=-1;$('spot').hidden=$('tourb').hidden=true;try{localStorage.setItem('dd-tour','1')}catch{}$('helpb').focus()}
+// The first map a visitor opens starts the tour by itself, once
+function firstTour(){let seen=true;try{seen=localStorage.getItem('dd-tour')}catch{}if(!seen&&step<0&&S&&!home)tour(0)}
+addEventListener('keydown',e=>{if(step<0)return;if(e.key==='Escape')endTour();else if(e.key==='Tab'){const B=[...$('tourb').querySelectorAll('button')],i=B.indexOf(document.activeElement);e.preventDefault();B[(i+(e.shiftKey?-1:1)+B.length)%B.length].focus()}});
+addEventListener('resize',()=>{if(step>=0)tour(step)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#lays'))$('lays').open=false});
+$('lays').onkeydown=e=>{if(e.key==='Escape'){$('lays').open=false;$('lays').querySelector('summary').focus()}};
 let drag=null;
 function zoom(f,cx,cy){const[w,h]=size();cx??=w/2;cy??=h/2;const k=Math.max(.05,Math.min(60,view.k*f)),wx=view.x+(cx-w/2)/view.k,wy=view.y+(cy-h/2)*sy()/view.k;view={k,x:wx-(cx-w/2)/k,y:wy-(cy-h/2)*sy()/k};draw()}
 M.addEventListener('wheel',e=>{e.preventDefault();const r=M.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 M.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,id:e.target.closest('.hole')?.dataset.id,m:0};M.setPointerCapture(e.pointerId)};
 M.onpointermove=e=>{if(!drag)return;const a=e.clientX-drag.x,b=e.clientY-drag.y;if(Math.hypot(a,b)>4)drag.m=1;if(drag.m){view.x=drag.vx-a/view.k;view.y=drag.vy-b*sy()/view.k;draw()}};
-M.onpointerup=()=>{if(drag&&!drag.m&&drag.id)pickHole(drag.id);drag=null};M.onpointercancel=()=>drag=null;
-M.onkeydown=e=>{const g=e.target.closest('.hole');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pickHole(g.dataset.id);M.querySelector(`[data-id="${g.dataset.id}"]`)?.focus()}};
+M.onpointerup=()=>{if(drag&&!drag.m){if(pick){const r=M.getBoundingClientRect(),[w,h]=size(),x=view.x+(drag.x-r.left-w/2)/view.k,y=view.y-(drag.y-r.top-h/2)/view.k,was=pick;if(was==='pan')addPan(x,y);else spot={key:key(S),x,y};setPick(false);draw();keepView();if(was==='pan')$('pan'+(pansNow().length-1))?.focus()}else if(pen){const r=M.getBoundingClientRect(),[w,h]=size(),L=pen==='line'?line:plot;L.pts.push([view.x+(drag.x-r.left-w/2)/view.k,view.y-(drag.y-r.top-h/2)/view.k]);if(pen==='line'&&L.pts.length>1){setPen(false);keepView()}else setPen(pen)}else if(drag.id)pickHole(drag.id)}drag=null};M.onpointercancel=()=>drag=null;
+M.onkeydown=e=>{const g=e.target.closest('.hole');if(g&&!pen&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pickHole(g.dataset.id);M.querySelector(`[data-id="${g.dataset.id}"]`)?.focus()}};
 $('zi').onclick=()=>zoom(1.4);$('zo').onclick=()=>zoom(1/1.4);$('zf').onclick=()=>{fit();draw()};
 let over=0;addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('over');clearTimeout(over);over=setTimeout(()=>document.body.classList.remove('over'),200)});addEventListener('drop',e=>{e.preventDefault();const files=[...e.dataTransfer.files],roots=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
   if(roots.some(r=>r.isDirectory))dropped(roots,files);else if(files.length){watch=null;liveText();load(files)}});
 if(location.protocol!=='file:'){$('drop').hidden=$('nodrag').hidden=false;$('s3').hidden=true;$('s1').dataset.t='w1';$('s2').dataset.t='w2';$('dirl').classList.remove('main')}
-new ResizeObserver(()=>draw()).observe($('mapbox'));
+new ResizeObserver(()=>draw()).observe($('mapbox'));new ResizeObserver(()=>{if(secD&&secD.W!==$('secs').clientWidth)section()}).observe($('secs'));
 render();restore();
 }
 </script>
