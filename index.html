@@ -747,20 +747,21 @@ function heightAt(){const B=hgtC[S.map]?.v?hgtC[S.map]:null,G=digNow(),o=S.utm?[
   const dig=(x,y,f)=>{const u=x-.5,v=y-.5,i=Math.floor(u),j=Math.floor(v),p=u-i,q=v-j;return(cell(i,j,f)*(1-p)+cell(i+1,j,f)*p)*(1-q)+(cell(i,j+1,f)*(1-p)+cell(i+1,j+1,f)*p)*q};
   return(e,n)=>{const x=o[0]-e,y=n-o[1];if(!B)return dig(x,y,'a');const W=B.W,u=(x-B.o)/8,v=(y-B.o)/8,i=Math.floor(u),j=Math.floor(v);if(i<1||j<1||i>W-3||j>W-3)return NaN;const f=u-i,V=B.v,r=k=>{const q=(j+k)*W+i;return cr(V[q-1],V[q],V[q+1],V[q+2],f)},d=G?dig(x,y,'z'):0;
     return cr(r(-1),r(0),r(1),r(2),v-j)+(Math.abs(d)<.15?0:d)}}
-const contStep=k=>S.map==='blackfork'?(k>=3?1:k>=.3?2:5):k>=6?1:k>=3?2:k>=1.2?5:k>=.6?10:k>=.12?20:k>=.06?50:100; // about a tenth of the scale bar
-function contPaint(g,w,h){if(!Object.hasOwn(HGT,S.map)?!S.dug:!hgtC[S.map]?.v){heights(S.map);return}const H=heightAt();if(!H)return;const k=view.k,I=contStep(k),s=8*2**Math.round(Math.log2(6/k/8)),
+const contStep=k=>S.map==='blackfork'?(k>=3?1:k>=.3?2:5):k>=6?1:k>=3?10:k>=.3?25:k>=.12?50:100, // by the scale bar: 10 m, 20 m, 50-200 m, 500 m, more
+  contBold=I=>I===25?4:I===50?2:5; // every which line is thick
+function contPaint(g,w,h){if(!Object.hasOwn(HGT,S.map)?!S.dug:!hgtC[S.map]?.v){heights(S.map);return}const H=heightAt();if(!H)return;const k=view.k,I=contStep(k),bo=contBold(I),s=8*2**Math.round(Math.log2(6/k/8)),
     x0=Math.floor((view.x-w/2/k)/s),y0=Math.floor((view.y-h/2/k)/s),nx=Math.ceil(w/k/s)+2,ny=Math.ceil(h/k/s)+2,Z=new Float32Array(nx*ny),X=[],Y=[];
   for(let i=0;i<nx;i++)X.push(px((x0+i)*s,0)[0]);for(let j=0;j<ny;j++)Y.push(px(0,(y0+j)*s)[1]);
   for(let j=0,q=0;j<ny;j++)for(let i=0;i<nx;i++)Z[q++]=H((x0+i)*s,(y0+j)*s);
   const thin=new Path2D(),bold=new Path2D(),mix=(a,b,p,q,l)=>p+(q-p)*(l-a)/(b-a);
   for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=j*nx+i,a=Z[q],b=Z[q+1],c=Z[q+nx+1],d=Z[q+nx],lo=Math.min(a,b,c,d),hi=Math.max(a,b,c,d);if(!(hi>lo)||a!==a||b!==b||c!==c||d!==d)continue;
     for(let n=Math.floor(lo/I)+1;n*I<=hi;n++){const l=n*I,A=a>=l,B=b>=l,C=c>=l,D=d>=l,p=[];if(A!==B)p.push(mix(a,b,X[i],X[i+1],l),Y[j]);if(B!==C)p.push(X[i+1],mix(b,c,Y[j],Y[j+1],l));if(C!==D)p.push(mix(d,c,X[i],X[i+1],l),Y[j+1]);if(D!==A)p.push(X[i],mix(a,d,Y[j],Y[j+1],l));
-      const P=n%5?thin:bold;for(let m=0;m+3<p.length;m+=4){P.moveTo(p[m],p[m+1]);P.lineTo(p[m+2],p[m+3])}}}
+      const P=n%bo?thin:bold;for(let m=0;m+3<p.length;m+=4){P.moveTo(p[m],p[m+1]);P.lineTo(p[m+2],p[m+3])}}}
   g.save();g.lineCap='round';g.strokeStyle='#8a5f2e';g.globalAlpha=.55;g.lineWidth=.9;g.stroke(thin);g.globalAlpha=.85;g.lineWidth=1.6;g.stroke(bold);g.globalAlpha=1;
   // One height per square of the ground, so the numbers stay put when the map is moved
   const T=100*2**Math.ceil(Math.log2(2.4/k)),n=40;g.font='600 11px "Segoe UI",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   for(let ty=Math.floor((view.y-h/2/k)/T);ty*T<view.y+h/2/k;ty++)for(let tx=Math.floor((view.x-w/2/k)/T);tx*T<view.x+w/2/k;tx++){const cx=(tx+.5)*T,cy=(ty+.5)*T;let best=null;
-    for(const[ux,uy]of[[1,0],[0,1]]){let was=NaN;for(let i=0;i<=n;i++){const m=(i/n-.5)*.7*T,z=H(cx+ux*m,cy+uy*m);if(z===z&&was===was){const l=Math.floor(Math.max(z,was)/I);if(l*I>Math.min(z,was)){const f=(l*I-was)/(z-was),mm=m-(1-f)*.7*T/n,r=Math.abs(mm)+(l%5?T:0);if(!best||r<best.r)best={r,l:l*I,x:cx+ux*mm,y:cy+uy*mm}}}was=z}}
+    for(const[ux,uy]of[[1,0],[0,1]]){let was=NaN;for(let i=0;i<=n;i++){const m=(i/n-.5)*.7*T,z=H(cx+ux*m,cy+uy*m);if(z===z&&was===was){const l=Math.floor(Math.max(z,was)/I);if(l*I>Math.min(z,was)){const f=(l*I-was)/(z-was),mm=m-(1-f)*.7*T/n,r=Math.abs(mm)+(l%bo?T:0);if(!best||r<best.r)best={r,l:l*I,x:cx+ux*mm,y:cy+uy*mm}}}was=z}}
     if(!best)continue;const e=Math.max(1,6/k),dx=H(best.x+e,best.y)-H(best.x-e,best.y),dy=H(best.x,best.y+e)-H(best.x,best.y-e),[p,q]=px(best.x,best.y);if(dx!==dx||dy!==dy)continue;let r=Math.atan2(dx,dy);if(r>Math.PI/2)r-=Math.PI;if(r<-Math.PI/2)r+=Math.PI;
     g.save();g.translate(p,q);g.rotate(r);g.lineWidth=3.5;g.strokeStyle='#e9ebdf';g.strokeText(best.l,0,0);g.fillStyle='#6d4820';g.fillText(best.l,0,0);g.restore()}
   g.restore()}
