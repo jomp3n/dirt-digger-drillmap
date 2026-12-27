@@ -747,7 +747,7 @@ function heightAt(){const B=hgtC[S.map]?.v?hgtC[S.map]:null,G=digNow(),o=S.utm?[
   const dig=(x,y,f)=>{const u=x-.5,v=y-.5,i=Math.floor(u),j=Math.floor(v),p=u-i,q=v-j;return(cell(i,j,f)*(1-p)+cell(i+1,j,f)*p)*(1-q)+(cell(i,j+1,f)*(1-p)+cell(i+1,j+1,f)*p)*q};
   return(e,n)=>{const x=o[0]-e,y=n-o[1];if(!B)return dig(x,y,'a');const W=B.W,u=(x-B.o)/8,v=(y-B.o)/8,i=Math.floor(u),j=Math.floor(v);if(i<1||j<1||i>W-3||j>W-3)return NaN;const f=u-i,V=B.v,r=k=>{const q=(j+k)*W+i;return cr(V[q-1],V[q],V[q+1],V[q+2],f)},d=G?dig(x,y,'z'):0;
     return cr(r(-1),r(0),r(1),r(2),v-j)+(Math.abs(d)<.15?0:d)}}
-const contStep=k=>k>=2.2?1:S.map==='blackfork'?(k>=.3?2:5):k>=1.2?2:k>=.3?10:k>=.06?20:100;
+const contStep=k=>S.map==='blackfork'?(k>=3?1:k>=.3?2:5):k>=6?1:k>=3?2:k>=1.2?5:k>=.6?10:k>=.12?20:k>=.06?50:100; // about a tenth of the scale bar
 function contPaint(g,w,h){if(!Object.hasOwn(HGT,S.map)?!S.dug:!hgtC[S.map]?.v){heights(S.map);return}const H=heightAt();if(!H)return;const k=view.k,I=contStep(k),s=8*2**Math.round(Math.log2(6/k/8)),
     x0=Math.floor((view.x-w/2/k)/s),y0=Math.floor((view.y-h/2/k)/s),nx=Math.ceil(w/k/s)+2,ny=Math.ceil(h/k/s)+2,Z=new Float32Array(nx*ny),X=[],Y=[];
   for(let i=0;i<nx;i++)X.push(px((x0+i)*s,0)[0]);for(let j=0;j<ny;j++)Y.push(px(0,(y0+j)*s)[1]);
